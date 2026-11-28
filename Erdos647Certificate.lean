@@ -33,4 +33,45 @@ theorem rejected_candidate :
 
 #print axioms rejected_candidate
 
+/-- Every member of the same certificate row fails R1 at shift three. -/
+theorem rejected_progression (s : ℕ) :
+    let n := 2520 * (1062347 * s + 230945)
+    let k : ℕ := 3
+    24 < n ∧ 0 < k ∧ k ≤ n ∧
+      (k + 3) ^ 6 ≤ 139 ^ 6 * (n - k) ∧ k + 2 < σ 0 (n - k) := by
+  dsimp
+  let q := 38798760 * s + 8434513
+  have hq : 69 < q := by dsimp [q]; omega
+  have hf : 2520 * (1062347 * s + 230945) - 3 = 69 * q := by
+    dsimp [q]; omega
+  refine ⟨by omega, by decide, by omega, ?_, ?_⟩
+  · rw [hf]
+    norm_num <;> omega
+  · rw [hf, sigma_zero_apply]
+    let small : Finset ℕ := {1, 3, 23, 69}
+    have hs : small ⊆ (69 * q).divisors := by
+      intro d hd
+      apply Nat.mem_divisors.mpr
+      refine ⟨dvd_trans (b := 69) ?_ (dvd_mul_right 69 q), by omega⟩
+      simp only [small, Finset.mem_insert, Finset.mem_singleton] at hd
+      rcases hd with rfl | rfl | rfl | rfl <;> decide
+    let witnesses := insert (69 * q) (insert q small)
+    have hsub : witnesses ⊆ (69 * q).divisors := by
+      intro d hd
+      simp only [witnesses, Finset.mem_insert] at hd
+      rcases hd with rfl | rfl | hd
+      · exact Nat.mem_divisors.mpr ⟨dvd_rfl, by omega⟩
+      · exact Nat.mem_divisors.mpr ⟨dvd_mul_left q 69, by omega⟩
+      · exact hs hd
+    have hcard : witnesses.card = 6 := by
+      have h₁ : q ∉ small := by simp [small] <;> omega
+      have h₂ : 69 * q ∉ insert q small := by simp [small] <;> omega
+      dsimp only [witnesses]
+      rw [Finset.card_insert_of_notMem h₂, Finset.card_insert_of_notMem h₁]
+      decide
+    have := Finset.card_le_card hsub
+    omega
+
+#print axioms rejected_progression
+
 end Erdos647Certificate
