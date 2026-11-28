@@ -33,29 +33,41 @@ theorem rejected_candidate :
 
 #print axioms rejected_candidate
 
-private theorem six_divisors (q : ℕ) (hq : 69 < q) : 5 < σ 0 (69 * q) := by
+/-- Four ordered divisors of d, together with q and d*q, give six witnesses. -/
+theorem six_divisors {a b d q : ℕ} (ha : 1 < a) (hab : a < b) (hb : b < d)
+    (had : a ∣ d) (hbd : b ∣ d) (hq : d < q) : 5 < σ 0 (d * q) := by
   rw [sigma_zero_apply]
-  let small : Finset ℕ := {1, 3, 23, 69}
-  have hs : small ⊆ (69 * q).divisors := by
-    intro d hd
+  have hp : 0 < d * q := Nat.mul_pos (by omega) (by omega)
+  have hlast : q < d * q := by
+    simpa using (Nat.mul_lt_mul_of_pos_right (show 1 < d by omega) (show 0 < q by omega))
+  let small : Finset ℕ := {1, a, b, d}
+  have hs : small ⊆ (d * q).divisors := by
+    intro x hx
     apply Nat.mem_divisors.mpr
-    refine ⟨dvd_trans (b := 69) ?_ (dvd_mul_right 69 q), by omega⟩
-    simp only [small, Finset.mem_insert, Finset.mem_singleton] at hd
-    rcases hd with rfl | rfl | rfl | rfl <;> decide
-  let witnesses := insert (69 * q) (insert q small)
-  have hsub : witnesses ⊆ (69 * q).divisors := by
-    intro d hd
-    simp only [witnesses, Finset.mem_insert] at hd
-    rcases hd with rfl | rfl | hd
-    · exact Nat.mem_divisors.mpr ⟨dvd_rfl, by omega⟩
-    · exact Nat.mem_divisors.mpr ⟨dvd_mul_left _ 69, by omega⟩
-    · exact hs hd
+    refine ⟨dvd_trans (b := d) ?_ (dvd_mul_right d q), hp.ne'⟩
+    simp only [small, Finset.mem_insert, Finset.mem_singleton] at hx
+    rcases hx with h | h | h | h <;> subst x
+    · exact one_dvd _
+    · exact had
+    · exact hbd
+    · exact dvd_rfl
+  let witnesses := insert (d * q) (insert q small)
+  have hsub : witnesses ⊆ (d * q).divisors := by
+    intro x hx
+    simp only [witnesses, Finset.mem_insert] at hx
+    rcases hx with h | h | h
+    · subst x; exact Nat.mem_divisors.mpr ⟨dvd_rfl, hp.ne'⟩
+    · subst x; exact Nat.mem_divisors.mpr ⟨dvd_mul_left q d, hp.ne'⟩
+    · exact hs h
   have hcard : witnesses.card = 6 := by
     have h₁ : q ∉ small := by simp [small] <;> omega
-    have h₂ : 69 * q ∉ insert q small := by simp [small] <;> omega
-    dsimp only [witnesses]
-    rw [Finset.card_insert_of_notMem h₂, Finset.card_insert_of_notMem h₁]
-    decide
+    have h₂ : d*q ∉ insert q small := by simp [small] <;> omega
+    have h₃ : 1 ∉ ({a,b,d} : Finset ℕ) := by simp <;> omega
+    have h₄ : a ∉ ({b,d} : Finset ℕ) := by simp <;> omega
+    have h₅ : b ∉ ({d} : Finset ℕ) := by simp <;> omega
+    simp only [witnesses, Finset.card_insert_of_notMem h₂, Finset.card_insert_of_notMem h₁,
+      small, Finset.card_insert_of_notMem h₃, Finset.card_insert_of_notMem h₄,
+      Finset.card_insert_of_notMem h₅, Finset.card_singleton]
   have := Finset.card_le_card hsub
   omega
 
@@ -72,10 +84,29 @@ theorem rejected_progression (s : ℕ) :
     simp only [q, Nat.mul_add, ← Nat.mul_assoc, Nat.add_assoc]
   rw [heq, Nat.add_sub_cancel]
   have hlarge : 69 * 69 ≤ 69 * q := Nat.mul_le_mul_left _ hq.le
-  refine ⟨by omega, by decide, by omega, ?_, six_divisors q hq⟩
+  refine ⟨by omega, by decide, by omega, ?_, six_divisors (a := 3) (b := 23) (by decide) (by decide) (by decide) (by decide) (by decide) hq⟩
   exact le_trans (by decide : (3 + 3 : ℕ) ^ 6 ≤ 139 ^ 6 * (69 * 69))
     (Nat.mul_le_mul_left _ hlarge)
 
 #print axioms rejected_progression
+
+/-- Certificate row mod23_rootline_partial_r0_c11 fails R1 at shift two. -/
+theorem rejected_progression_c11 (s : ℕ) :
+    let n := 2520 * (1062347 * s + 508079)
+    let k : ℕ := 2
+    24 < n ∧ 0 < k ∧ k ≤ n ∧
+      (k + 3) ^ 6 ≤ 139 ^ 6 * (n - k) ∧ k + 2 < σ 0 (n - k) := by
+  dsimp only
+  let q := 58198140 * s + 27833893
+  have hq : 46 < q := lt_of_lt_of_le (by decide : 46 < 27833893) (Nat.le_add_left _ _)
+  have heq : 2520 * (1062347 * s + 508079) = 46 * q + 2 := by
+    simp only [q, Nat.mul_add, ← Nat.mul_assoc, Nat.add_assoc]
+  rw [heq, Nat.add_sub_cancel]
+  have hlarge : 46 * 46 ≤ 46 * q := Nat.mul_le_mul_left _ hq.le
+  refine ⟨by omega, by decide, by omega, ?_, lt_trans (by decide : 2 + 2 < 5) (six_divisors (a := 2) (b := 23) (by decide) (by decide) (by decide) (by decide) (by decide) hq)⟩
+  exact le_trans (by decide : (2 + 3 : ℕ) ^ 6 ≤ 139 ^ 6 * (46 * 46))
+    (Nat.mul_le_mul_left _ hlarge)
+
+#print axioms rejected_progression_c11
 
 end Erdos647Certificate
