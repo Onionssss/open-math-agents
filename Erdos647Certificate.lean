@@ -39,14 +39,15 @@ theorem rejected_progression (s : ℕ) :
     let k : ℕ := 3
     24 < n ∧ 0 < k ∧ k ≤ n ∧
       (k + 3) ^ 6 ≤ 139 ^ 6 * (n - k) ∧ k + 2 < σ 0 (n - k) := by
-  dsimp
+  dsimp only
   let q := 38798760 * s + 8434513
   have hq : 69 < q := by dsimp [q]; omega
   have hf : 2520 * (1062347 * s + 230945) - 3 = 69 * q := by
     dsimp [q]; omega
   refine ⟨by omega, by decide, by omega, ?_, ?_⟩
   · rw [hf]
-    norm_num <;> omega
+    exact le_trans (by decide : (3 + 3 : ℕ) ^ 6 ≤ 139 ^ 6 * 1)
+      (Nat.mul_le_mul_left _ (by omega))
   · rw [hf, sigma_zero_apply]
     let small : Finset ℕ := {1, 3, 23, 69}
     have hs : small ⊆ (69 * q).divisors := by
