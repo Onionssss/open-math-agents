@@ -1,0 +1,28 @@
+name: Verify Erdős 647 certificate
+on:
+  push:
+    branches: [verify/erdos647-certificate]
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify one certificate
+        run: |
+          src="$PWD/Erdos647Certificate.lean"
+          c=$(jq -r .meta.upstreamCommit data/catalog.json)
+          git init -q "$RUNNER_TEMP/fc"
+          cd "$RUNNER_TEMP/fc"
+          git fetch -q --depth 1 https://github.com/google-deepmind/formal-conjectures "$c"
+          git checkout -q FETCH_HEAD
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake exe cache get Mathlib.NumberTheory.ArithmeticFunction.Misc Mathlib.Tactic.NormNum
+          cp "$src" .
+          lake env lean Erdos647Certificate.lean
