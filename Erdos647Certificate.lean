@@ -48,7 +48,7 @@ private theorem six_divisors (q : ℕ) (hq : 69 < q) : 5 < σ 0 (69 * q) := by
     simp only [witnesses, Finset.mem_insert] at hd
     rcases hd with rfl | rfl | hd
     · exact Nat.mem_divisors.mpr ⟨dvd_rfl, by omega⟩
-    · exact Nat.mem_divisors.mpr ⟨dvd_mul_left q 69, by omega⟩
+    · exact Nat.mem_divisors.mpr ⟨dvd_mul_left _ 69, by omega⟩
     · exact hs hd
   have hcard : witnesses.card = 6 := by
     have h₁ : q ∉ small := by simp [small] <;> omega
@@ -69,7 +69,7 @@ theorem rejected_progression (s : ℕ) :
   let q := 38798760 * s + 8434513
   have hq : 69 < q := lt_of_lt_of_le (by decide : 69 < 8434513) (Nat.le_add_left _ _)
   have heq : 2520 * (1062347 * s + 230945) = 69 * q + 3 := by
-    simp only [q, Nat.mul_add, ← Nat.mul_assoc, Nat.add_assoc] <;> rfl
+    simp only [q, Nat.mul_add, ← Nat.mul_assoc, Nat.add_assoc]
   rw [heq, Nat.add_sub_cancel]
   have hlarge : 69 * 69 ≤ 69 * q := Nat.mul_le_mul_left _ hq.le
   refine ⟨by omega, by decide, by omega, ?_, six_divisors q hq⟩
