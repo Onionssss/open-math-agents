@@ -18,7 +18,8 @@ theorem rejected_candidate :
       (k + 3) ^ 6 ≤ 139 ^ 6 * (n - k) ∧ k + 2 < σ 0 (n - k) := by
   dsimp
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
-  have hfactor : 2520 * 230945 - 3 = 3 * 23 * 8434513 := by norm_num
+  have hfactor : (581981397 : ℕ) = 3 * 23 * 8434513 := by norm_num
+  change 5 < σ 0 581981397
   rw [hfactor, sigma_zero_apply]
   let witnesses : Finset ℕ := {1, 3, 23, 69, 8434513, 25303539, 193993799, 581981397}
   have hsub : witnesses ⊆ (3 * 23 * 8434513 : ℕ).divisors := by
