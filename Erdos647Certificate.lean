@@ -5930,5 +5930,69 @@ theorem shift8_count_36608 : ((List.range 529).countP (fun t => let b := 2520*(4
 theorem shift8_count_37752 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+37752); decide (allowed_37752 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ 8472 < b ∧ b % 184 = 8))) = 22 := by decide +kernel
 theorem shift8_count_38896 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+38896); decide (allowed_38896 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ 8472 < b ∧ b % 184 = 8))) = 22 := by decide +kernel
 theorem shift8_count_44187 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+44187); decide (allowed_44187 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ 8472 < b ∧ b % 184 = 8))) = 22 := by decide +kernel
+/-- A whole remaining class fails the budget at shift eighteen. -/
+theorem reject_class_shift18 (u b : ℕ) (hb : 171414 < b) (hr : b % 414 = 18) :
+    let n := 61573632120*u+b
+    24 < n ∧ 18 ≤ n ∧ 21^6 ≤ 139^6*(n-18) ∧ 20 < σ 0 (n-18) := by
+  let n := 61573632120*u+b
+  let q := n / 414
+  have hn : 171414 < n := hb.trans_le (Nat.le_add_left _ _)
+  have hm : n % 414 = 18 := by simp [n, Nat.add_mod, Nat.mul_mod, hr]
+  have he := Nat.mod_add_div n 414
+  rw [hm] at he
+  change 18 + 414*q = n at he
+  have hq : 414 < q := by omega
+  change 24 < n ∧ 18 ≤ n ∧ 21^6 ≤ 139^6*(n-18) ∧ 20 < σ 0 (n-18)
+  have hf : n-18 = 414*q := by omega
+  rw [hf]
+  have bound := paired_divisors (d := 414) (q := q) (lo := 414) (hi := 1)
+    ({1,2,3,6,9,18,23,46,69,138,207,414} : Finset ℕ) ({1,2,3,6,9,18,23,46,69,138,207,414} : Finset ℕ)
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact ⟨by omega, by omega, le_trans (by decide : (21 : ℕ)^6 ≤ 139^6*1)
+    (Nat.mul_le_mul_left _ (by omega)), lt_of_lt_of_le (by decide) bound⟩
+
+
+#print axioms reject_class_shift18
+theorem shift18_count_0 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+0); decide (allowed_0 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_858 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+858); decide (allowed_858 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_1287 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+1287); decide (allowed_1287 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_1716 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+1716); decide (allowed_1716 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_2431 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+2431); decide (allowed_2431 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_2574 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+2574); decide (allowed_2574 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_4862 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+4862); decide (allowed_4862 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_5291 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+5291); decide (allowed_5291 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_6149 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+6149); decide (allowed_6149 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_8151 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+8151); decide (allowed_8151 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_9009 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+9009); decide (allowed_9009 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_9867 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+9867); decide (allowed_9867 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_10582 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+10582); decide (allowed_10582 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_12155 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+12155); decide (allowed_12155 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_12584 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+12584); decide (allowed_12584 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_13013 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+13013); decide (allowed_13013 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_13442 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+13442); decide (allowed_13442 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_16302 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+16302); decide (allowed_16302 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_17017 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+17017); decide (allowed_17017 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_17160 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+17160); decide (allowed_17160 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_18733 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+18733); decide (allowed_18733 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_19877 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+19877); decide (allowed_19877 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_20306 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+20306); decide (allowed_20306 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_20735 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+20735); decide (allowed_20735 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_21164 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+21164); decide (allowed_21164 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_24310 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+24310); decide (allowed_24310 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_24453 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+24453); decide (allowed_24453 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_25168 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+25168); decide (allowed_25168 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_27170 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+27170); decide (allowed_27170 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_28028 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+28028); decide (allowed_28028 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_28457 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+28457); decide (allowed_28457 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_29315 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+29315); decide (allowed_29315 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_29601 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+29601); decide (allowed_29601 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_31603 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+31603); decide (allowed_31603 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_32032 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+32032); decide (allowed_32032 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_32461 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+32461); decide (allowed_32461 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_35321 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+35321); decide (allowed_35321 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_36608 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+36608); decide (allowed_36608 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_37752 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+37752); decide (allowed_37752 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_38896 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+38896); decide (allowed_38896 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
+theorem shift18_count_44187 : ((List.range 529).countP (fun t => let b := 2520*(46189*t+44187); decide (allowed_44187 t ∧ ¬ (530 < b ∧ b % 23 = 1) ∧ ¬ (8472 < b ∧ b % 184 = 8) ∧ 171414 < b ∧ b % 414 = 18))) = 22 := by decide +kernel
 end Coverage
 end Erdos647Certificate
