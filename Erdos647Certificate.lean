@@ -204,6 +204,43 @@ private theorem reject_shift_four {A B alpha c : ℕ}
 
 #print axioms divisor_count_lt_mul
 
+/-- Two disjoint families of divisors: unscaled small factors and scaled large factors. -/
+theorem paired_divisors {d q lo hi : ℕ} (S T : Finset ℕ) (hd : 0 < d) (hq : 0 < q)
+    (hs : ∀ x ∈ S, x ∣ d ∧ x ≤ lo) (ht : ∀ x ∈ T, x ∣ d ∧ hi ≤ x)
+    (hsep : lo < hi*q) : S.card + T.card ≤ σ 0 (d*q) := by
+  let e : ℕ ↪ ℕ := ⟨fun x => x*q, fun _ _ h => Nat.eq_of_mul_eq_mul_right hq h⟩
+  have hn := (Nat.mul_pos hd hq).ne'
+  have hdis : Disjoint S (T.map e) := by
+    apply Finset.disjoint_left.mpr
+    intro x hx hx'
+    obtain ⟨y, hy, rfl⟩ := Finset.mem_map.mp hx'
+    exact (not_lt_of_ge (hs _ hx).2) (hsep.trans_le (Nat.mul_le_mul_right q (ht _ hy).2))
+  have hu : S ∪ T.map e ⊆ (d*q).divisors := by
+    intro x hx
+    refine Nat.mem_divisors.mpr ⟨?_, hn⟩
+    rcases Finset.mem_union.mp hx with h | h
+    · exact dvd_trans (hs _ h).1 (dvd_mul_right d q)
+    · obtain ⟨y, hy, rfl⟩ := Finset.mem_map.mp h
+      exact Nat.mul_dvd_mul_right q (ht _ hy).1
+  simpa only [Finset.card_union_of_disjoint hdis, Finset.card_map, sigma_zero_apply]
+    using Finset.card_le_card hu
+
+private theorem paired_row {A B k d alpha c floor : ℕ}
+    (hslope : 2520*A = d*alpha) (hoff : 2520*B = d*c+k)
+    (hc : floor ≤ c) (hn : 24 < d*floor) (hk : 0 < k)
+    (hguard : (k+3)^6 ≤ 139^6*(d*floor))
+    (hcount : ∀ q ≥ floor, k+2 < σ 0 (d*q)) (s : ℕ) :
+    let n := 2520*(A*s+B)
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  dsimp only
+  let q := alpha*s+c
+  have hq := hc.trans (show c ≤ q from Nat.le_add_left _ _)
+  have hm := Nat.mul_le_mul_left d hq
+  have heq : 2520*(A*s+B) = d*q+k := by
+    simp only [q, Nat.mul_add, ← Nat.mul_assoc, hslope, hoff, Nat.add_assoc]
+  rw [heq, Nat.add_sub_cancel]
+  exact ⟨by omega, hk, by omega, hguard.trans (Nat.mul_le_mul_left _ hm), hcount q hq⟩
+
 namespace Batch
 
 theorem mod23_rootline_partial_r0_c5 (s : ℕ) :
@@ -1111,5 +1148,3486 @@ theorem mod23_rootline_partial_r44187_c12 (s : ℕ) :
   apply reject_shift_four (alpha := 29099070) (c := 16392463) <;> decide
 
 #print axioms mod23_rootline_partial_r44187_c12
+private theorem bound_138 (q : ℕ) (hq : 386473 ≤ q) : 6+2 < σ 0 (138*q) := by
+  let S : Finset ℕ := {1, 2, 3, 6, 23}
+  let T : Finset ℕ := {6, 23, 46, 69, 138}
+  have bound := paired_divisors (d := 138) (q := q) (lo := 23) (hi := 6) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 6+2 < S.card + T.card) bound
+
+theorem mod23_rootline_partial_r0_c10 (s : ℕ) :
+    let n := 2520*(1062347*s+461890)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 8434513) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r858_c4 (s : ℕ) :
+    let n := 2520*(1062347*s+185614)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 3389473) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r1287_c1 (s : ℕ) :
+    let n := 2520*(1062347*s+47476)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 866953) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r1716_c21 (s : ℕ) :
+    let n := 2520*(1062347*s+971685)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 17743813) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r2431_c16 (s : ℕ) :
+    let n := 2520*(1062347*s+741455)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 13539613) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r2574_c15 (s : ℕ) :
+    let n := 2520*(1062347*s+695409)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 12698773) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r4862_c22 (s : ℕ) :
+    let n := 2520*(1062347*s+1021020)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 18644713) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r5291_c19 (s : ℕ) :
+    let n := 2520*(1062347*s+882882)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 16122193) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r6149_c13 (s : ℕ) :
+    let n := 2520*(1062347*s+606606)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 11077153) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r8151_c22 (s : ℕ) :
+    let n := 2520*(1062347*s+1024309)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 18704773) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r9009_c16 (s : ℕ) :
+    let n := 2520*(1062347*s+748033)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 13659733) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r9867_c10 (s : ℕ) :
+    let n := 2520*(1062347*s+471757)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 8614693) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r10582_c5 (s : ℕ) :
+    let n := 2520*(1062347*s+241527)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 4410493) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r12155_c17 (s : ℕ) :
+    let n := 2520*(1062347*s+797368)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 14560633) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r12584_c14 (s : ℕ) :
+    let n := 2520*(1062347*s+659230)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 12038113) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r13013_c11 (s : ℕ) :
+    let n := 2520*(1062347*s+521092)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 9515593) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r13442_c8 (s : ℕ) :
+    let n := 2520*(1062347*s+382954)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 6993073) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r16302_c11 (s : ℕ) :
+    let n := 2520*(1062347*s+524381)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 9575653) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r17017_c6 (s : ℕ) :
+    let n := 2520*(1062347*s+294151)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 5371453) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r17160_c5 (s : ℕ) :
+    let n := 2520*(1062347*s+248105)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 4530613) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r18733_c17 (s : ℕ) :
+    let n := 2520*(1062347*s+803946)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 14680753) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r19877_c9 (s : ℕ) :
+    let n := 2520*(1062347*s+435578)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 7954033) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r20306_c6 (s : ℕ) :
+    let n := 2520*(1062347*s+297440)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 5431513) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r20735_c3 (s : ℕ) :
+    let n := 2520*(1062347*s+159302)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 2908993) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r21164_c0 (s : ℕ) :
+    let n := 2520*(1062347*s+21164)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 386473) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r24310_c1 (s : ℕ) :
+    let n := 2520*(1062347*s+70499)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 1287373) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r24453_c0 (s : ℕ) :
+    let n := 2520*(1062347*s+24453)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 446533) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r25168_c18 (s : ℕ) :
+    let n := 2520*(1062347*s+856570)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 15641713) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r27170_c4 (s : ℕ) :
+    let n := 2520*(1062347*s+211926)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 3869953) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r28028_c21 (s : ℕ) :
+    let n := 2520*(1062347*s+997997)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 18224293) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r28457_c18 (s : ℕ) :
+    let n := 2520*(1062347*s+859859)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 15701773) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r29315_c12 (s : ℕ) :
+    let n := 2520*(1062347*s+583583)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 10656733) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r29601_c10 (s : ℕ) :
+    let n := 2520*(1062347*s+491491)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 8975053) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r31603_c19 (s : ℕ) :
+    let n := 2520*(1062347*s+909194)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 16602673) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r32032_c16 (s : ℕ) :
+    let n := 2520*(1062347*s+771056)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 14080153) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r32461_c13 (s : ℕ) :
+    let n := 2520*(1062347*s+632918)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 11557633) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r35321_c16 (s : ℕ) :
+    let n := 2520*(1062347*s+774345)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 14140213) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r36608_c7 (s : ℕ) :
+    let n := 2520*(1062347*s+359931)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 6572653) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r37752_c22 (s : ℕ) :
+    let n := 2520*(1062347*s+1053910)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 19245313) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r38896_c14 (s : ℕ) :
+    let n := 2520*(1062347*s+685542)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 12518593) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+theorem mod23_rootline_partial_r44187_c0 (s : ℕ) :
+    let n := 2520*(1062347*s+44187)
+    let k := 6
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 138) (alpha := 19399380) (c := 806893) (floor := 386473)
+  all_goals first | exact bound_138 | decide
+
+private theorem bound_276 (q : ℕ) (hq : 56143 ≤ q) : 12+2 < σ 0 (276*q) := by
+  let S : Finset ℕ := {1, 2, 3, 4, 6, 12, 23, 46}
+  let T : Finset ℕ := {6, 12, 23, 46, 69, 92, 138, 276}
+  have bound := paired_divisors (d := 276) (q := q) (lo := 46) (hi := 6) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 12+2 < S.card + T.card) bound
+
+theorem mod23_rootline_partial_r0_c20 (s : ℕ) :
+    let n := 2520*(1062347*s+923780)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 8434513) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r858_c14 (s : ℕ) :
+    let n := 2520*(1062347*s+647504)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 5911993) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r1287_c11 (s : ℕ) :
+    let n := 2520*(1062347*s+509366)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 4650733) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r1716_c8 (s : ℕ) :
+    let n := 2520*(1062347*s+371228)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 3389473) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r2431_c3 (s : ℕ) :
+    let n := 2520*(1062347*s+140998)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 1287373) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r2574_c2 (s : ℕ) :
+    let n := 2520*(1062347*s+94952)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 866953) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r4862_c9 (s : ℕ) :
+    let n := 2520*(1062347*s+420563)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 3839923) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r5291_c6 (s : ℕ) :
+    let n := 2520*(1062347*s+282425)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 2578663) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r6149_c0 (s : ℕ) :
+    let n := 2520*(1062347*s+6149)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 56143) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r8151_c9 (s : ℕ) :
+    let n := 2520*(1062347*s+423852)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 3869953) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r9009_c3 (s : ℕ) :
+    let n := 2520*(1062347*s+147576)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 1347433) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r9867_c20 (s : ℕ) :
+    let n := 2520*(1062347*s+933647)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 8524603) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r10582_c15 (s : ℕ) :
+    let n := 2520*(1062347*s+703417)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 6422503) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r12155_c4 (s : ℕ) :
+    let n := 2520*(1062347*s+196911)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 1797883) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r12584_c1 (s : ℕ) :
+    let n := 2520*(1062347*s+58773)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 536623) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r13013_c21 (s : ℕ) :
+    let n := 2520*(1062347*s+982982)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 8975053) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r13442_c18 (s : ℕ) :
+    let n := 2520*(1062347*s+844844)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 7713793) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r16302_c21 (s : ℕ) :
+    let n := 2520*(1062347*s+986271)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 9005083) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r17017_c16 (s : ℕ) :
+    let n := 2520*(1062347*s+756041)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 6902983) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r17160_c15 (s : ℕ) :
+    let n := 2520*(1062347*s+709995)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 6482563) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r18733_c4 (s : ℕ) :
+    let n := 2520*(1062347*s+203489)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 1857943) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r19877_c19 (s : ℕ) :
+    let n := 2520*(1062347*s+897468)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 8194273) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r20306_c16 (s : ℕ) :
+    let n := 2520*(1062347*s+759330)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 6933013) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r20735_c13 (s : ℕ) :
+    let n := 2520*(1062347*s+621192)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 5671753) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r21164_c10 (s : ℕ) :
+    let n := 2520*(1062347*s+483054)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 4410493) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r24310_c11 (s : ℕ) :
+    let n := 2520*(1062347*s+532389)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 4860943) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r24453_c10 (s : ℕ) :
+    let n := 2520*(1062347*s+486343)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 4440523) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r25168_c5 (s : ℕ) :
+    let n := 2520*(1062347*s+256113)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 2338423) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r27170_c14 (s : ℕ) :
+    let n := 2520*(1062347*s+673816)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 6152233) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r28028_c8 (s : ℕ) :
+    let n := 2520*(1062347*s+397540)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 3629713) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r28457_c5 (s : ℕ) :
+    let n := 2520*(1062347*s+259402)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 2368453) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r29315_c22 (s : ℕ) :
+    let n := 2520*(1062347*s+1045473)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 9545623) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r29601_c20 (s : ℕ) :
+    let n := 2520*(1062347*s+953381)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 8704783) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r31603_c6 (s : ℕ) :
+    let n := 2520*(1062347*s+308737)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 2818903) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r32032_c3 (s : ℕ) :
+    let n := 2520*(1062347*s+170599)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 1557643) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r32461_c0 (s : ℕ) :
+    let n := 2520*(1062347*s+32461)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 296383) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r35321_c3 (s : ℕ) :
+    let n := 2520*(1062347*s+173888)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 1587673) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r36608_c17 (s : ℕ) :
+    let n := 2520*(1062347*s+821821)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 7503583) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r37752_c9 (s : ℕ) :
+    let n := 2520*(1062347*s+453453)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 4140223) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r38896_c1 (s : ℕ) :
+    let n := 2520*(1062347*s+85085)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 776863) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+theorem mod23_rootline_partial_r44187_c10 (s : ℕ) :
+    let n := 2520*(1062347*s+506077)
+    let k := 12
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 276) (alpha := 9699690) (c := 4620703) (floor := 56143)
+  all_goals first | exact bound_276 | decide
+
+private theorem bound_2645 (q : ℕ) (hq : 224663 ≤ q) : 5+2 < σ 0 (2645*q) := by
+  let S : Finset ℕ := {1, 5, 23, 115}
+  let T : Finset ℕ := {23, 115, 529, 2645}
+  have bound := paired_divisors (d := 2645) (q := q) (lo := 115) (hi := 23) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 5+2 < S.card + T.card) bound
+
+theorem mod529_rootline_partial_r0_s200 (s : ℕ) :
+    let n := 2520*(24433981*s+9237800)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 8801231) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r858_s10 (s : ℕ) :
+    let n := 2520*(24433981*s+462748)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 440879) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r1287_s444 (s : ℕ) :
+    let n := 2520*(24433981*s+20509203)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 19539959) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r1716_s349 (s : ℕ) :
+    let n := 2520*(24433981*s+16121677)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 15359783) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r2431_s367 (s : ℕ) :
+    let n := 2520*(24433981*s+16953794)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 16152575) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r4862_s5 (s : ℕ) :
+    let n := 2520*(24433981*s+235807)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 224663) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r5291_s439 (s : ℕ) :
+    let n := 2520*(24433981*s+20282262)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 19323743) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r6149_s249 (s : ℕ) :
+    let n := 2520*(24433981*s+11507210)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 10963391) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r8151_s511 (s : ℕ) :
+    let n := 2520*(24433981*s+23610730)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 22494911) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r9009_s321 (s : ℕ) :
+    let n := 2520*(24433981*s+14835678)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 14134559) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r10582_s149 (s : ℕ) :
+    let n := 2520*(24433981*s+6892743)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 6566999) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r12155_s506 (s : ℕ) :
+    let n := 2520*(24433981*s+23383789)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 22278695) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r12584_s411 (s : ℕ) :
+    let n := 2520*(24433981*s+18996263)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 18098519) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r13013_s316 (s : ℕ) :
+    let n := 2520*(24433981*s+14608737)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 13918343) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r13442_s221 (s : ℕ) :
+    let n := 2520*(24433981*s+10221211)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 9738167) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r16302_s293 (s : ℕ) :
+    let n := 2520*(24433981*s+13549679)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 12909335) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r17017_s311 (s : ℕ) :
+    let n := 2520*(24433981*s+14381796)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 13702127) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r18733_s460 (s : ℕ) :
+    let n := 2520*(24433981*s+21265673)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 20260679) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r19877_s383 (s : ℕ) :
+    let n := 2520*(24433981*s+17710264)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 16873295) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r20306_s288 (s : ℕ) :
+    let n := 2520*(24433981*s+13322738)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 12693119) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r20735_s193 (s : ℕ) :
+    let n := 2520*(24433981*s+8935212)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 8512943) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r21164_s98 (s : ℕ) :
+    let n := 2520*(24433981*s+4547686)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 4332767) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r24310_s283 (s : ℕ) :
+    let n := 2520*(24433981*s+13095797)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 12476903) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r25168_s93 (s : ℕ) :
+    let n := 2520*(24433981*s+4320745)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 4116551) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r27170_s355 (s : ℕ) :
+    let n := 2520*(24433981*s+16424265)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 15648071) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r28028_s165 (s : ℕ) :
+    let n := 2520*(24433981*s+7649213)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 7287719) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r28457_s70 (s : ℕ) :
+    let n := 2520*(24433981*s+3261687)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 3107543) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r29601_s522 (s : ℕ) :
+    let n := 2520*(24433981*s+24140259)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 22999415) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r31603_s255 (s : ℕ) :
+    let n := 2520*(24433981*s+11809798)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 11251679) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r32032_s160 (s : ℕ) :
+    let n := 2520*(24433981*s+7422272)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 7071503) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r32461_s65 (s : ℕ) :
+    let n := 2520*(24433981*s+3034746)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 2891327) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r35321_s137 (s : ℕ) :
+    let n := 2520*(24433981*s+6363214)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 6062495) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r37752_s304 (s : ℕ) :
+    let n := 2520*(24433981*s+14079208)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 13413839) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r38896_s227 (s : ℕ) :
+    let n := 2520*(24433981*s+10523799)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 10026455) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+theorem mod529_rootline_partial_r44187_s466 (s : ℕ) :
+    let n := 2520*(24433981*s+21568261)
+    let k := 5
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 2645) (alpha := 23279256) (c := 20548967) (floor := 224663)
+  all_goals first | exact bound_2645 | decide
+
+private theorem bound_3059 (q : ℕ) (hq : 176587 ≤ q) : 7+2 < σ 0 (3059*q) := by
+  let S : Finset ℕ := {1, 7, 19, 23, 133}
+  let T : Finset ℕ := {23, 133, 161, 437, 3059}
+  have bound := paired_divisors (d := 3059) (q := q) (lo := 133) (hi := 23) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 7+2 < S.card + T.card) bound
+
+theorem mod23_rootline_partial_r2431_c10 (s : ℕ) :
+    let n := 2520*(1062347*s+464321)
+    let k := 7
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 3059) (alpha := 875160) (c := 382507) (floor := 176587)
+  all_goals first | exact bound_3059 | decide
+
+theorem mod23_rootline_partial_r10582_c22 (s : ℕ) :
+    let n := 2520*(1062347*s+1026740)
+    let k := 7
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 3059) (alpha := 875160) (c := 845827) (floor := 176587)
+  all_goals first | exact bound_3059 | decide
+
+theorem mod23_rootline_partial_r29601_c4 (s : ℕ) :
+    let n := 2520*(1062347*s+214357)
+    let k := 7
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 3059) (alpha := 875160) (c := 176587) (floor := 176587)
+  all_goals first | exact bound_3059 | decide
+
+theorem mod23_rootline_partial_r37752_c16 (s : ℕ) :
+    let n := 2520*(1062347*s+776776)
+    let k := 7
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 3059) (alpha := 875160) (c := 639907) (floor := 176587)
+  all_goals first | exact bound_3059 | decide
+
+private theorem bound_3128 (q : ℕ) (hq : 10138 ≤ q) : 16+2 < σ 0 (3128*q) := by
+  let S : Finset ℕ := {1, 2, 4, 8, 17, 23, 34, 46, 68, 92}
+  let T : Finset ℕ := {34, 46, 68, 92, 136, 184, 391, 782, 1564, 3128}
+  have bound := paired_divisors (d := 3128) (q := q) (lo := 92) (hi := 34) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 16+2 < S.card + T.card) bound
+
+theorem mod23_rootline_partial_r5291_c5 (s : ℕ) :
+    let n := 2520*(1062347*s+236236)
+    let k := 16
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 3128) (alpha := 855855) (c := 190318) (floor := 10138)
+  all_goals first | exact bound_3128 | decide
+
+theorem mod23_rootline_partial_r12584_c0 (s : ℕ) :
+    let n := 2520*(1062347*s+12584)
+    let k := 16
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 3128) (alpha := 855855) (c := 10138) (floor := 10138)
+  all_goals first | exact bound_3128 | decide
+
+theorem mod23_rootline_partial_r19877_c18 (s : ℕ) :
+    let n := 2520*(1062347*s+851279)
+    let k := 16
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 3128) (alpha := 855855) (c := 685813) (floor := 10138)
+  all_goals first | exact bound_3128 | decide
+
+theorem mod23_rootline_partial_r27170_c13 (s : ℕ) :
+    let n := 2520*(1062347*s+627627)
+    let k := 16
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 3128) (alpha := 855855) (c := 505633) (floor := 10138)
+  all_goals first | exact bound_3128 | decide
+
+theorem mod23_rootline_partial_r29601_c19 (s : ℕ) :
+    let n := 2520*(1062347*s+907192)
+    let k := 16
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 3128) (alpha := 855855) (c := 730858) (floor := 10138)
+  all_goals first | exact bound_3128 | decide
+
+theorem mod23_rootline_partial_r32032_c2 (s : ℕ) :
+    let n := 2520*(1062347*s+124410)
+    let k := 16
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 3128) (alpha := 855855) (c := 100228) (floor := 10138)
+  all_goals first | exact bound_3128 | decide
+
+theorem mod23_rootline_partial_r44187_c9 (s : ℕ) :
+    let n := 2520*(1062347*s+459888)
+    let k := 16
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 3128) (alpha := 855855) (c := 370498) (floor := 10138)
+  all_goals first | exact bound_3128 | decide
+
+private theorem bound_3496 (q : ℕ) (hq : 108644 ≤ q) : 16+2 < σ 0 (3496*q) := by
+  let S : Finset ℕ := {1, 2, 4, 8, 19, 23, 38, 46, 76, 92}
+  let T : Finset ℕ := {38, 46, 76, 92, 152, 184, 437, 874, 1748, 3496}
+  have bound := paired_divisors (d := 3496) (q := q) (lo := 92) (hi := 38) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 16+2 < S.card + T.card) bound
+
+theorem mod23_rootline_partial_r1287_c10 (s : ℕ) :
+    let n := 2520*(1062347*s+463177)
+    let k := 16
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 3496) (alpha := 765765) (c := 333869) (floor := 108644)
+  all_goals first | exact bound_3496 | decide
+
+theorem mod23_rootline_partial_r12155_c3 (s : ℕ) :
+    let n := 2520*(1062347*s+150722)
+    let k := 16
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 3496) (alpha := 765765) (c := 108644) (floor := 108644)
+  all_goals first | exact bound_3496 | decide
+
+theorem mod23_rootline_partial_r20306_c15 (s : ℕ) :
+    let n := 2520*(1062347*s+713141)
+    let k := 16
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 3496) (alpha := 765765) (c := 514049) (floor := 108644)
+  all_goals first | exact bound_3496 | decide
+
+theorem mod23_rootline_partial_r28457_c4 (s : ℕ) :
+    let n := 2520*(1062347*s+213213)
+    let k := 16
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 3496) (alpha := 765765) (c := 153689) (floor := 108644)
+  all_goals first | exact bound_3496 | decide
+
+theorem mod23_rootline_partial_r36608_c16 (s : ℕ) :
+    let n := 2520*(1062347*s+775632)
+    let k := 16
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 3496) (alpha := 765765) (c := 559094) (floor := 108644)
+  all_goals first | exact bound_3496 | decide
+
+private theorem bound_4232 (q : ℕ) (hq : 17456 ≤ q) : 8+2 < σ 0 (4232*q) := by
+  let S : Finset ℕ := {1, 2, 4, 8, 23, 46}
+  let T : Finset ℕ := {92, 184, 529, 1058, 2116, 4232}
+  have bound := paired_divisors (d := 4232) (q := q) (lo := 46) (hi := 92) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 8+2 < S.card + T.card) bound
+
+theorem mod529_rootline_partial_r0_s320 (s : ℕ) :
+    let n := 2520*(24433981*s+14780480)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 8801231) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r858_s130 (s : ℕ) :
+    let n := 2520*(24433981*s+6005428)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 3576011) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r1287_s35 (s : ℕ) :
+    let n := 2520*(24433981*s+1617902)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 963401) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r1716_s469 (s : ℕ) :
+    let n := 2520*(24433981*s+21664357)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 12900326) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r2431_s487 (s : ℕ) :
+    let n := 2520*(24433981*s+22496474)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 13395821) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r2574_s279 (s : ℕ) :
+    let n := 2520*(24433981*s+12889305)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 7675106) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r4862_s125 (s : ℕ) :
+    let n := 2520*(24433981*s+5778487)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 3440876) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r5291_s30 (s : ℕ) :
+    let n := 2520*(24433981*s+1390961)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 828266) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r6149_s369 (s : ℕ) :
+    let n := 2520*(24433981*s+17049890)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 10152581) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r8151_s102 (s : ℕ) :
+    let n := 2520*(24433981*s+4719429)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 2810246) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r9009_s441 (s : ℕ) :
+    let n := 2520*(24433981*s+20378358)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 12134561) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r9867_s251 (s : ℕ) :
+    let n := 2520*(24433981*s+11603306)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 6909341) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r10582_s269 (s : ℕ) :
+    let n := 2520*(24433981*s+12435423)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 7404836) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r12155_s97 (s : ℕ) :
+    let n := 2520*(24433981*s+4492488)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 2675111) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r12584_s2 (s : ℕ) :
+    let n := 2520*(24433981*s+104962)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 62501) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r13013_s436 (s : ℕ) :
+    let n := 2520*(24433981*s+20151417)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 11999426) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r13442_s341 (s : ℕ) :
+    let n := 2520*(24433981*s+15763891)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 9386816) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r16302_s413 (s : ℕ) :
+    let n := 2520*(24433981*s+19092359)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 11368796) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r17017_s431 (s : ℕ) :
+    let n := 2520*(24433981*s+19924476)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 11864291) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r17160_s223 (s : ℕ) :
+    let n := 2520*(24433981*s+10317307)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 6143576) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r18733_s51 (s : ℕ) :
+    let n := 2520*(24433981*s+2374372)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 1413851) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r19877_s503 (s : ℕ) :
+    let n := 2520*(24433981*s+23252944)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 13846271) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r20306_s408 (s : ℕ) :
+    let n := 2520*(24433981*s+18865418)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 11233661) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r20735_s313 (s : ℕ) :
+    let n := 2520*(24433981*s+14477892)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 8621051) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r21164_s218 (s : ℕ) :
+    let n := 2520*(24433981*s+10090366)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 6008441) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r24310_s403 (s : ℕ) :
+    let n := 2520*(24433981*s+18638477)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 11098526) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r24453_s195 (s : ℕ) :
+    let n := 2520*(24433981*s+9031308)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 5377811) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r25168_s213 (s : ℕ) :
+    let n := 2520*(24433981*s+9863425)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 5873306) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r27170_s475 (s : ℕ) :
+    let n := 2520*(24433981*s+21966945)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 13080506) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r28028_s285 (s : ℕ) :
+    let n := 2520*(24433981*s+13191893)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 7855286) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r28457_s190 (s : ℕ) :
+    let n := 2520*(24433981*s+8804367)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 5242676) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r29315_s0 (s : ℕ) :
+    let n := 2520*(24433981*s+29315)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 17456) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r29601_s113 (s : ℕ) :
+    let n := 2520*(24433981*s+5248958)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 3125561) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r31603_s375 (s : ℕ) :
+    let n := 2520*(24433981*s+17352478)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 10332761) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r32032_s280 (s : ℕ) :
+    let n := 2520*(24433981*s+12964952)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 7720151) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r32461_s185 (s : ℕ) :
+    let n := 2520*(24433981*s+8577426)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 5107541) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r35321_s257 (s : ℕ) :
+    let n := 2520*(24433981*s+11905894)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 7089521) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r36608_s501 (s : ℕ) :
+    let n := 2520*(24433981*s+23177297)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 13801226) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r37752_s424 (s : ℕ) :
+    let n := 2520*(24433981*s+19621888)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 11684111) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r38896_s347 (s : ℕ) :
+    let n := 2520*(24433981*s+16066479)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 9566996) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+theorem mod529_rootline_partial_r44187_s57 (s : ℕ) :
+    let n := 2520*(24433981*s+2676960)
+    let k := 8
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4232) (alpha := 14549535) (c := 1594031) (floor := 17456)
+  all_goals first | exact bound_4232 | decide
+
+private theorem bound_4761 (q : ℕ) (hq : 312751 ≤ q) : 9+2 < σ 0 (4761*q) := by
+  let S : Finset ℕ := {1, 3, 9, 23, 69, 207}
+  let T : Finset ℕ := {23, 69, 207, 529, 1587, 4761}
+  have bound := paired_divisors (d := 4761) (q := q) (lo := 207) (hi := 23) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 9+2 < S.card + T.card) bound
+
+theorem mod529_rootline_partial_r0_s360 (s : ℕ) :
+    let n := 2520*(24433981*s+16628040)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 8801231) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r858_s170 (s : ℕ) :
+    let n := 2520*(24433981*s+7852988)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 4156591) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r1287_s75 (s : ℕ) :
+    let n := 2520*(24433981*s+3465462)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 1834271) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r1716_s509 (s : ℕ) :
+    let n := 2520*(24433981*s+23511917)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 12444871) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r2431_s527 (s : ℕ) :
+    let n := 2520*(24433981*s+24344034)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 12885311) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r2574_s319 (s : ℕ) :
+    let n := 2520*(24433981*s+14736865)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 7800231) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r4862_s165 (s : ℕ) :
+    let n := 2520*(24433981*s+7626047)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 4036471) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r5291_s70 (s : ℕ) :
+    let n := 2520*(24433981*s+3238521)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 1714151) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r6149_s409 (s : ℕ) :
+    let n := 2520*(24433981*s+18897450)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 10002431) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r8151_s142 (s : ℕ) :
+    let n := 2520*(24433981*s+6566989)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 3475911) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r9009_s481 (s : ℕ) :
+    let n := 2520*(24433981*s+22225918)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 11764191) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r9867_s291 (s : ℕ) :
+    let n := 2520*(24433981*s+13450866)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 7119551) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r10582_s309 (s : ℕ) :
+    let n := 2520*(24433981*s+14282983)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 7559991) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r12155_s137 (s : ℕ) :
+    let n := 2520*(24433981*s+6340048)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 3355791) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r12584_s42 (s : ℕ) :
+    let n := 2520*(24433981*s+1952522)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 1033471) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r13013_s476 (s : ℕ) :
+    let n := 2520*(24433981*s+21998977)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 11644071) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r13442_s381 (s : ℕ) :
+    let n := 2520*(24433981*s+17611451)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 9321751) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r16302_s453 (s : ℕ) :
+    let n := 2520*(24433981*s+20939919)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 11083511) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r17017_s471 (s : ℕ) :
+    let n := 2520*(24433981*s+21772036)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 11523951) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r17160_s263 (s : ℕ) :
+    let n := 2520*(24433981*s+12164867)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 6438871) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r18733_s91 (s : ℕ) :
+    let n := 2520*(24433981*s+4221932)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 2234671) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r19877_s14 (s : ℕ) :
+    let n := 2520*(24433981*s+666523)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 352791) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r20306_s448 (s : ℕ) :
+    let n := 2520*(24433981*s+20712978)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 10963391) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r20735_s353 (s : ℕ) :
+    let n := 2520*(24433981*s+16325452)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 8641071) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r21164_s258 (s : ℕ) :
+    let n := 2520*(24433981*s+11937926)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 6318751) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r24310_s443 (s : ℕ) :
+    let n := 2520*(24433981*s+20486037)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 10843271) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r24453_s235 (s : ℕ) :
+    let n := 2520*(24433981*s+10878868)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 5758191) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r25168_s253 (s : ℕ) :
+    let n := 2520*(24433981*s+11710985)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 6198631) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r27170_s515 (s : ℕ) :
+    let n := 2520*(24433981*s+23814505)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 12605031) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r28028_s325 (s : ℕ) :
+    let n := 2520*(24433981*s+15039453)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 7960391) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r28457_s230 (s : ℕ) :
+    let n := 2520*(24433981*s+10651927)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 5638071) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r29315_s40 (s : ℕ) :
+    let n := 2520*(24433981*s+1876875)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 993431) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r29601_s153 (s : ℕ) :
+    let n := 2520*(24433981*s+7096518)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 3756191) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r31603_s415 (s : ℕ) :
+    let n := 2520*(24433981*s+19200038)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 10162591) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r32032_s320 (s : ℕ) :
+    let n := 2520*(24433981*s+14812512)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 7840271) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r35321_s297 (s : ℕ) :
+    let n := 2520*(24433981*s+13753454)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 7279711) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r36608_s12 (s : ℕ) :
+    let n := 2520*(24433981*s+590876)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 312751) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r37752_s464 (s : ℕ) :
+    let n := 2520*(24433981*s+21469448)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 11363791) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r38896_s387 (s : ℕ) :
+    let n := 2520*(24433981*s+17914039)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 9481911) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+theorem mod529_rootline_partial_r44187_s97 (s : ℕ) :
+    let n := 2520*(24433981*s+4524520)
+    let k := 9
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 4761) (alpha := 12932920) (c := 2394831) (floor := 312751)
+  all_goals first | exact bound_4761 | decide
+
+private theorem bound_5290 (q : ℕ) (hq : 440879 ≤ q) : 10+2 < σ 0 (5290*q) := by
+  let S : Finset ℕ := {1, 2, 5, 10, 23, 46, 115}
+  let T : Finset ℕ := {46, 115, 230, 529, 1058, 2645, 5290}
+  have bound := paired_divisors (d := 5290) (q := q) (lo := 115) (hi := 46) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 10+2 < S.card + T.card) bound
+
+theorem mod529_rootline_partial_r0_s400 (s : ℕ) :
+    let n := 2520*(24433981*s+18475600)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 8801231) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r858_s210 (s : ℕ) :
+    let n := 2520*(24433981*s+9700548)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 4621055) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r1287_s115 (s : ℕ) :
+    let n := 2520*(24433981*s+5313022)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 2530967) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r1716_s20 (s : ℕ) :
+    let n := 2520*(24433981*s+925496)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 440879) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r2431_s38 (s : ℕ) :
+    let n := 2520*(24433981*s+1757613)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 837275) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r2574_s359 (s : ℕ) :
+    let n := 2520*(24433981*s+16584425)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 7900331) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r4862_s205 (s : ℕ) :
+    let n := 2520*(24433981*s+9473607)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 4512947) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r5291_s110 (s : ℕ) :
+    let n := 2520*(24433981*s+5086081)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 2422859) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r6149_s449 (s : ℕ) :
+    let n := 2520*(24433981*s+20745010)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 9882311) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r8151_s182 (s : ℕ) :
+    let n := 2520*(24433981*s+8414549)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 4008443) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r9009_s521 (s : ℕ) :
+    let n := 2520*(24433981*s+24073478)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 11467895) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r9867_s331 (s : ℕ) :
+    let n := 2520*(24433981*s+15298426)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 7287719) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r10582_s349 (s : ℕ) :
+    let n := 2520*(24433981*s+16130543)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 7684115) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r12155_s177 (s : ℕ) :
+    let n := 2520*(24433981*s+8187608)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 3900335) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r12584_s82 (s : ℕ) :
+    let n := 2520*(24433981*s+3800082)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 1810247) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r13013_s516 (s : ℕ) :
+    let n := 2520*(24433981*s+23846537)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 11359787) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r13442_s421 (s : ℕ) :
+    let n := 2520*(24433981*s+19459011)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 9269699) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r16302_s493 (s : ℕ) :
+    let n := 2520*(24433981*s+22787479)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 10855283) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r17017_s511 (s : ℕ) :
+    let n := 2520*(24433981*s+23619596)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 11251679) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r17160_s303 (s : ℕ) :
+    let n := 2520*(24433981*s+14012427)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 6675107) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r18733_s131 (s : ℕ) :
+    let n := 2520*(24433981*s+6069492)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 2891327) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r19877_s54 (s : ℕ) :
+    let n := 2520*(24433981*s+2514083)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 1197635) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r20306_s488 (s : ℕ) :
+    let n := 2520*(24433981*s+22560538)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 10747175) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r20735_s393 (s : ℕ) :
+    let n := 2520*(24433981*s+18173012)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 8657087) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r21164_s298 (s : ℕ) :
+    let n := 2520*(24433981*s+13785486)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 6566999) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r24310_s483 (s : ℕ) :
+    let n := 2520*(24433981*s+22333597)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 10639067) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r24453_s275 (s : ℕ) :
+    let n := 2520*(24433981*s+12726428)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 6062495) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r25168_s293 (s : ℕ) :
+    let n := 2520*(24433981*s+13558545)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 6458891) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r27170_s26 (s : ℕ) :
+    let n := 2520*(24433981*s+1228084)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 585023) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r28028_s365 (s : ℕ) :
+    let n := 2520*(24433981*s+16887013)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 8044475) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r28457_s270 (s : ℕ) :
+    let n := 2520*(24433981*s+12499487)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 5954387) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r29315_s80 (s : ℕ) :
+    let n := 2520*(24433981*s+3724435)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 1774211) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r29601_s193 (s : ℕ) :
+    let n := 2520*(24433981*s+8944078)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 4260695) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r31603_s455 (s : ℕ) :
+    let n := 2520*(24433981*s+21047598)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 10026455) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r32461_s265 (s : ℕ) :
+    let n := 2520*(24433981*s+12272546)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 5846279) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r35321_s337 (s : ℕ) :
+    let n := 2520*(24433981*s+15601014)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 7431863) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r36608_s52 (s : ℕ) :
+    let n := 2520*(24433981*s+2438436)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 1161599) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r37752_s504 (s : ℕ) :
+    let n := 2520*(24433981*s+23317008)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 11107535) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r38896_s427 (s : ℕ) :
+    let n := 2520*(24433981*s+19761599)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 9413843) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+theorem mod529_rootline_partial_r44187_s137 (s : ℕ) :
+    let n := 2520*(24433981*s+6372080)
+    let k := 10
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5290) (alpha := 11639628) (c := 3035471) (floor := 440879)
+  all_goals first | exact bound_5290 | decide
+
+private theorem bound_5474 (q : ℕ) (hq : 30809 ≤ q) : 14+2 < σ 0 (5474*q) := by
+  let S : Finset ℕ := {1, 2, 7, 14, 17, 23, 34, 46, 119}
+  let T : Finset ℕ := {46, 119, 161, 238, 322, 391, 782, 2737, 5474}
+  have bound := paired_divisors (d := 5474) (q := q) (lo := 119) (hi := 46) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 14+2 < S.card + T.card) bound
+
+theorem mod23_rootline_partial_r1287_c22 (s : ℕ) :
+    let n := 2520*(1062347*s+1017445)
+    let k := 14
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5474) (alpha := 489060) (c := 468389) (floor := 30809)
+  all_goals first | exact bound_5474 | decide
+
+theorem mod23_rootline_partial_r6149_c11 (s : ℕ) :
+    let n := 2520*(1062347*s+514228)
+    let k := 14
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5474) (alpha := 489060) (c := 236729) (floor := 30809)
+  all_goals first | exact bound_5474 | decide
+
+theorem mod23_rootline_partial_r13442_c6 (s : ℕ) :
+    let n := 2520*(1062347*s+290576)
+    let k := 14
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5474) (alpha := 489060) (c := 133769) (floor := 30809)
+  all_goals first | exact bound_5474 | decide
+
+theorem mod23_rootline_partial_r20735_c1 (s : ℕ) :
+    let n := 2520*(1062347*s+66924)
+    let k := 14
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5474) (alpha := 489060) (c := 30809) (floor := 30809)
+  all_goals first | exact bound_5474 | decide
+
+theorem mod23_rootline_partial_r28028_c19 (s : ℕ) :
+    let n := 2520*(1062347*s+905619)
+    let k := 14
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5474) (alpha := 489060) (c := 416909) (floor := 30809)
+  all_goals first | exact bound_5474 | decide
+
+theorem mod23_rootline_partial_r35321_c14 (s : ℕ) :
+    let n := 2520*(1062347*s+681967)
+    let k := 14
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5474) (alpha := 489060) (c := 313949) (floor := 30809)
+  all_goals first | exact bound_5474 | decide
+
+theorem mod23_rootline_partial_r37752_c20 (s : ℕ) :
+    let n := 2520*(1062347*s+961532)
+    let k := 14
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5474) (alpha := 489060) (c := 442649) (floor := 30809)
+  all_goals first | exact bound_5474 | decide
+
+private theorem bound_5865 (q : ℕ) (hq : 65129 ≤ q) : 15+2 < σ 0 (5865*q) := by
+  let S : Finset ℕ := {1, 3, 5, 15, 17, 23, 51, 69, 85}
+  let T : Finset ℕ := {69, 85, 115, 255, 345, 391, 1173, 1955, 5865}
+  have bound := paired_divisors (d := 5865) (q := q) (lo := 85) (hi := 69) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 15+2 < S.card + T.card) bound
+
+theorem mod23_rootline_partial_r858_c19 (s : ℕ) :
+    let n := 2520*(1062347*s+878449)
+    let k := 15
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5865) (alpha := 456456) (c := 377441) (floor := 65129)
+  all_goals first | exact bound_5865 | decide
+
+theorem mod23_rootline_partial_r8151_c14 (s : ℕ) :
+    let n := 2520*(1062347*s+654797)
+    let k := 15
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5865) (alpha := 456456) (c := 281345) (floor := 65129)
+  all_goals first | exact bound_5865 | decide
+
+theorem mod23_rootline_partial_r10582_c20 (s : ℕ) :
+    let n := 2520*(1062347*s+934362)
+    let k := 15
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5865) (alpha := 456456) (c := 401465) (floor := 65129)
+  all_goals first | exact bound_5865 | decide
+
+theorem mod23_rootline_partial_r13013_c3 (s : ℕ) :
+    let n := 2520*(1062347*s+151580)
+    let k := 15
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5865) (alpha := 456456) (c := 65129) (floor := 65129)
+  all_goals first | exact bound_5865 | decide
+
+theorem mod23_rootline_partial_r20306_c21 (s : ℕ) :
+    let n := 2520*(1062347*s+990275)
+    let k := 15
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5865) (alpha := 456456) (c := 425489) (floor := 65129)
+  all_goals first | exact bound_5865 | decide
+
+theorem mod23_rootline_partial_r25168_c10 (s : ℕ) :
+    let n := 2520*(1062347*s+487058)
+    let k := 15
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5865) (alpha := 456456) (c := 209273) (floor := 65129)
+  all_goals first | exact bound_5865 | decide
+
+theorem mod23_rootline_partial_r32461_c5 (s : ℕ) :
+    let n := 2520*(1062347*s+263406)
+    let k := 15
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 5865) (alpha := 456456) (c := 113177) (floor := 65129)
+  all_goals first | exact bound_5865 | decide
+
+private theorem bound_6118 (q : ℕ) (hq : 176587 ≤ q) : 14+2 < σ 0 (6118*q) := by
+  let S : Finset ℕ := {1, 2, 7, 14, 19, 23, 38, 46, 133}
+  let T : Finset ℕ := {46, 133, 161, 266, 322, 437, 874, 3059, 6118}
+  have bound := paired_divisors (d := 6118) (q := q) (lo := 133) (hi := 46) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 14+2 < S.card + T.card) bound
+
+theorem mod23_rootline_partial_r4862_c20 (s : ℕ) :
+    let n := 2520*(1062347*s+928642)
+    let k := 14
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 6118) (alpha := 437580) (c := 382507) (floor := 176587)
+  all_goals first | exact bound_6118 | decide
+
+theorem mod23_rootline_partial_r13013_c9 (s : ℕ) :
+    let n := 2520*(1062347*s+428714)
+    let k := 14
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 6118) (alpha := 437580) (c := 176587) (floor := 176587)
+  all_goals first | exact bound_6118 | decide
+
+theorem mod23_rootline_partial_r21164_c21 (s : ℕ) :
+    let n := 2520*(1062347*s+991133)
+    let k := 14
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 6118) (alpha := 437580) (c := 408247) (floor := 176587)
+  all_goals first | exact bound_6118 | decide
+
+theorem mod23_rootline_partial_r29315_c10 (s : ℕ) :
+    let n := 2520*(1062347*s+491205)
+    let k := 14
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 6118) (alpha := 437580) (c := 202327) (floor := 176587)
+  all_goals first | exact bound_6118 | decide
+
+theorem mod23_rootline_partial_r32032_c14 (s : ℕ) :
+    let n := 2520*(1062347*s+678678)
+    let k := 14
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 6118) (alpha := 437580) (c := 279547) (floor := 176587)
+  all_goals first | exact bound_6118 | decide
+
+private theorem bound_6555 (q : ℕ) (hq : 39307 ≤ q) : 15+2 < σ 0 (6555*q) := by
+  let S : Finset ℕ := {1, 3, 5, 15, 19, 23, 57, 69, 95}
+  let T : Finset ℕ := {69, 95, 115, 285, 345, 437, 1311, 2185, 6555}
+  have bound := paired_divisors (d := 6555) (q := q) (lo := 95) (hi := 69) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 15+2 < S.card + T.card) bound
+
+theorem mod23_rootline_partial_r1716_c13 (s : ℕ) :
+    let n := 2520*(1062347*s+602173)
+    let k := 15
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 6555) (alpha := 408408) (c := 231499) (floor := 39307)
+  all_goals first | exact bound_6555 | decide
+
+theorem mod23_rootline_partial_r9867_c2 (s : ℕ) :
+    let n := 2520*(1062347*s+102245)
+    let k := 15
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 6555) (alpha := 408408) (c := 39307) (floor := 39307)
+  all_goals first | exact bound_6555 | decide
+
+theorem mod23_rootline_partial_r12584_c6 (s : ℕ) :
+    let n := 2520*(1062347*s+289718)
+    let k := 15
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 6555) (alpha := 408408) (c := 111379) (floor := 39307)
+  all_goals first | exact bound_6555 | decide
+
+theorem mod23_rootline_partial_r20735_c18 (s : ℕ) :
+    let n := 2520*(1062347*s+852137)
+    let k := 15
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 6555) (alpha := 408408) (c := 327595) (floor := 39307)
+  all_goals first | exact bound_6555 | decide
+
+theorem mod23_rootline_partial_r31603_c11 (s : ℕ) :
+    let n := 2520*(1062347*s+539682)
+    let k := 15
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 6555) (alpha := 408408) (c := 207475) (floor := 39307)
+  all_goals first | exact bound_6555 | decide
+
+private theorem bound_9522 (q : ℕ) (hq : 12451 ≤ q) : 18+2 < σ 0 (9522*q) := by
+  let S : Finset ℕ := {1, 2, 3, 6, 9, 18, 23, 46, 69, 138, 207}
+  let T : Finset ℕ := {46, 69, 138, 207, 414, 529, 1058, 1587, 3174, 4761, 9522}
+  have bound := paired_divisors (d := 9522) (q := q) (lo := 207) (hi := 46) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 18+2 < S.card + T.card) bound
+
+theorem mod529_rootline_partial_r0_s191 (s : ℕ) :
+    let n := 2520*(24433981*s+8822099)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 2334771) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r858_s1 (s : ℕ) :
+    let n := 2520*(24433981*s+47047)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 12451) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r1287_s435 (s : ℕ) :
+    let n := 2520*(24433981*s+20093502)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 5317751) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r1716_s340 (s : ℕ) :
+    let n := 2520*(24433981*s+15705976)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 4156591) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r2431_s358 (s : ℕ) :
+    let n := 2520*(24433981*s+16538093)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 4376811) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r2574_s150 (s : ℕ) :
+    let n := 2520*(24433981*s+6930924)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 1834271) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r4862_s525 (s : ℕ) :
+    let n := 2520*(24433981*s+24254087)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 6418851) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r5291_s430 (s : ℕ) :
+    let n := 2520*(24433981*s+19866561)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 5257691) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r6149_s240 (s : ℕ) :
+    let n := 2520*(24433981*s+11091509)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 2935371) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r8151_s502 (s : ℕ) :
+    let n := 2520*(24433981*s+23195029)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 6138571) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r9009_s312 (s : ℕ) :
+    let n := 2520*(24433981*s+14419977)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 3816251) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r9867_s122 (s : ℕ) :
+    let n := 2520*(24433981*s+5644925)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 1493931) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r10582_s140 (s : ℕ) :
+    let n := 2520*(24433981*s+6477042)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 1714151) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r12155_s497 (s : ℕ) :
+    let n := 2520*(24433981*s+22968088)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 6078511) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r12584_s402 (s : ℕ) :
+    let n := 2520*(24433981*s+18580562)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 4917351) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r13013_s307 (s : ℕ) :
+    let n := 2520*(24433981*s+14193036)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 3756191) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r13442_s212 (s : ℕ) :
+    let n := 2520*(24433981*s+9805510)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 2595031) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r16302_s284 (s : ℕ) :
+    let n := 2520*(24433981*s+13133978)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 3475911) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r17017_s302 (s : ℕ) :
+    let n := 2520*(24433981*s+13966095)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 3696131) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r17160_s94 (s : ℕ) :
+    let n := 2520*(24433981*s+4358926)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 1153591) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r18733_s451 (s : ℕ) :
+    let n := 2520*(24433981*s+20849972)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 5517951) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r19877_s374 (s : ℕ) :
+    let n := 2520*(24433981*s+17294563)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 4577011) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r20306_s279 (s : ℕ) :
+    let n := 2520*(24433981*s+12907037)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 3415851) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r20735_s184 (s : ℕ) :
+    let n := 2520*(24433981*s+8519511)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 2254691) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r21164_s89 (s : ℕ) :
+    let n := 2520*(24433981*s+4131985)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 1093531) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r24310_s274 (s : ℕ) :
+    let n := 2520*(24433981*s+12680096)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 3355791) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r24453_s66 (s : ℕ) :
+    let n := 2520*(24433981*s+3072927)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 813251) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r25168_s84 (s : ℕ) :
+    let n := 2520*(24433981*s+3905044)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 1033471) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r27170_s346 (s : ℕ) :
+    let n := 2520*(24433981*s+16008564)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 4236671) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r28028_s156 (s : ℕ) :
+    let n := 2520*(24433981*s+7233512)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 1914351) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r28457_s61 (s : ℕ) :
+    let n := 2520*(24433981*s+2845986)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 753191) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r29315_s400 (s : ℕ) :
+    let n := 2520*(24433981*s+18504915)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 4897331) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r29601_s513 (s : ℕ) :
+    let n := 2520*(24433981*s+23724558)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 6278711) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r31603_s246 (s : ℕ) :
+    let n := 2520*(24433981*s+11394097)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 3015451) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r32032_s151 (s : ℕ) :
+    let n := 2520*(24433981*s+7006571)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 1854291) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r32461_s56 (s : ℕ) :
+    let n := 2520*(24433981*s+2619045)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 693131) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r35321_s128 (s : ℕ) :
+    let n := 2520*(24433981*s+5947513)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 1574011) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r36608_s372 (s : ℕ) :
+    let n := 2520*(24433981*s+17218916)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 4556991) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r37752_s295 (s : ℕ) :
+    let n := 2520*(24433981*s+13663507)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 3616051) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r38896_s218 (s : ℕ) :
+    let n := 2520*(24433981*s+10108098)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 2675111) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+theorem mod529_rootline_partial_r44187_s457 (s : ℕ) :
+    let n := 2520*(24433981*s+21152560)
+    let k := 18
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 9522) (alpha := 6466460) (c := 5598031) (floor := 12451)
+  all_goals first | exact bound_9522 | decide
+
+private theorem bound_10580 (q : ℕ) (hq : 26465 ≤ q) : 20+2 < σ 0 (10580*q) := by
+  let S : Finset ℕ := {1, 2, 4, 5, 10, 20, 23, 46, 92, 115, 230, 460}
+  let T : Finset ℕ := {23, 46, 92, 115, 230, 460, 529, 1058, 2116, 2645, 5290, 10580}
+  have bound := paired_divisors (d := 10580) (q := q) (lo := 460) (hi := 23) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 20+2 < S.card + T.card) bound
+
+theorem mod529_rootline_partial_r0_s271 (s : ℕ) :
+    let n := 2520*(24433981*s+12517219)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 2981417) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r858_s81 (s : ℕ) :
+    let n := 2520*(24433981*s+3742167)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 891329) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r1287_s515 (s : ℕ) :
+    let n := 2520*(24433981*s+23788622)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 5666099) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r1716_s420 (s : ℕ) :
+    let n := 2520*(24433981*s+19401096)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 4621055) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r2431_s438 (s : ℕ) :
+    let n := 2520*(24433981*s+20233213)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 4819253) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r2574_s230 (s : ℕ) :
+    let n := 2520*(24433981*s+10626044)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 2530967) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r4862_s76 (s : ℕ) :
+    let n := 2520*(24433981*s+3515226)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 837275) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r5291_s510 (s : ℕ) :
+    let n := 2520*(24433981*s+23561681)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 5612045) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r6149_s320 (s : ℕ) :
+    let n := 2520*(24433981*s+14786629)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 3521957) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r8151_s53 (s : ℕ) :
+    let n := 2520*(24433981*s+2456168)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 585023) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r9009_s392 (s : ℕ) :
+    let n := 2520*(24433981*s+18115097)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 4314749) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r9867_s202 (s : ℕ) :
+    let n := 2520*(24433981*s+9340045)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 2224661) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r10582_s220 (s : ℕ) :
+    let n := 2520*(24433981*s+10172162)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 2422859) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r12155_s48 (s : ℕ) :
+    let n := 2520*(24433981*s+2229227)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 530969) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r12584_s482 (s : ℕ) :
+    let n := 2520*(24433981*s+22275682)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 5305739) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r13013_s387 (s : ℕ) :
+    let n := 2520*(24433981*s+17888156)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 4260695) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r13442_s292 (s : ℕ) :
+    let n := 2520*(24433981*s+13500630)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 3215651) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r16302_s364 (s : ℕ) :
+    let n := 2520*(24433981*s+16829098)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 4008443) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r17017_s382 (s : ℕ) :
+    let n := 2520*(24433981*s+17661215)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 4206641) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r17160_s174 (s : ℕ) :
+    let n := 2520*(24433981*s+8054046)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 1918355) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r18733_s2 (s : ℕ) :
+    let n := 2520*(24433981*s+111111)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 26465) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r19877_s454 (s : ℕ) :
+    let n := 2520*(24433981*s+20989683)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 4999433) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r20306_s359 (s : ℕ) :
+    let n := 2520*(24433981*s+16602157)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 3954389) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r20735_s264 (s : ℕ) :
+    let n := 2520*(24433981*s+12214631)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 2909345) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r21164_s169 (s : ℕ) :
+    let n := 2520*(24433981*s+7827105)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 1864301) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r24310_s354 (s : ℕ) :
+    let n := 2520*(24433981*s+16375216)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 3900335) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r24453_s146 (s : ℕ) :
+    let n := 2520*(24433981*s+6768047)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 1612049) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r25168_s164 (s : ℕ) :
+    let n := 2520*(24433981*s+7600164)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 1810247) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r27170_s426 (s : ℕ) :
+    let n := 2520*(24433981*s+19703684)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 4693127) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r28028_s236 (s : ℕ) :
+    let n := 2520*(24433981*s+10928632)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 2603039) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r28457_s141 (s : ℕ) :
+    let n := 2520*(24433981*s+6541106)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 1557995) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r29315_s480 (s : ℕ) :
+    let n := 2520*(24433981*s+22200035)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 5287721) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r29601_s64 (s : ℕ) :
+    let n := 2520*(24433981*s+2985697)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 711149) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r31603_s326 (s : ℕ) :
+    let n := 2520*(24433981*s+15089217)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 3594029) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r32032_s231 (s : ℕ) :
+    let n := 2520*(24433981*s+10701691)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 2548985) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r32461_s136 (s : ℕ) :
+    let n := 2520*(24433981*s+6314165)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 1503941) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r35321_s208 (s : ℕ) :
+    let n := 2520*(24433981*s+9642633)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 2296733) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r36608_s452 (s : ℕ) :
+    let n := 2520*(24433981*s+20914036)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 4981415) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r37752_s375 (s : ℕ) :
+    let n := 2520*(24433981*s+17358627)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 4134569) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r38896_s298 (s : ℕ) :
+    let n := 2520*(24433981*s+13803218)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 3287723) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+theorem mod529_rootline_partial_r44187_s8 (s : ℕ) :
+    let n := 2520*(24433981*s+413699)
+    let k := 20
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10580) (alpha := 5819814) (c := 98537) (floor := 26465)
+  all_goals first | exact bound_10580 | decide
+
+private theorem bound_10948 (q : ℕ) (hq : 69419 ≤ q) : 28+2 < σ 0 (10948*q) := by
+  let S : Finset ℕ := {1, 2, 4, 7, 14, 17, 23, 28, 34, 46, 68, 92, 119, 161, 238, 322}
+  let T : Finset ℕ := {34, 46, 68, 92, 119, 161, 238, 322, 391, 476, 644, 782, 1564, 2737, 5474, 10948}
+  have bound := paired_divisors (d := 10948) (q := q) (lo := 322) (hi := 34) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 28+2 < S.card + T.card) bound
+
+theorem mod23_rootline_partial_r2574_c21 (s : ℕ) :
+    let n := 2520*(1062347*s+972543)
+    let k := 28
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10948) (alpha := 244530) (c := 223859) (floor := 69419)
+  all_goals first | exact bound_10948 | decide
+
+theorem mod23_rootline_partial_r9867_c16 (s : ℕ) :
+    let n := 2520*(1062347*s+748891)
+    let k := 28
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10948) (alpha := 244530) (c := 172379) (floor := 69419)
+  all_goals first | exact bound_10948 | decide
+
+theorem mod23_rootline_partial_r17160_c11 (s : ℕ) :
+    let n := 2520*(1062347*s+525239)
+    let k := 28
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10948) (alpha := 244530) (c := 120899) (floor := 69419)
+  all_goals first | exact bound_10948 | decide
+
+theorem mod23_rootline_partial_r24453_c6 (s : ℕ) :
+    let n := 2520*(1062347*s+301587)
+    let k := 28
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10948) (alpha := 244530) (c := 69419) (floor := 69419)
+  all_goals first | exact bound_10948 | decide
+
+theorem mod23_rootline_partial_r29315_c18 (s : ℕ) :
+    let n := 2520*(1062347*s+860717)
+    let k := 28
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10948) (alpha := 244530) (c := 198119) (floor := 69419)
+  all_goals first | exact bound_10948 | decide
+
+theorem mod23_rootline_partial_r36608_c13 (s : ℕ) :
+    let n := 2520*(1062347*s+637065)
+    let k := 28
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 10948) (alpha := 244530) (c := 146639) (floor := 69419)
+  all_goals first | exact bound_10948 | decide
+
+private theorem bound_11730 (q : ℕ) (hq : 53117 ≤ q) : 30+2 < σ 0 (11730*q) := by
+  let S : Finset ℕ := {1, 2, 3, 5, 6, 10, 15, 17, 23, 30, 34, 46, 51, 69, 85, 102, 115}
+  let T : Finset ℕ := {102, 115, 138, 170, 230, 255, 345, 391, 510, 690, 782, 1173, 1955, 2346, 3910, 5865, 11730}
+  have bound := paired_divisors (d := 11730) (q := q) (lo := 115) (hi := 102) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 30+2 < S.card + T.card) bound
+
+theorem mod23_rootline_partial_r1716_c15 (s : ℕ) :
+    let n := 2520*(1062347*s+694551)
+    let k := 30
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 11730) (alpha := 228228) (c := 149213) (floor := 53117)
+  all_goals first | exact bound_11730 | decide
+
+theorem mod23_rootline_partial_r9009_c10 (s : ℕ) :
+    let n := 2520*(1062347*s+470899)
+    let k := 30
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 11730) (alpha := 228228) (c := 101165) (floor := 53117)
+  all_goals first | exact bound_11730 | decide
+
+theorem mod23_rootline_partial_r16302_c5 (s : ℕ) :
+    let n := 2520*(1062347*s+247247)
+    let k := 30
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 11730) (alpha := 228228) (c := 53117) (floor := 53117)
+  all_goals first | exact bound_11730 | decide
+
+theorem mod23_rootline_partial_r18733_c11 (s : ℕ) :
+    let n := 2520*(1062347*s+526812)
+    let k := 30
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 11730) (alpha := 228228) (c := 113177) (floor := 53117)
+  all_goals first | exact bound_11730 | decide
+
+theorem mod23_rootline_partial_r21164_c17 (s : ℕ) :
+    let n := 2520*(1062347*s+806377)
+    let k := 30
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 11730) (alpha := 228228) (c := 173237) (floor := 53117)
+  all_goals first | exact bound_11730 | decide
+
+theorem mod23_rootline_partial_r28457_c12 (s : ℕ) :
+    let n := 2520*(1062347*s+582725)
+    let k := 30
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 11730) (alpha := 228228) (c := 125189) (floor := 53117)
+  all_goals first | exact bound_11730 | decide
+
+private theorem bound_12696 (q : ℕ) (hq : 62501 ≤ q) : 24+2 < σ 0 (12696*q) := by
+  let S : Finset ℕ := {1, 2, 3, 4, 6, 8, 12, 23, 24, 46, 69, 92, 138, 184}
+  let T : Finset ℕ := {69, 92, 138, 184, 276, 529, 552, 1058, 1587, 2116, 3174, 4232, 6348, 12696}
+  have bound := paired_divisors (d := 12696) (q := q) (lo := 184) (hi := 69) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 24+2 < S.card + T.card) bound
+
+theorem mod529_rootline_partial_r0_s431 (s : ℕ) :
+    let n := 2520*(24433981*s+19907459)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 3951386) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r858_s241 (s : ℕ) :
+    let n := 2520*(24433981*s+11132407)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 2209646) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r1287_s146 (s : ℕ) :
+    let n := 2520*(24433981*s+6744881)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 1338776) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r1716_s51 (s : ℕ) :
+    let n := 2520*(24433981*s+2357355)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 467906) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r2431_s69 (s : ℕ) :
+    let n := 2520*(24433981*s+3189472)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 633071) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r2574_s390 (s : ℕ) :
+    let n := 2520*(24433981*s+18016284)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 3576011) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r4862_s236 (s : ℕ) :
+    let n := 2520*(24433981*s+10905466)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 2164601) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r5291_s141 (s : ℕ) :
+    let n := 2520*(24433981*s+6517940)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 1293731) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r6149_s480 (s : ℕ) :
+    let n := 2520*(24433981*s+22176869)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 4401836) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r8151_s213 (s : ℕ) :
+    let n := 2520*(24433981*s+9846408)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 1954391) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r9009_s23 (s : ℕ) :
+    let n := 2520*(24433981*s+1071356)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 212651) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r9867_s362 (s : ℕ) :
+    let n := 2520*(24433981*s+16730285)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 3320756) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r10582_s380 (s : ℕ) :
+    let n := 2520*(24433981*s+17562402)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 3485921) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r12155_s208 (s : ℕ) :
+    let n := 2520*(24433981*s+9619467)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 1909346) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r12584_s113 (s : ℕ) :
+    let n := 2520*(24433981*s+5231941)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 1038476) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r13013_s18 (s : ℕ) :
+    let n := 2520*(24433981*s+844415)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 167606) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r13442_s452 (s : ℕ) :
+    let n := 2520*(24433981*s+20890870)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 4146581) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r16302_s524 (s : ℕ) :
+    let n := 2520*(24433981*s+24219338)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 4807241) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r17017_s13 (s : ℕ) :
+    let n := 2520*(24433981*s+617474)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 122561) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r17160_s334 (s : ℕ) :
+    let n := 2520*(24433981*s+15444286)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 3065501) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r18733_s162 (s : ℕ) :
+    let n := 2520*(24433981*s+7501351)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 1488926) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r19877_s85 (s : ℕ) :
+    let n := 2520*(24433981*s+3945942)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 783221) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r20306_s519 (s : ℕ) :
+    let n := 2520*(24433981*s+23992397)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 4762196) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r20735_s424 (s : ℕ) :
+    let n := 2520*(24433981*s+19604871)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 3891326) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r21164_s329 (s : ℕ) :
+    let n := 2520*(24433981*s+15217345)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 3020456) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r24310_s514 (s : ℕ) :
+    let n := 2520*(24433981*s+23765456)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 4717151) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r24453_s306 (s : ℕ) :
+    let n := 2520*(24433981*s+14158287)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 2810246) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r25168_s324 (s : ℕ) :
+    let n := 2520*(24433981*s+14990404)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 2975411) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r27170_s57 (s : ℕ) :
+    let n := 2520*(24433981*s+2659943)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 527966) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r28028_s396 (s : ℕ) :
+    let n := 2520*(24433981*s+18318872)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 3636071) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r28457_s301 (s : ℕ) :
+    let n := 2520*(24433981*s+13931346)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 2765201) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r29315_s111 (s : ℕ) :
+    let n := 2520*(24433981*s+5156294)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 1023461) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r29601_s224 (s : ℕ) :
+    let n := 2520*(24433981*s+10375937)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 2059496) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r31603_s486 (s : ℕ) :
+    let n := 2520*(24433981*s+22479457)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 4461896) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r32032_s391 (s : ℕ) :
+    let n := 2520*(24433981*s+18091931)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 3591026) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r32461_s296 (s : ℕ) :
+    let n := 2520*(24433981*s+13704405)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 2720156) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r35321_s368 (s : ℕ) :
+    let n := 2520*(24433981*s+17032873)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 3380816) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r36608_s83 (s : ℕ) :
+    let n := 2520*(24433981*s+3870295)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 768206) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r37752_s6 (s : ℕ) :
+    let n := 2520*(24433981*s+314886)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 62501) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r38896_s458 (s : ℕ) :
+    let n := 2520*(24433981*s+21193458)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 4206641) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+theorem mod529_rootline_partial_r44187_s168 (s : ℕ) :
+    let n := 2520*(24433981*s+7803939)
+    let k := 24
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 12696) (alpha := 4849845) (c := 1548986) (floor := 62501)
+  all_goals first | exact bound_12696 | decide
+
+private theorem bound_13110 (q : ℕ) (hq : 3271 ≤ q) : 30+2 < σ 0 (13110*q) := by
+  let S : Finset ℕ := {1, 2, 3, 5, 6, 10, 15, 19, 23, 30, 38, 46, 57, 69, 95, 114, 115}
+  let T : Finset ℕ := {114, 115, 138, 190, 230, 285, 345, 437, 570, 690, 874, 1311, 2185, 2622, 4370, 6555, 13110}
+  have bound := paired_divisors (d := 13110) (q := q) (lo := 115) (hi := 114) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 30+2 < S.card + T.card) bound
+
+theorem mod23_rootline_partial_r6149_c7 (s : ℕ) :
+    let n := 2520*(1062347*s+329472)
+    let k := 30
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 13110) (alpha := 204204) (c := 63331) (floor := 3271)
+  all_goals first | exact bound_13110 | decide
+
+theorem mod23_rootline_partial_r17017_c0 (s : ℕ) :
+    let n := 2520*(1062347*s+17017)
+    let k := 30
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 13110) (alpha := 204204) (c := 3271) (floor := 3271)
+  all_goals first | exact bound_13110 | decide
+
+theorem mod23_rootline_partial_r25168_c12 (s : ℕ) :
+    let n := 2520*(1062347*s+579436)
+    let k := 30
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 13110) (alpha := 204204) (c := 111379) (floor := 3271)
+  all_goals first | exact bound_13110 | decide
+
+theorem mod23_rootline_partial_r44187_c17 (s : ℕ) :
+    let n := 2520*(1062347*s+829400)
+    let k := 30
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 13110) (alpha := 204204) (c := 159427) (floor := 3271)
+  all_goals first | exact bound_13110 | decide
+
+private theorem bound_15732 (q : ℕ) (hq : 19287 ≤ q) : 36+2 < σ 0 (15732*q) := by
+  let S : Finset ℕ := {1, 2, 3, 4, 6, 9, 12, 18, 19, 23, 36, 38, 46, 57, 69, 76, 92, 114, 138, 171}
+  let T : Finset ℕ := {92, 114, 138, 171, 207, 228, 276, 342, 414, 437, 684, 828, 874, 1311, 1748, 2622, 3933, 5244, 7866, 15732}
+  have bound := paired_divisors (d := 15732) (q := q) (lo := 171) (hi := 92) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 36+2 < S.card + T.card) bound
+
+theorem mod23_rootline_partial_r858_c8 (s : ℕ) :
+    let n := 2520*(1062347*s+370370)
+    let k := 36
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 15732) (alpha := 170170) (c := 59327) (floor := 19287)
+  all_goals first | exact bound_15732 | decide
+
+theorem mod23_rootline_partial_r9009_c20 (s : ℕ) :
+    let n := 2520*(1062347*s+932789)
+    let k := 36
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 15732) (alpha := 170170) (c := 149417) (floor := 19287)
+  all_goals first | exact bound_15732 | decide
+
+theorem mod23_rootline_partial_r17160_c9 (s : ℕ) :
+    let n := 2520*(1062347*s+432861)
+    let k := 36
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 15732) (alpha := 170170) (c := 69337) (floor := 19287)
+  all_goals first | exact bound_15732 | decide
+
+theorem mod23_rootline_partial_r19877_c13 (s : ℕ) :
+    let n := 2520*(1062347*s+620334)
+    let k := 36
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 15732) (alpha := 170170) (c := 99367) (floor := 19287)
+  all_goals first | exact bound_15732 | decide
+
+theorem mod23_rootline_partial_r28028_c2 (s : ℕ) :
+    let n := 2520*(1062347*s+120406)
+    let k := 36
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 15732) (alpha := 170170) (c := 19287) (floor := 19287)
+  all_goals first | exact bound_15732 | decide
+
+theorem mod23_rootline_partial_r38896_c18 (s : ℕ) :
+    let n := 2520*(1062347*s+870298)
+    let k := 36
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 15732) (alpha := 170170) (c := 139407) (floor := 19287)
+  all_goals first | exact bound_15732 | decide
+
+private theorem bound_59432 (q : ℕ) (hq : 36629 ≤ q) : 32+2 < σ 0 (59432*q) := by
+  let S : Finset ℕ := {1, 2, 4, 8, 17, 19, 23, 34, 38, 46, 68, 76, 92, 136, 152, 184, 323, 391}
+  let T : Finset ℕ := {152, 184, 323, 391, 437, 646, 782, 874, 1292, 1564, 1748, 2584, 3128, 3496, 7429, 14858, 29716, 59432}
+  have bound := paired_divisors (d := 59432) (q := q) (lo := 391) (hi := 152) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 32+2 < S.card + T.card) bound
+
+theorem mod23_rootline_partial_r32461_c18 (s : ℕ) :
+    let n := 2520*(1062347*s+863863)
+    let k := 32
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 59432) (alpha := 45045) (c := 36629) (floor := 36629)
+  all_goals first | exact bound_59432 | decide
+
+private theorem bound_98923 (q : ℕ) (hq : 109183 ≤ q) : 11+2 < σ 0 (98923*q) := by
+  let S : Finset ℕ := {1, 11, 17, 23, 187, 253, 391}
+  let T : Finset ℕ := {253, 391, 529, 4301, 5819, 8993, 98923}
+  have bound := paired_divisors (d := 98923) (q := q) (lo := 391) (hi := 253) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 11+2 < S.card + T.card) bound
+
+theorem mod529_rootline_partial_r2574_s399 (s : ℕ) :
+    let n := 2520*(24433981*s+18431985)
+    let k := 11
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 98923) (alpha := 622440) (c := 469543) (floor := 109183)
+  all_goals first | exact bound_98923 | decide
+
+theorem mod529_rootline_partial_r9867_s371 (s : ℕ) :
+    let n := 2520*(24433981*s+17145986)
+    let k := 11
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 98923) (alpha := 622440) (c := 436783) (floor := 109183)
+  all_goals first | exact bound_98923 | decide
+
+theorem mod529_rootline_partial_r17160_s343 (s : ℕ) :
+    let n := 2520*(24433981*s+15859987)
+    let k := 11
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 98923) (alpha := 622440) (c := 404023) (floor := 109183)
+  all_goals first | exact bound_98923 | decide
+
+theorem mod529_rootline_partial_r24453_s315 (s : ℕ) :
+    let n := 2520*(24433981*s+14573988)
+    let k := 11
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 98923) (alpha := 622440) (c := 371263) (floor := 109183)
+  all_goals first | exact bound_98923 | decide
+
+theorem mod529_rootline_partial_r29315_s120 (s : ℕ) :
+    let n := 2520*(24433981*s+5571995)
+    let k := 11
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 98923) (alpha := 622440) (c := 141943) (floor := 109183)
+  all_goals first | exact bound_98923 | decide
+
+theorem mod529_rootline_partial_r36608_s92 (s : ℕ) :
+    let n := 2520*(24433981*s+4285996)
+    let k := 11
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 98923) (alpha := 622440) (c := 109183) (floor := 109183)
+  all_goals first | exact bound_98923 | decide
+
+private theorem bound_110561 (q : ℕ) (hq : 23549 ≤ q) : 11+2 < σ 0 (110561*q) := by
+  let S : Finset ℕ := {1, 11, 19, 23, 209, 253, 437}
+  let T : Finset ℕ := {253, 437, 529, 4807, 5819, 10051, 110561}
+  have bound := paired_divisors (d := 110561) (q := q) (lo := 437) (hi := 253) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 11+2 < S.card + T.card) bound
+
+theorem mod529_rootline_partial_r6149_s489 (s : ℕ) :
+    let n := 2520*(24433981*s+22592570)
+    let k := 11
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 110561) (alpha := 556920) (c := 514949) (floor := 23549)
+  all_goals first | exact bound_110561 | decide
+
+theorem mod529_rootline_partial_r17017_s22 (s : ℕ) :
+    let n := 2520*(24433981*s+1033175)
+    let k := 11
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 110561) (alpha := 556920) (c := 23549) (floor := 23549)
+  all_goals first | exact bound_110561 | decide
+
+theorem mod529_rootline_partial_r25168_s333 (s : ℕ) :
+    let n := 2520*(24433981*s+15406105)
+    let k := 11
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 110561) (alpha := 556920) (c := 351149) (floor := 23549)
+  all_goals first | exact bound_110561 | decide
+
+theorem mod529_rootline_partial_r44187_s177 (s : ℕ) :
+    let n := 2520*(24433981*s+8219640)
+    let k := 11
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 110561) (alpha := 556920) (c := 187349) (floor := 23549)
+  all_goals first | exact bound_110561 | decide
+
+private theorem bound_116909 (q : ℕ) (hq : 83983 ≤ q) : 13+2 < σ 0 (116909*q) := by
+  let S : Finset ℕ := {1, 13, 17, 23, 221, 299, 391, 529}
+  let T : Finset ℕ := {221, 299, 391, 529, 5083, 6877, 8993, 116909}
+  have bound := paired_divisors (d := 116909) (q := q) (lo := 529) (hi := 221) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 13+2 < S.card + T.card) bound
+
+theorem mod529_rootline_partial_r1716_s140 (s : ℕ) :
+    let n := 2520*(24433981*s+6468176)
+    let k := 13
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 116909) (alpha := 526680) (c := 139423) (floor := 83983)
+  all_goals first | exact bound_116909 | decide
+
+theorem mod529_rootline_partial_r16302_s84 (s : ℕ) :
+    let n := 2520*(24433981*s+3896178)
+    let k := 13
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 116909) (alpha := 526680) (c := 83983) (floor := 83983)
+  all_goals first | exact bound_116909 | decide
+
+theorem mod529_rootline_partial_r18733_s251 (s : ℕ) :
+    let n := 2520*(24433981*s+11612172)
+    let k := 13
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 116909) (alpha := 526680) (c := 250303) (floor := 83983)
+  all_goals first | exact bound_116909 | decide
+
+theorem mod529_rootline_partial_r21164_s418 (s : ℕ) :
+    let n := 2520*(24433981*s+19328166)
+    let k := 13
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 116909) (alpha := 526680) (c := 416623) (floor := 83983)
+  all_goals first | exact bound_116909 | decide
+
+theorem mod529_rootline_partial_r28457_s390 (s : ℕ) :
+    let n := 2520*(24433981*s+18042167)
+    let k := 13
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 116909) (alpha := 526680) (c := 388903) (floor := 83983)
+  all_goals first | exact bound_116909 | decide
+
+private theorem bound_130663 (q : ℕ) (hq : 10949 ≤ q) : 13+2 < σ 0 (130663*q) := by
+  let S : Finset ℕ := {1, 13, 19, 23, 247, 299, 437, 529}
+  let T : Finset ℕ := {247, 299, 437, 529, 5681, 6877, 10051, 130663}
+  have bound := paired_divisors (d := 130663) (q := q) (lo := 529) (hi := 247) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 13+2 < S.card + T.card) bound
+
+theorem mod529_rootline_partial_r2574_s479 (s : ℕ) :
+    let n := 2520*(24433981*s+22127105)
+    let k := 13
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 130663) (alpha := 471240) (c := 426749) (floor := 10949)
+  all_goals first | exact bound_130663 | decide
+
+theorem mod529_rootline_partial_r5291_s230 (s : ℕ) :
+    let n := 2520*(24433981*s+10628761)
+    let k := 13
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 130663) (alpha := 471240) (c := 204989) (floor := 10949)
+  all_goals first | exact bound_130663 | decide
+
+theorem mod529_rootline_partial_r13442_s12 (s : ℕ) :
+    let n := 2520*(24433981*s+567710)
+    let k := 13
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 130663) (alpha := 471240) (c := 10949) (floor := 10949)
+  all_goals first | exact bound_130663 | decide
+
+theorem mod529_rootline_partial_r24310_s74 (s : ℕ) :
+    let n := 2520*(24433981*s+3442296)
+    let k := 13
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 130663) (alpha := 471240) (c := 66389) (floor := 10949)
+  all_goals first | exact bound_130663 | decide
+
+theorem mod529_rootline_partial_r32461_s385 (s : ℕ) :
+    let n := 2520*(24433981*s+17815226)
+    let k := 13
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 130663) (alpha := 471240) (c := 343589) (floor := 10949)
+  all_goals first | exact bound_130663 | decide
+
+private theorem bound_245157 (q : ℕ) (hq : 7451 ≤ q) : 33+2 < σ 0 (245157*q) := by
+  let S : Finset ℕ := {1, 3, 11, 17, 19, 23, 33, 51, 57, 69, 187, 209, 253, 323, 391, 437, 561, 627}
+  let T : Finset ℕ := {391, 437, 561, 627, 759, 969, 1173, 1311, 3553, 4301, 4807, 7429, 10659, 12903, 14421, 22287, 81719, 245157}
+  have bound := paired_divisors (d := 245157) (q := q) (lo := 627) (hi := 391) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 33+2 < S.card + T.card) bound
+
+theorem mod23_rootline_partial_r32032_c15 (s : ℕ) :
+    let n := 2520*(1062347*s+724867)
+    let k := 33
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 245157) (alpha := 10920) (c := 7451) (floor := 7451)
+  all_goals first | exact bound_245157 | decide
+
+private theorem bound_404685 (q : ℕ) (hq : 25463 ≤ q) : 45+2 < σ 0 (404685*q) := by
+  let S : Finset ℕ := {1, 3, 5, 9, 15, 17, 23, 45, 51, 69, 85, 115, 153, 207, 255, 345, 391, 529, 765, 1035, 1173, 1587, 1955, 2645}
+  let T : Finset ℕ := {153, 207, 255, 345, 391, 529, 765, 1035, 1173, 1587, 1955, 2645, 3519, 4761, 5865, 7935, 8993, 17595, 23805, 26979, 44965, 80937, 134895, 404685}
+  have bound := paired_divisors (d := 404685) (q := q) (lo := 2645) (hi := 153) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 45+2 < S.card + T.card) bound
+
+theorem mod529_rootline_partial_r2574_s172 (s : ℕ) :
+    let n := 2520*(24433981*s+7947082)
+    let k := 45
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 404685) (alpha := 152152) (c := 49487) (floor := 25463)
+  all_goals first | exact bound_404685 | decide
+
+theorem mod529_rootline_partial_r9867_s144 (s : ℕ) :
+    let n := 2520*(24433981*s+6661083)
+    let k := 45
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 404685) (alpha := 152152) (c := 41479) (floor := 25463)
+  all_goals first | exact bound_404685 | decide
+
+theorem mod529_rootline_partial_r17160_s116 (s : ℕ) :
+    let n := 2520*(24433981*s+5375084)
+    let k := 45
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 404685) (alpha := 152152) (c := 33471) (floor := 25463)
+  all_goals first | exact bound_404685 | decide
+
+theorem mod529_rootline_partial_r24453_s88 (s : ℕ) :
+    let n := 2520*(24433981*s+4089085)
+    let k := 45
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 404685) (alpha := 152152) (c := 25463) (floor := 25463)
+  all_goals first | exact bound_404685 | decide
+
+theorem mod529_rootline_partial_r29315_s422 (s : ℕ) :
+    let n := 2520*(24433981*s+19521073)
+    let k := 45
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 404685) (alpha := 152152) (c := 121559) (floor := 25463)
+  all_goals first | exact bound_404685 | decide
+
+theorem mod529_rootline_partial_r36608_s394 (s : ℕ) :
+    let n := 2520*(24433981*s+18235074)
+    let k := 45
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 404685) (alpha := 152152) (c := 113551) (floor := 25463)
+  all_goals first | exact bound_404685 | decide
+
+private theorem bound_452295 (q : ℕ) (hq : 1709 ≤ q) : 45+2 < σ 0 (452295*q) := by
+  let S : Finset ℕ := {1, 3, 5, 9, 15, 19, 23, 45, 57, 69, 95, 115, 171, 207, 285, 345, 437, 529, 855, 1035, 1311, 1587, 2185, 2645}
+  let T : Finset ℕ := {171, 207, 285, 345, 437, 529, 855, 1035, 1311, 1587, 2185, 2645, 3933, 4761, 6555, 7935, 10051, 19665, 23805, 30153, 50255, 90459, 150765, 452295}
+  have bound := paired_divisors (d := 452295) (q := q) (lo := 2645) (hi := 171) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 45+2 < S.card + T.card) bound
+
+theorem mod529_rootline_partial_r2431_s380 (s : ℕ) :
+    let n := 2520*(24433981*s+17554251)
+    let k := 45
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 452295) (alpha := 136136) (c := 97805) (floor := 1709)
+  all_goals first | exact bound_452295 | decide
+
+theorem mod529_rootline_partial_r10582_s162 (s : ℕ) :
+    let n := 2520*(24433981*s+7493200)
+    let k := 45
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 452295) (alpha := 136136) (c := 41749) (floor := 1709)
+  all_goals first | exact bound_452295 | decide
+
+theorem mod529_rootline_partial_r18733_s473 (s : ℕ) :
+    let n := 2520*(24433981*s+21866130)
+    let k := 45
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 452295) (alpha := 136136) (c := 121829) (floor := 1709)
+  all_goals first | exact bound_452295 | decide
+
+theorem mod529_rootline_partial_r29601_s6 (s : ℕ) :
+    let n := 2520*(24433981*s+306735)
+    let k := 45
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 452295) (alpha := 136136) (c := 1709) (floor := 1709)
+  all_goals first | exact bound_452295 | decide
+
+theorem mod529_rootline_partial_r37752_s317 (s : ℕ) :
+    let n := 2520*(24433981*s+14679665)
+    let k := 45
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 452295) (alpha := 136136) (c := 81789) (floor := 1709)
+  all_goals first | exact bound_452295 | decide
+
+private theorem bound_755412 (q : ℕ) (hq : 22603 ≤ q) : 84+2 < σ 0 (755412*q) := by
+  let S : Finset ℕ := {1, 2, 3, 4, 6, 7, 12, 14, 17, 21, 23, 28, 34, 42, 46, 51, 68, 69, 84, 92, 102, 119, 138, 161, 204, 238, 276, 322, 357, 391, 476, 483, 529, 644, 714, 782, 966, 1058, 1173, 1428, 1564, 1587, 1932, 2116}
+  let T : Finset ℕ := {357, 391, 476, 483, 529, 644, 714, 782, 966, 1058, 1173, 1428, 1564, 1587, 1932, 2116, 2346, 2737, 3174, 3703, 4692, 5474, 6348, 7406, 8211, 8993, 10948, 11109, 14812, 16422, 17986, 22218, 26979, 32844, 35972, 44436, 53958, 62951, 107916, 125902, 188853, 251804, 377706, 755412}
+  have bound := paired_divisors (d := 755412) (q := q) (lo := 2116) (hi := 357) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 84+2 < S.card + T.card) bound
+
+theorem mod529_rootline_partial_r5291_s425 (s : ℕ) :
+    let n := 2520*(24433981*s+19635616)
+    let k := 84
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 755412) (alpha := 81510) (c := 65503) (floor := 22603)
+  all_goals first | exact bound_755412 | decide
+
+theorem mod529_rootline_partial_r19877_s369 (s : ℕ) :
+    let n := 2520*(24433981*s+17063618)
+    let k := 84
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 755412) (alpha := 81510) (c := 56923) (floor := 22603)
+  all_goals first | exact bound_755412 | decide
+
+theorem mod529_rootline_partial_r27170_s341 (s : ℕ) :
+    let n := 2520*(24433981*s+15777619)
+    let k := 84
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 755412) (alpha := 81510) (c := 52633) (floor := 22603)
+  all_goals first | exact bound_755412 | decide
+
+theorem mod529_rootline_partial_r29601_s508 (s : ℕ) :
+    let n := 2520*(24433981*s+23493613)
+    let k := 84
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 755412) (alpha := 81510) (c := 78373) (floor := 22603)
+  all_goals first | exact bound_755412 | decide
+
+theorem mod529_rootline_partial_r32032_s146 (s : ℕ) :
+    let n := 2520*(24433981*s+6775626)
+    let k := 84
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 755412) (alpha := 81510) (c := 22603) (floor := 22603)
+  all_goals first | exact bound_755412 | decide
+
+theorem mod529_rootline_partial_r44187_s452 (s : ℕ) :
+    let n := 2520*(24433981*s+20921615)
+    let k := 84
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 755412) (alpha := 81510) (c := 69793) (floor := 22603)
+  all_goals first | exact bound_755412 | decide
+
+private theorem bound_904590 (q : ℕ) (hq : 1709 ≤ q) : 90+2 < σ 0 (904590*q) := by
+  let S : Finset ℕ := {1, 2, 3, 5, 6, 9, 10, 15, 18, 19, 23, 30, 38, 45, 46, 57, 69, 90, 95, 114, 115, 138, 171, 190, 207, 230, 285, 342, 345, 414, 437, 529, 570, 690, 855, 874, 1035, 1058, 1311, 1587, 1710, 2070, 2185, 2622, 2645, 3174, 3933}
+  let T : Finset ℕ := {230, 285, 342, 345, 414, 437, 529, 570, 690, 855, 874, 1035, 1058, 1311, 1587, 1710, 2070, 2185, 2622, 2645, 3174, 3933, 4370, 4761, 5290, 6555, 7866, 7935, 9522, 10051, 13110, 15870, 19665, 20102, 23805, 30153, 39330, 47610, 50255, 60306, 90459, 100510, 150765, 180918, 301530, 452295, 904590}
+  have bound := paired_divisors (d := 904590) (q := q) (lo := 3933) (hi := 230) S T
+    (by decide) (by omega) (by decide) (by decide) (by omega)
+  exact lt_of_lt_of_le (by decide : 90+2 < S.card + T.card) bound
+
+theorem mod529_rootline_partial_r4862_s231 (s : ℕ) :
+    let n := 2520*(24433981*s+10674521)
+    let k := 90
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 904590) (alpha := 68068) (c := 29737) (floor := 1709)
+  all_goals first | exact bound_904590 | decide
+
+theorem mod529_rootline_partial_r13013_s13 (s : ℕ) :
+    let n := 2520*(24433981*s+613470)
+    let k := 90
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 904590) (alpha := 68068) (c := 1709) (floor := 1709)
+  all_goals first | exact bound_904590 | decide
+
+theorem mod529_rootline_partial_r21164_s324 (s : ℕ) :
+    let n := 2520*(24433981*s+14986400)
+    let k := 90
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 904590) (alpha := 68068) (c := 41749) (floor := 1709)
+  all_goals first | exact bound_904590 | decide
+
+theorem mod529_rootline_partial_r29315_s106 (s : ℕ) :
+    let n := 2520*(24433981*s+4925349)
+    let k := 90
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 904590) (alpha := 68068) (c := 13721) (floor := 1709)
+  all_goals first | exact bound_904590 | decide
+
+theorem mod529_rootline_partial_r32032_s386 (s : ℕ) :
+    let n := 2520*(24433981*s+17860986)
+    let k := 90
+    24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  apply paired_row (d := 904590) (alpha := 68068) (c := 49757) (floor := 1709)
+  all_goals first | exact bound_904590 | decide
+
+#print axioms paired_divisors
+#print axioms mod529_rootline_partial_r32032_s386
 end Batch
 end Erdos647Certificate
