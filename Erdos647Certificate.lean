@@ -171,6 +171,39 @@ private theorem reject_shift_one {A B d a alpha c : ℕ}
 
 #print axioms four_divisors
 
+/-- All divisors of d remain divisors of d*q, and q is a new one. -/
+theorem divisor_count_lt_mul {d q : ℕ} (hd : 0 < d) (hq : d < q) :
+    σ 0 d < σ 0 (d*q) := by
+  simp only [sigma_zero_apply]
+  have hp := Nat.mul_pos hd (hd.trans hq)
+  have hnew : q ∉ d.divisors := fun h =>
+    (Nat.not_le_of_lt hq) (Nat.le_of_dvd hd (Nat.mem_divisors.mp h).1)
+  have hsub : insert q d.divisors ⊆ (d*q).divisors := by
+    intro x hx
+    rcases Finset.mem_insert.mp hx with h | h
+    · subst x; exact Nat.mem_divisors.mpr ⟨dvd_mul_left q d, hp.ne'⟩
+    · exact Nat.mem_divisors.mpr ⟨dvd_trans (Nat.mem_divisors.mp h).1 (dvd_mul_right d q), hp.ne'⟩
+  have h := Finset.card_le_card hsub
+  rw [Finset.card_insert_of_notMem hnew] at h
+  omega
+
+private theorem reject_shift_four {A B alpha c : ℕ}
+    (hslope : 2520*A = 92*alpha) (hoff : 2520*B = 92*c+4) (hc : 92 < c) (s : ℕ) :
+    let n := 2520*(A*s+B)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  dsimp only
+  let q := alpha*s+c
+  have hq := hc.trans_le (show c ≤ q from Nat.le_add_left _ _)
+  have heq : 2520*(A*s+B) = 92*q+4 := by
+    simp only [q, Nat.mul_add, ← Nat.mul_assoc, hslope, hoff, Nat.add_assoc]
+  rw [heq, Nat.add_sub_cancel]
+  have hm := Nat.mul_le_mul_left 92 hq.le
+  have hcount : σ 0 92 = 6 := by rw [sigma_zero_apply]; decide
+  refine ⟨by omega, by decide, by omega, ?_, hcount ▸ divisor_count_lt_mul (by decide : 0 < 92) hq⟩
+  exact le_trans (by decide : (7 : ℕ)^6 ≤ 139^6*(92*92)) (Nat.mul_le_mul_left _ hm)
+
+#print axioms divisor_count_lt_mul
+
 namespace Batch
 
 theorem mod23_rootline_partial_r0_c5 (s : ℕ) :
@@ -872,5 +905,211 @@ theorem mod529_rootline_partial_r44187_s306 (s : ℕ) :
   apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 67539911) <;> decide
 
 #print axioms mod529_rootline_partial_r44187_s306
+theorem mod23_rootline_partial_r0_c22 (s : ℕ) :
+    let n := 2520*(1062347*s+1016158)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 27833893) <;> decide
+
+theorem mod23_rootline_partial_r858_c16 (s : ℕ) :
+    let n := 2520*(1062347*s+739882)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 20266333) <;> decide
+
+theorem mod23_rootline_partial_r1287_c13 (s : ℕ) :
+    let n := 2520*(1062347*s+601744)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 16482553) <;> decide
+
+theorem mod23_rootline_partial_r1716_c10 (s : ℕ) :
+    let n := 2520*(1062347*s+463606)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 12698773) <;> decide
+
+theorem mod23_rootline_partial_r2431_c5 (s : ℕ) :
+    let n := 2520*(1062347*s+233376)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 6392473) <;> decide
+
+theorem mod23_rootline_partial_r2574_c4 (s : ℕ) :
+    let n := 2520*(1062347*s+187330)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 5131213) <;> decide
+
+theorem mod23_rootline_partial_r4862_c11 (s : ℕ) :
+    let n := 2520*(1062347*s+512941)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 14050123) <;> decide
+
+theorem mod23_rootline_partial_r5291_c8 (s : ℕ) :
+    let n := 2520*(1062347*s+374803)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 10266343) <;> decide
+
+theorem mod23_rootline_partial_r6149_c2 (s : ℕ) :
+    let n := 2520*(1062347*s+98527)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 2698783) <;> decide
+
+theorem mod23_rootline_partial_r8151_c11 (s : ℕ) :
+    let n := 2520*(1062347*s+516230)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 14140213) <;> decide
+
+theorem mod23_rootline_partial_r9009_c5 (s : ℕ) :
+    let n := 2520*(1062347*s+239954)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 6572653) <;> decide
+
+theorem mod23_rootline_partial_r9867_c22 (s : ℕ) :
+    let n := 2520*(1062347*s+1026025)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 28104163) <;> decide
+
+theorem mod23_rootline_partial_r10582_c17 (s : ℕ) :
+    let n := 2520*(1062347*s+795795)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 21797863) <;> decide
+
+theorem mod23_rootline_partial_r12155_c6 (s : ℕ) :
+    let n := 2520*(1062347*s+289289)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 7924003) <;> decide
+
+theorem mod23_rootline_partial_r12584_c3 (s : ℕ) :
+    let n := 2520*(1062347*s+151151)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 4140223) <;> decide
+
+theorem mod23_rootline_partial_r13013_c0 (s : ℕ) :
+    let n := 2520*(1062347*s+13013)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 356443) <;> decide
+
+theorem mod23_rootline_partial_r13442_c20 (s : ℕ) :
+    let n := 2520*(1062347*s+937222)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 25671733) <;> decide
+
+theorem mod23_rootline_partial_r16302_c0 (s : ℕ) :
+    let n := 2520*(1062347*s+16302)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 446533) <;> decide
+
+theorem mod23_rootline_partial_r17017_c18 (s : ℕ) :
+    let n := 2520*(1062347*s+848419)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 23239303) <;> decide
+
+theorem mod23_rootline_partial_r17160_c17 (s : ℕ) :
+    let n := 2520*(1062347*s+802373)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 21978043) <;> decide
+
+theorem mod23_rootline_partial_r18733_c6 (s : ℕ) :
+    let n := 2520*(1062347*s+295867)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 8104183) <;> decide
+
+theorem mod23_rootline_partial_r19877_c21 (s : ℕ) :
+    let n := 2520*(1062347*s+989846)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 27113173) <;> decide
+
+theorem mod23_rootline_partial_r20306_c18 (s : ℕ) :
+    let n := 2520*(1062347*s+851708)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 23329393) <;> decide
+
+theorem mod23_rootline_partial_r20735_c15 (s : ℕ) :
+    let n := 2520*(1062347*s+713570)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 19545613) <;> decide
+
+theorem mod23_rootline_partial_r21164_c12 (s : ℕ) :
+    let n := 2520*(1062347*s+575432)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 15761833) <;> decide
+
+theorem mod23_rootline_partial_r24310_c13 (s : ℕ) :
+    let n := 2520*(1062347*s+624767)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 17113183) <;> decide
+
+theorem mod23_rootline_partial_r24453_c12 (s : ℕ) :
+    let n := 2520*(1062347*s+578721)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 15851923) <;> decide
+
+theorem mod23_rootline_partial_r25168_c7 (s : ℕ) :
+    let n := 2520*(1062347*s+348491)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 9545623) <;> decide
+
+theorem mod23_rootline_partial_r27170_c16 (s : ℕ) :
+    let n := 2520*(1062347*s+766194)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 20987053) <;> decide
+
+theorem mod23_rootline_partial_r28028_c10 (s : ℕ) :
+    let n := 2520*(1062347*s+489918)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 13419493) <;> decide
+
+theorem mod23_rootline_partial_r28457_c7 (s : ℕ) :
+    let n := 2520*(1062347*s+351780)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 9635713) <;> decide
+
+theorem mod23_rootline_partial_r29315_c1 (s : ℕ) :
+    let n := 2520*(1062347*s+75504)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 2068153) <;> decide
+
+theorem mod23_rootline_partial_r29601_c22 (s : ℕ) :
+    let n := 2520*(1062347*s+1045759)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 28644703) <;> decide
+
+theorem mod23_rootline_partial_r31603_c8 (s : ℕ) :
+    let n := 2520*(1062347*s+401115)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 10987063) <;> decide
+
+theorem mod23_rootline_partial_r32032_c5 (s : ℕ) :
+    let n := 2520*(1062347*s+262977)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 7203283) <;> decide
+
+theorem mod23_rootline_partial_r32461_c2 (s : ℕ) :
+    let n := 2520*(1062347*s+124839)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 3419503) <;> decide
+
+theorem mod23_rootline_partial_r35321_c5 (s : ℕ) :
+    let n := 2520*(1062347*s+266266)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 7293373) <;> decide
+
+theorem mod23_rootline_partial_r36608_c19 (s : ℕ) :
+    let n := 2520*(1062347*s+914199)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 25041103) <;> decide
+
+theorem mod23_rootline_partial_r37752_c11 (s : ℕ) :
+    let n := 2520*(1062347*s+545831)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 14951023) <;> decide
+
+theorem mod23_rootline_partial_r38896_c3 (s : ℕ) :
+    let n := 2520*(1062347*s+177463)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 4860943) <;> decide
+
+theorem mod23_rootline_partial_r44187_c12 (s : ℕ) :
+    let n := 2520*(1062347*s+598455)
+    24 < n ∧ 0 < (4 : ℕ) ∧ 4 ≤ n ∧ 7^6 ≤ 139^6*(n-4) ∧ 6 < σ 0 (n-4) := by
+  apply reject_shift_four (alpha := 29099070) (c := 16392463) <;> decide
+
+#print axioms mod23_rootline_partial_r44187_c12
 end Batch
 end Erdos647Certificate
