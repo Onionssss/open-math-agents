@@ -129,6 +129,48 @@ private theorem reject_row {A B k d a b alpha c : ℕ}
 
 /- Rows transcribed from closures_params.json at be657cf1b89aebb98bbb8117f29c0456a8435ac6.
 Each theorem covers every natural parameter s. -/
+/-- The divisors 1, a, d and q are distinct when 1 < a < d < q. -/
+theorem four_divisors {a d q : ℕ} (ha : 1 < a) (had : a < d) (hdq : d < q)
+    (hdiv : a ∣ d) : 3 < σ 0 (d*q) := by
+  rw [sigma_zero_apply]
+  have hp : 0 < d*q := Nat.mul_pos (by omega) (by omega)
+  let witnesses : Finset ℕ := {1,a,d,q}
+  have hsub : witnesses ⊆ (d*q).divisors := by
+    intro x hx
+    refine Nat.mem_divisors.mpr ⟨?_, hp.ne'⟩
+    simp only [witnesses, Finset.mem_insert, Finset.mem_singleton] at hx
+    rcases hx with h | h | h | h <;> subst x
+    · exact one_dvd _
+    · exact dvd_trans hdiv (dvd_mul_right d q)
+    · exact dvd_mul_right d q
+    · exact dvd_mul_left q d
+  have hc : witnesses.card = 4 := by
+    have h₁ : 1 ∉ ({a,d,q} : Finset ℕ) := by simp <;> omega
+    have h₂ : a ∉ ({d,q} : Finset ℕ) := by simp <;> omega
+    have h₃ : d ∉ ({q} : Finset ℕ) := by simp <;> omega
+    simp only [witnesses, Finset.card_insert_of_notMem h₁, Finset.card_insert_of_notMem h₂,
+      Finset.card_insert_of_notMem h₃, Finset.card_singleton]
+  have := Finset.card_le_card hsub
+  omega
+
+private theorem reject_shift_one {A B d a alpha c : ℕ}
+    (hslope : 2520*A = d*alpha) (hoff : 2520*B = d*c+1)
+    (ha : 1 < a) (had : a < d) (hdiv : a ∣ d) (hc : d < c)
+    (hn : 24 < d*c) (hguard : 4^6 ≤ 139^6*(d*c)) (s : ℕ) :
+    let n := 2520*(A*s+B)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  dsimp only
+  let q := alpha*s+c
+  have hcq : c ≤ q := Nat.le_add_left _ _
+  have hm := Nat.mul_le_mul_left d hcq
+  have heq : 2520*(A*s+B) = d*q+1 := by
+    simp only [q, Nat.mul_add, ← Nat.mul_assoc, hslope, hoff, Nat.add_assoc]
+  rw [heq, Nat.add_sub_cancel]
+  exact ⟨by omega, by decide, by omega, hguard.trans (Nat.mul_le_mul_left _ hm),
+    four_divisors ha had (hc.trans_le hcq) hdiv⟩
+
+#print axioms four_divisors
+
 namespace Batch
 
 theorem mod23_rootline_partial_r0_c5 (s : ℕ) :
@@ -624,5 +666,211 @@ theorem mod23_rootline_partial_r44187_c18 (s : ℕ) :
   apply reject_row (d := 69) (a := 3) (b := 23) (alpha := 38798760) (c := 31978033) <;> decide
 
 #print axioms mod23_rootline_partial_r44187_c18
+theorem mod529_rootline_partial_r0_s40 (s : ℕ) :
+    let n := 2520*(24433981*s+1847560)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 8801231) <;> decide
+
+theorem mod529_rootline_partial_r858_s379 (s : ℕ) :
+    let n := 2520*(24433981*s+17506489)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 83395751) <;> decide
+
+theorem mod529_rootline_partial_r1287_s284 (s : ℕ) :
+    let n := 2520*(24433981*s+13118963)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 62494871) <;> decide
+
+theorem mod529_rootline_partial_r1716_s189 (s : ℕ) :
+    let n := 2520*(24433981*s+8731437)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 41593991) <;> decide
+
+theorem mod529_rootline_partial_r2431_s207 (s : ℕ) :
+    let n := 2520*(24433981*s+9563554)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 45557951) <;> decide
+
+theorem mod529_rootline_partial_r2574_s528 (s : ℕ) :
+    let n := 2520*(24433981*s+24390366)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 116188511) <;> decide
+
+theorem mod529_rootline_partial_r4862_s374 (s : ℕ) :
+    let n := 2520*(24433981*s+17279548)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 82314671) <;> decide
+
+theorem mod529_rootline_partial_r5291_s279 (s : ℕ) :
+    let n := 2520*(24433981*s+12892022)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 61413791) <;> decide
+
+theorem mod529_rootline_partial_r6149_s89 (s : ℕ) :
+    let n := 2520*(24433981*s+4116970)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 19612031) <;> decide
+
+theorem mod529_rootline_partial_r8151_s351 (s : ℕ) :
+    let n := 2520*(24433981*s+16220490)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 77269631) <;> decide
+
+theorem mod529_rootline_partial_r9009_s161 (s : ℕ) :
+    let n := 2520*(24433981*s+7445438)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 35467871) <;> decide
+
+theorem mod529_rootline_partial_r9867_s500 (s : ℕ) :
+    let n := 2520*(24433981*s+23104367)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 110062391) <;> decide
+
+theorem mod529_rootline_partial_r10582_s518 (s : ℕ) :
+    let n := 2520*(24433981*s+23936484)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 114026351) <;> decide
+
+theorem mod529_rootline_partial_r12155_s346 (s : ℕ) :
+    let n := 2520*(24433981*s+15993549)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 76188551) <;> decide
+
+theorem mod529_rootline_partial_r12584_s251 (s : ℕ) :
+    let n := 2520*(24433981*s+11606023)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 55287671) <;> decide
+
+theorem mod529_rootline_partial_r13013_s156 (s : ℕ) :
+    let n := 2520*(24433981*s+7218497)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 34386791) <;> decide
+
+theorem mod529_rootline_partial_r13442_s61 (s : ℕ) :
+    let n := 2520*(24433981*s+2830971)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 13485911) <;> decide
+
+theorem mod529_rootline_partial_r16302_s133 (s : ℕ) :
+    let n := 2520*(24433981*s+6159439)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 29341751) <;> decide
+
+theorem mod529_rootline_partial_r17017_s151 (s : ℕ) :
+    let n := 2520*(24433981*s+6991556)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 33305711) <;> decide
+
+theorem mod529_rootline_partial_r17160_s472 (s : ℕ) :
+    let n := 2520*(24433981*s+21818368)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 103936271) <;> decide
+
+theorem mod529_rootline_partial_r18733_s300 (s : ℕ) :
+    let n := 2520*(24433981*s+13875433)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 66098471) <;> decide
+
+theorem mod529_rootline_partial_r19877_s223 (s : ℕ) :
+    let n := 2520*(24433981*s+10320024)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 49161551) <;> decide
+
+theorem mod529_rootline_partial_r20306_s128 (s : ℕ) :
+    let n := 2520*(24433981*s+5932498)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 28260671) <;> decide
+
+theorem mod529_rootline_partial_r20735_s33 (s : ℕ) :
+    let n := 2520*(24433981*s+1544972)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 7359791) <;> decide
+
+theorem mod529_rootline_partial_r21164_s467 (s : ℕ) :
+    let n := 2520*(24433981*s+21591427)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 102855191) <;> decide
+
+theorem mod529_rootline_partial_r24310_s123 (s : ℕ) :
+    let n := 2520*(24433981*s+5705557)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 27179591) <;> decide
+
+theorem mod529_rootline_partial_r24453_s444 (s : ℕ) :
+    let n := 2520*(24433981*s+20532369)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 97810151) <;> decide
+
+theorem mod529_rootline_partial_r25168_s462 (s : ℕ) :
+    let n := 2520*(24433981*s+21364486)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 101774111) <;> decide
+
+theorem mod529_rootline_partial_r27170_s195 (s : ℕ) :
+    let n := 2520*(24433981*s+9034025)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 43035431) <;> decide
+
+theorem mod529_rootline_partial_r28028_s5 (s : ℕ) :
+    let n := 2520*(24433981*s+258973)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 1233671) <;> decide
+
+theorem mod529_rootline_partial_r28457_s439 (s : ℕ) :
+    let n := 2520*(24433981*s+20305428)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 96729071) <;> decide
+
+theorem mod529_rootline_partial_r29315_s249 (s : ℕ) :
+    let n := 2520*(24433981*s+11530376)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 54927311) <;> decide
+
+theorem mod529_rootline_partial_r29601_s362 (s : ℕ) :
+    let n := 2520*(24433981*s+16750019)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 79792151) <;> decide
+
+theorem mod529_rootline_partial_r31603_s95 (s : ℕ) :
+    let n := 2520*(24433981*s+4419558)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 21053471) <;> decide
+
+theorem mod529_rootline_partial_r32032_s0 (s : ℕ) :
+    let n := 2520*(24433981*s+32032)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 152591) <;> decide
+
+theorem mod529_rootline_partial_r32461_s434 (s : ℕ) :
+    let n := 2520*(24433981*s+20078487)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 95647991) <;> decide
+
+theorem mod529_rootline_partial_r35321_s506 (s : ℕ) :
+    let n := 2520*(24433981*s+23406955)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 111503831) <;> decide
+
+theorem mod529_rootline_partial_r36608_s221 (s : ℕ) :
+    let n := 2520*(24433981*s+10244377)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 48801191) <;> decide
+
+theorem mod529_rootline_partial_r37752_s144 (s : ℕ) :
+    let n := 2520*(24433981*s+6688968)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 31864271) <;> decide
+
+theorem mod529_rootline_partial_r38896_s67 (s : ℕ) :
+    let n := 2520*(24433981*s+3133559)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 14927351) <;> decide
+
+theorem mod529_rootline_partial_r44187_s306 (s : ℕ) :
+    let n := 2520*(24433981*s+14178021)
+    24 < n ∧ 0 < (1 : ℕ) ∧ 1 ≤ n ∧ 4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  apply reject_shift_one (d := 529) (a := 23) (alpha := 116396280) (c := 67539911) <;> decide
+
+#print axioms mod529_rootline_partial_r44187_s306
 end Batch
 end Erdos647Certificate
