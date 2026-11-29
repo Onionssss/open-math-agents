@@ -5799,5 +5799,73 @@ theorem remains_period (r t : ℕ) : remains r (t % 529) = remains r t := by
     · change decide (allowed_44187 (t % 529)) = decide (allowed_44187 t); simp only [allowed_44187, h23, Nat.mod_mod]
   · unfold remains; split <;> simp_all
 #print axioms remaining_of_known_residues
+/-- At shift one, 1, 23, q, and 23*q exceed the budget of three. -/
+theorem reject_one_mod23 (n : ℕ) (hn : 530 < n) (hr : n % 23 = 1) :
+    4^6 ≤ 139^6*(n-1) ∧ 3 < σ 0 (n-1) := by
+  let q := n / 23
+  have he := Nat.mod_add_div n 23
+  rw [hr] at he
+  change 1 + 23*q = n at he
+  have hq : 23 < q := by omega
+  have hf : n-1 = 23*q := by omega
+  rw [hf]
+  have bound := paired_divisors (d := 23) (q := q) (lo := 23) (hi := 1)
+    ({1,23} : Finset ℕ) ({1,23} : Finset ℕ) (by decide) (by omega)
+    (by decide) (by decide) (by simpa using hq)
+  refine ⟨le_trans (by decide : (4 : ℕ)^6 ≤ 139^6*1)
+    (Nat.mul_le_mul_left _ (by omega)), ?_⟩
+  exact lt_of_lt_of_le (by decide) bound
+
+theorem reject_class_mod23 (u b : ℕ) (hb : 530 < b) (hr : b % 23 = 1) :
+    ¬ Budget (61573632120*u+b) := by
+  let n := 61573632120*u+b
+  have hn : 530 < n := hb.trans_le (Nat.le_add_left _ _)
+  have hm : n % 23 = 1 := by
+    simp [n, Nat.add_mod, Nat.mul_mod, hr]
+  intro h
+  exact (not_lt_of_ge (h 1 (by decide) (by dsimp [n] at *; omega))) (reject_one_mod23 n hn hm).2
+
+#print axioms reject_class_mod23
+theorem stage3_count_0 : ((List.range 529).countP (fun t => decide (allowed_0 t ∧ 530 < 2520*(46189*t+0) ∧ (2520*(46189*t+0)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_858 : ((List.range 529).countP (fun t => decide (allowed_858 t ∧ 530 < 2520*(46189*t+858) ∧ (2520*(46189*t+858)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_1287 : ((List.range 529).countP (fun t => decide (allowed_1287 t ∧ 530 < 2520*(46189*t+1287) ∧ (2520*(46189*t+1287)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_1716 : ((List.range 529).countP (fun t => decide (allowed_1716 t ∧ 530 < 2520*(46189*t+1716) ∧ (2520*(46189*t+1716)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_2431 : ((List.range 529).countP (fun t => decide (allowed_2431 t ∧ 530 < 2520*(46189*t+2431) ∧ (2520*(46189*t+2431)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_2574 : ((List.range 529).countP (fun t => decide (allowed_2574 t ∧ 530 < 2520*(46189*t+2574) ∧ (2520*(46189*t+2574)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_4862 : ((List.range 529).countP (fun t => decide (allowed_4862 t ∧ 530 < 2520*(46189*t+4862) ∧ (2520*(46189*t+4862)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_5291 : ((List.range 529).countP (fun t => decide (allowed_5291 t ∧ 530 < 2520*(46189*t+5291) ∧ (2520*(46189*t+5291)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_6149 : ((List.range 529).countP (fun t => decide (allowed_6149 t ∧ 530 < 2520*(46189*t+6149) ∧ (2520*(46189*t+6149)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_8151 : ((List.range 529).countP (fun t => decide (allowed_8151 t ∧ 530 < 2520*(46189*t+8151) ∧ (2520*(46189*t+8151)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_9009 : ((List.range 529).countP (fun t => decide (allowed_9009 t ∧ 530 < 2520*(46189*t+9009) ∧ (2520*(46189*t+9009)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_9867 : ((List.range 529).countP (fun t => decide (allowed_9867 t ∧ 530 < 2520*(46189*t+9867) ∧ (2520*(46189*t+9867)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_10582 : ((List.range 529).countP (fun t => decide (allowed_10582 t ∧ 530 < 2520*(46189*t+10582) ∧ (2520*(46189*t+10582)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_12155 : ((List.range 529).countP (fun t => decide (allowed_12155 t ∧ 530 < 2520*(46189*t+12155) ∧ (2520*(46189*t+12155)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_12584 : ((List.range 529).countP (fun t => decide (allowed_12584 t ∧ 530 < 2520*(46189*t+12584) ∧ (2520*(46189*t+12584)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_13013 : ((List.range 529).countP (fun t => decide (allowed_13013 t ∧ 530 < 2520*(46189*t+13013) ∧ (2520*(46189*t+13013)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_13442 : ((List.range 529).countP (fun t => decide (allowed_13442 t ∧ 530 < 2520*(46189*t+13442) ∧ (2520*(46189*t+13442)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_16302 : ((List.range 529).countP (fun t => decide (allowed_16302 t ∧ 530 < 2520*(46189*t+16302) ∧ (2520*(46189*t+16302)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_17017 : ((List.range 529).countP (fun t => decide (allowed_17017 t ∧ 530 < 2520*(46189*t+17017) ∧ (2520*(46189*t+17017)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_17160 : ((List.range 529).countP (fun t => decide (allowed_17160 t ∧ 530 < 2520*(46189*t+17160) ∧ (2520*(46189*t+17160)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_18733 : ((List.range 529).countP (fun t => decide (allowed_18733 t ∧ 530 < 2520*(46189*t+18733) ∧ (2520*(46189*t+18733)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_19877 : ((List.range 529).countP (fun t => decide (allowed_19877 t ∧ 530 < 2520*(46189*t+19877) ∧ (2520*(46189*t+19877)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_20306 : ((List.range 529).countP (fun t => decide (allowed_20306 t ∧ 530 < 2520*(46189*t+20306) ∧ (2520*(46189*t+20306)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_20735 : ((List.range 529).countP (fun t => decide (allowed_20735 t ∧ 530 < 2520*(46189*t+20735) ∧ (2520*(46189*t+20735)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_21164 : ((List.range 529).countP (fun t => decide (allowed_21164 t ∧ 530 < 2520*(46189*t+21164) ∧ (2520*(46189*t+21164)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_24310 : ((List.range 529).countP (fun t => decide (allowed_24310 t ∧ 530 < 2520*(46189*t+24310) ∧ (2520*(46189*t+24310)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_24453 : ((List.range 529).countP (fun t => decide (allowed_24453 t ∧ 530 < 2520*(46189*t+24453) ∧ (2520*(46189*t+24453)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_25168 : ((List.range 529).countP (fun t => decide (allowed_25168 t ∧ 530 < 2520*(46189*t+25168) ∧ (2520*(46189*t+25168)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_27170 : ((List.range 529).countP (fun t => decide (allowed_27170 t ∧ 530 < 2520*(46189*t+27170) ∧ (2520*(46189*t+27170)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_28028 : ((List.range 529).countP (fun t => decide (allowed_28028 t ∧ 530 < 2520*(46189*t+28028) ∧ (2520*(46189*t+28028)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_28457 : ((List.range 529).countP (fun t => decide (allowed_28457 t ∧ 530 < 2520*(46189*t+28457) ∧ (2520*(46189*t+28457)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_29315 : ((List.range 529).countP (fun t => decide (allowed_29315 t ∧ 530 < 2520*(46189*t+29315) ∧ (2520*(46189*t+29315)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_29601 : ((List.range 529).countP (fun t => decide (allowed_29601 t ∧ 530 < 2520*(46189*t+29601) ∧ (2520*(46189*t+29601)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_31603 : ((List.range 529).countP (fun t => decide (allowed_31603 t ∧ 530 < 2520*(46189*t+31603) ∧ (2520*(46189*t+31603)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_32032 : ((List.range 529).countP (fun t => decide (allowed_32032 t ∧ 530 < 2520*(46189*t+32032) ∧ (2520*(46189*t+32032)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_32461 : ((List.range 529).countP (fun t => decide (allowed_32461 t ∧ 530 < 2520*(46189*t+32461) ∧ (2520*(46189*t+32461)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_35321 : ((List.range 529).countP (fun t => decide (allowed_35321 t ∧ 530 < 2520*(46189*t+35321) ∧ (2520*(46189*t+35321)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_36608 : ((List.range 529).countP (fun t => decide (allowed_36608 t ∧ 530 < 2520*(46189*t+36608) ∧ (2520*(46189*t+36608)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_37752 : ((List.range 529).countP (fun t => decide (allowed_37752 t ∧ 530 < 2520*(46189*t+37752) ∧ (2520*(46189*t+37752)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_38896 : ((List.range 529).countP (fun t => decide (allowed_38896 t ∧ 530 < 2520*(46189*t+38896) ∧ (2520*(46189*t+38896)) % 23 = 1))) = 21 := by decide +kernel
+theorem stage3_count_44187 : ((List.range 529).countP (fun t => decide (allowed_44187 t ∧ 530 < 2520*(46189*t+44187) ∧ (2520*(46189*t+44187)) % 23 = 1))) = 21 := by decide +kernel
 end Coverage
 end Erdos647Certificate
