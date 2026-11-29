@@ -4630,4 +4630,1124 @@ theorem mod529_rootline_partial_r32032_s386 (s : ℕ) :
 #print axioms paired_divisors
 #print axioms mod529_rootline_partial_r32032_s386
 end Batch
+namespace Coverage
+
+/-- The divisor budget in shifted form, implied by the original candidate condition. -/
+def Budget (n : ℕ) := ∀ k : ℕ, 0 < k → k ≤ n → σ 0 (n-k) ≤ k+2
+
+theorem budget_of_candidate {n : ℕ} (hc : ∀ m < n, m + σ 0 m ≤ n+2) : Budget n := by
+  intro k hk hkn
+  have h := hc (n-k) (by omega)
+  omega
+
+private theorem excluded_residue {r j m k A B t : ℕ} (hm : 0 < m)
+    (hA : A = 46189*m) (hB : B = 46189*j+r)
+    (row : ∀ u : ℕ, let n := 2520*(A*u+B)
+      24 < n ∧ 0 < k ∧ k ≤ n ∧ (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k))
+    (hb : Budget (2520*(46189*t+r))) : t % m ≠ j := by
+  intro hj
+  have ht := Nat.mod_add_div t m
+  rw [hj] at ht
+  have heq : A*(t/m)+B = 46189*t+r := by
+    rw [hA, hB, Nat.mul_assoc, ← Nat.add_assoc, ← Nat.mul_add]
+    congr 1
+    omega
+  have h := row (t/m)
+  dsimp only at h
+  rw [heq] at h
+  exact (not_lt_of_ge (hb k h.2.1 h.2.2.1)) h.2.2.2.2
+
+
+def allowed_0 (t : ℕ) : Prop := t % 23 ≠ 5 ∧ t % 23 ≠ 10 ∧ t % 23 ≠ 11 ∧ t % 23 ≠ 20 ∧ t % 23 ≠ 22 ∧ t % 529 ≠ 191 ∧ t % 529 ≠ 400 ∧ t % 529 ≠ 360 ∧ t % 529 ≠ 200 ∧ t % 529 ≠ 40 ∧ t % 529 ≠ 431 ∧ t % 529 ≠ 271 ∧ t % 529 ≠ 320
+instance (t : ℕ) : Decidable (allowed_0 t) := by unfold allowed_0; infer_instance
+theorem remaining_0 (t : ℕ) (hb : Budget (2520*(46189*t+0))) : allowed_0 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 5) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r0_c5 hb,
+    excluded_residue (m := 23) (j := 10) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r0_c10 hb,
+    excluded_residue (m := 23) (j := 11) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r0_c11 hb,
+    excluded_residue (m := 23) (j := 20) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r0_c20 hb,
+    excluded_residue (m := 23) (j := 22) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r0_c22 hb,
+    excluded_residue (m := 529) (j := 191) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r0_s191 hb,
+    excluded_residue (m := 529) (j := 400) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r0_s400 hb,
+    excluded_residue (m := 529) (j := 360) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r0_s360 hb,
+    excluded_residue (m := 529) (j := 200) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r0_s200 hb,
+    excluded_residue (m := 529) (j := 40) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r0_s40 hb,
+    excluded_residue (m := 529) (j := 431) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r0_s431 hb,
+    excluded_residue (m := 529) (j := 271) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r0_s271 hb,
+    excluded_residue (m := 529) (j := 320) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r0_s320 hb⟩
+
+
+theorem count_0 : ((List.range 529).countP (fun t => decide (allowed_0 t))) = 406 := by decide +kernel
+
+
+def allowed_858 (t : ℕ) : Prop := t % 23 ≠ 4 ∧ t % 23 ≠ 5 ∧ t % 23 ≠ 8 ∧ t % 23 ≠ 14 ∧ t % 23 ≠ 16 ∧ t % 23 ≠ 19 ∧ t % 23 ≠ 22 ∧ t % 529 ≠ 1 ∧ t % 529 ≠ 210 ∧ t % 529 ≠ 170 ∧ t % 529 ≠ 10 ∧ t % 529 ≠ 241 ∧ t % 529 ≠ 379 ∧ t % 529 ≠ 81 ∧ t % 529 ≠ 130
+instance (t : ℕ) : Decidable (allowed_858 t) := by unfold allowed_858; infer_instance
+theorem remaining_858 (t : ℕ) (hb : Budget (2520*(46189*t+858))) : allowed_858 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 4) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r858_c4 hb,
+    excluded_residue (m := 23) (j := 5) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r858_c5 hb,
+    excluded_residue (m := 23) (j := 8) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r858_c8 hb,
+    excluded_residue (m := 23) (j := 14) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r858_c14 hb,
+    excluded_residue (m := 23) (j := 16) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r858_c16 hb,
+    excluded_residue (m := 23) (j := 19) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r858_c19 hb,
+    excluded_residue (m := 23) (j := 22) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r858_c22 hb,
+    excluded_residue (m := 529) (j := 1) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r858_s1 hb,
+    excluded_residue (m := 529) (j := 210) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r858_s210 hb,
+    excluded_residue (m := 529) (j := 170) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r858_s170 hb,
+    excluded_residue (m := 529) (j := 10) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r858_s10 hb,
+    excluded_residue (m := 529) (j := 241) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r858_s241 hb,
+    excluded_residue (m := 529) (j := 379) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r858_s379 hb,
+    excluded_residue (m := 529) (j := 81) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r858_s81 hb,
+    excluded_residue (m := 529) (j := 130) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r858_s130 hb⟩
+
+
+theorem count_858 : ((List.range 529).countP (fun t => decide (allowed_858 t))) = 360 := by decide +kernel
+
+
+def allowed_1287 (t : ℕ) : Prop := t % 23 ≠ 1 ∧ t % 23 ≠ 2 ∧ t % 23 ≠ 10 ∧ t % 23 ≠ 11 ∧ t % 23 ≠ 13 ∧ t % 23 ≠ 19 ∧ t % 23 ≠ 22 ∧ t % 529 ≠ 115 ∧ t % 529 ≠ 75 ∧ t % 529 ≠ 444 ∧ t % 529 ≠ 146 ∧ t % 529 ≠ 284 ∧ t % 529 ≠ 515 ∧ t % 529 ≠ 35 ∧ t % 529 ≠ 435
+instance (t : ℕ) : Decidable (allowed_1287 t) := by unfold allowed_1287; infer_instance
+theorem remaining_1287 (t : ℕ) (hb : Budget (2520*(46189*t+1287))) : allowed_1287 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 1) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r1287_c1 hb,
+    excluded_residue (m := 23) (j := 2) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r1287_c2 hb,
+    excluded_residue (m := 23) (j := 10) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r1287_c10 hb,
+    excluded_residue (m := 23) (j := 11) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r1287_c11 hb,
+    excluded_residue (m := 23) (j := 13) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r1287_c13 hb,
+    excluded_residue (m := 23) (j := 19) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r1287_c19 hb,
+    excluded_residue (m := 23) (j := 22) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r1287_c22 hb,
+    excluded_residue (m := 529) (j := 115) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r1287_s115 hb,
+    excluded_residue (m := 529) (j := 75) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r1287_s75 hb,
+    excluded_residue (m := 529) (j := 444) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r1287_s444 hb,
+    excluded_residue (m := 529) (j := 146) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r1287_s146 hb,
+    excluded_residue (m := 529) (j := 284) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r1287_s284 hb,
+    excluded_residue (m := 529) (j := 515) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r1287_s515 hb,
+    excluded_residue (m := 529) (j := 35) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r1287_s35 hb,
+    excluded_residue (m := 529) (j := 435) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r1287_s435 hb⟩
+
+
+theorem count_1287 : ((List.range 529).countP (fun t => decide (allowed_1287 t))) = 360 := by decide +kernel
+
+
+def allowed_1716 (t : ℕ) : Prop := t % 23 ≠ 8 ∧ t % 23 ≠ 10 ∧ t % 23 ≠ 13 ∧ t % 23 ≠ 15 ∧ t % 23 ≠ 16 ∧ t % 23 ≠ 21 ∧ t % 23 ≠ 22 ∧ t % 529 ≠ 140 ∧ t % 529 ≠ 509 ∧ t % 529 ≠ 349 ∧ t % 529 ≠ 51 ∧ t % 529 ≠ 189 ∧ t % 529 ≠ 420 ∧ t % 529 ≠ 469 ∧ t % 529 ≠ 340 ∧ t % 529 ≠ 20
+instance (t : ℕ) : Decidable (allowed_1716 t) := by unfold allowed_1716; infer_instance
+theorem remaining_1716 (t : ℕ) (hb : Budget (2520*(46189*t+1716))) : allowed_1716 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 8) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r1716_c8 hb,
+    excluded_residue (m := 23) (j := 10) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r1716_c10 hb,
+    excluded_residue (m := 23) (j := 13) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r1716_c13 hb,
+    excluded_residue (m := 23) (j := 15) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r1716_c15 hb,
+    excluded_residue (m := 23) (j := 16) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r1716_c16 hb,
+    excluded_residue (m := 23) (j := 21) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r1716_c21 hb,
+    excluded_residue (m := 23) (j := 22) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r1716_c22 hb,
+    excluded_residue (m := 529) (j := 140) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r1716_s140 hb,
+    excluded_residue (m := 529) (j := 509) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r1716_s509 hb,
+    excluded_residue (m := 529) (j := 349) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r1716_s349 hb,
+    excluded_residue (m := 529) (j := 51) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r1716_s51 hb,
+    excluded_residue (m := 529) (j := 189) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r1716_s189 hb,
+    excluded_residue (m := 529) (j := 420) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r1716_s420 hb,
+    excluded_residue (m := 529) (j := 469) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r1716_s469 hb,
+    excluded_residue (m := 529) (j := 340) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r1716_s340 hb,
+    excluded_residue (m := 529) (j := 20) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r1716_s20 hb⟩
+
+
+theorem count_1716 : ((List.range 529).countP (fun t => decide (allowed_1716 t))) = 359 := by decide +kernel
+
+
+def allowed_2431 (t : ℕ) : Prop := t % 23 ≠ 3 ∧ t % 23 ≠ 5 ∧ t % 23 ≠ 10 ∧ t % 23 ≠ 11 ∧ t % 23 ≠ 16 ∧ t % 23 ≠ 17 ∧ t % 529 ≠ 69 ∧ t % 529 ≠ 207 ∧ t % 529 ≠ 438 ∧ t % 529 ≠ 487 ∧ t % 529 ≠ 380 ∧ t % 529 ≠ 358 ∧ t % 529 ≠ 38 ∧ t % 529 ≠ 527 ∧ t % 529 ≠ 367
+instance (t : ℕ) : Decidable (allowed_2431 t) := by unfold allowed_2431; infer_instance
+theorem remaining_2431 (t : ℕ) (hb : Budget (2520*(46189*t+2431))) : allowed_2431 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 3) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r2431_c3 hb,
+    excluded_residue (m := 23) (j := 5) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r2431_c5 hb,
+    excluded_residue (m := 23) (j := 10) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r2431_c10 hb,
+    excluded_residue (m := 23) (j := 11) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r2431_c11 hb,
+    excluded_residue (m := 23) (j := 16) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r2431_c16 hb,
+    excluded_residue (m := 23) (j := 17) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r2431_c17 hb,
+    excluded_residue (m := 529) (j := 69) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r2431_s69 hb,
+    excluded_residue (m := 529) (j := 207) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r2431_s207 hb,
+    excluded_residue (m := 529) (j := 438) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r2431_s438 hb,
+    excluded_residue (m := 529) (j := 487) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r2431_s487 hb,
+    excluded_residue (m := 529) (j := 380) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r2431_s380 hb,
+    excluded_residue (m := 529) (j := 358) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r2431_s358 hb,
+    excluded_residue (m := 529) (j := 38) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r2431_s38 hb,
+    excluded_residue (m := 529) (j := 527) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r2431_s527 hb,
+    excluded_residue (m := 529) (j := 367) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r2431_s367 hb⟩
+
+
+theorem count_2431 : ((List.range 529).countP (fun t => decide (allowed_2431 t))) = 382 := by decide +kernel
+
+
+def allowed_2574 (t : ℕ) : Prop := t % 23 ≠ 2 ∧ t % 23 ≠ 4 ∧ t % 23 ≠ 10 ∧ t % 23 ≠ 15 ∧ t % 23 ≠ 16 ∧ t % 23 ≠ 21 ∧ t % 529 ≠ 230 ∧ t % 529 ≠ 279 ∧ t % 529 ≠ 399 ∧ t % 529 ≠ 172 ∧ t % 529 ≠ 150 ∧ t % 529 ≠ 359 ∧ t % 529 ≠ 479 ∧ t % 529 ≠ 319 ∧ t % 529 ≠ 390 ∧ t % 529 ≠ 528
+instance (t : ℕ) : Decidable (allowed_2574 t) := by unfold allowed_2574; infer_instance
+theorem remaining_2574 (t : ℕ) (hb : Budget (2520*(46189*t+2574))) : allowed_2574 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 2) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r2574_c2 hb,
+    excluded_residue (m := 23) (j := 4) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r2574_c4 hb,
+    excluded_residue (m := 23) (j := 10) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r2574_c10 hb,
+    excluded_residue (m := 23) (j := 15) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r2574_c15 hb,
+    excluded_residue (m := 23) (j := 16) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r2574_c16 hb,
+    excluded_residue (m := 23) (j := 21) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r2574_c21 hb,
+    excluded_residue (m := 529) (j := 230) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r2574_s230 hb,
+    excluded_residue (m := 529) (j := 279) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r2574_s279 hb,
+    excluded_residue (m := 529) (j := 399) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r2574_s399 hb,
+    excluded_residue (m := 529) (j := 172) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r2574_s172 hb,
+    excluded_residue (m := 529) (j := 150) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r2574_s150 hb,
+    excluded_residue (m := 529) (j := 359) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r2574_s359 hb,
+    excluded_residue (m := 529) (j := 479) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r2574_s479 hb,
+    excluded_residue (m := 529) (j := 319) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r2574_s319 hb,
+    excluded_residue (m := 529) (j := 390) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r2574_s390 hb,
+    excluded_residue (m := 529) (j := 528) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r2574_s528 hb⟩
+
+
+theorem count_2574 : ((List.range 529).countP (fun t => decide (allowed_2574 t))) = 381 := by decide +kernel
+
+
+def allowed_4862 (t : ℕ) : Prop := t % 23 ≠ 0 ∧ t % 23 ≠ 9 ∧ t % 23 ≠ 11 ∧ t % 23 ≠ 17 ∧ t % 23 ≠ 20 ∧ t % 23 ≠ 22 ∧ t % 529 ≠ 231 ∧ t % 529 ≠ 165 ∧ t % 529 ≠ 5 ∧ t % 529 ≠ 236 ∧ t % 529 ≠ 374 ∧ t % 529 ≠ 76 ∧ t % 529 ≠ 125 ∧ t % 529 ≠ 525 ∧ t % 529 ≠ 205
+instance (t : ℕ) : Decidable (allowed_4862 t) := by unfold allowed_4862; infer_instance
+theorem remaining_4862 (t : ℕ) (hb : Budget (2520*(46189*t+4862))) : allowed_4862 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 0) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r4862_c0 hb,
+    excluded_residue (m := 23) (j := 9) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r4862_c9 hb,
+    excluded_residue (m := 23) (j := 11) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r4862_c11 hb,
+    excluded_residue (m := 23) (j := 17) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r4862_c17 hb,
+    excluded_residue (m := 23) (j := 20) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r4862_c20 hb,
+    excluded_residue (m := 23) (j := 22) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r4862_c22 hb,
+    excluded_residue (m := 529) (j := 231) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r4862_s231 hb,
+    excluded_residue (m := 529) (j := 165) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r4862_s165 hb,
+    excluded_residue (m := 529) (j := 5) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r4862_s5 hb,
+    excluded_residue (m := 529) (j := 236) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r4862_s236 hb,
+    excluded_residue (m := 529) (j := 374) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r4862_s374 hb,
+    excluded_residue (m := 529) (j := 76) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r4862_s76 hb,
+    excluded_residue (m := 529) (j := 125) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r4862_s125 hb,
+    excluded_residue (m := 529) (j := 525) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r4862_s525 hb,
+    excluded_residue (m := 529) (j := 205) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r4862_s205 hb⟩
+
+
+theorem count_4862 : ((List.range 529).countP (fun t => decide (allowed_4862 t))) = 382 := by decide +kernel
+
+
+def allowed_5291 (t : ℕ) : Prop := t % 23 ≠ 5 ∧ t % 23 ≠ 6 ∧ t % 23 ≠ 8 ∧ t % 23 ≠ 14 ∧ t % 23 ≠ 19 ∧ t % 23 ≠ 20 ∧ t % 529 ≠ 230 ∧ t % 529 ≠ 70 ∧ t % 529 ≠ 439 ∧ t % 529 ≠ 141 ∧ t % 529 ≠ 279 ∧ t % 529 ≠ 510 ∧ t % 529 ≠ 30 ∧ t % 529 ≠ 425 ∧ t % 529 ≠ 430 ∧ t % 529 ≠ 110
+instance (t : ℕ) : Decidable (allowed_5291 t) := by unfold allowed_5291; infer_instance
+theorem remaining_5291 (t : ℕ) (hb : Budget (2520*(46189*t+5291))) : allowed_5291 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 5) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r5291_c5 hb,
+    excluded_residue (m := 23) (j := 6) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r5291_c6 hb,
+    excluded_residue (m := 23) (j := 8) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r5291_c8 hb,
+    excluded_residue (m := 23) (j := 14) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r5291_c14 hb,
+    excluded_residue (m := 23) (j := 19) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r5291_c19 hb,
+    excluded_residue (m := 23) (j := 20) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r5291_c20 hb,
+    excluded_residue (m := 529) (j := 230) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r5291_s230 hb,
+    excluded_residue (m := 529) (j := 70) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r5291_s70 hb,
+    excluded_residue (m := 529) (j := 439) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r5291_s439 hb,
+    excluded_residue (m := 529) (j := 141) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r5291_s141 hb,
+    excluded_residue (m := 529) (j := 279) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r5291_s279 hb,
+    excluded_residue (m := 529) (j := 510) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r5291_s510 hb,
+    excluded_residue (m := 529) (j := 30) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r5291_s30 hb,
+    excluded_residue (m := 529) (j := 425) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r5291_s425 hb,
+    excluded_residue (m := 529) (j := 430) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r5291_s430 hb,
+    excluded_residue (m := 529) (j := 110) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r5291_s110 hb⟩
+
+
+theorem count_5291 : ((List.range 529).countP (fun t => decide (allowed_5291 t))) = 381 := by decide +kernel
+
+
+def allowed_6149 (t : ℕ) : Prop := t % 23 ≠ 0 ∧ t % 23 ≠ 2 ∧ t % 23 ≠ 7 ∧ t % 23 ≠ 8 ∧ t % 23 ≠ 11 ∧ t % 23 ≠ 13 ∧ t % 23 ≠ 14 ∧ t % 529 ≠ 369 ∧ t % 529 ≠ 489 ∧ t % 529 ≠ 240 ∧ t % 529 ≠ 449 ∧ t % 529 ≠ 409 ∧ t % 529 ≠ 249 ∧ t % 529 ≠ 89 ∧ t % 529 ≠ 480 ∧ t % 529 ≠ 320
+instance (t : ℕ) : Decidable (allowed_6149 t) := by unfold allowed_6149; infer_instance
+theorem remaining_6149 (t : ℕ) (hb : Budget (2520*(46189*t+6149))) : allowed_6149 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 0) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r6149_c0 hb,
+    excluded_residue (m := 23) (j := 2) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r6149_c2 hb,
+    excluded_residue (m := 23) (j := 7) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r6149_c7 hb,
+    excluded_residue (m := 23) (j := 8) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r6149_c8 hb,
+    excluded_residue (m := 23) (j := 11) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r6149_c11 hb,
+    excluded_residue (m := 23) (j := 13) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r6149_c13 hb,
+    excluded_residue (m := 23) (j := 14) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r6149_c14 hb,
+    excluded_residue (m := 529) (j := 369) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r6149_s369 hb,
+    excluded_residue (m := 529) (j := 489) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r6149_s489 hb,
+    excluded_residue (m := 529) (j := 240) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r6149_s240 hb,
+    excluded_residue (m := 529) (j := 449) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r6149_s449 hb,
+    excluded_residue (m := 529) (j := 409) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r6149_s409 hb,
+    excluded_residue (m := 529) (j := 249) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r6149_s249 hb,
+    excluded_residue (m := 529) (j := 89) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r6149_s89 hb,
+    excluded_residue (m := 529) (j := 480) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r6149_s480 hb,
+    excluded_residue (m := 529) (j := 320) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r6149_s320 hb⟩
+
+
+theorem count_6149 : ((List.range 529).countP (fun t => decide (allowed_6149 t))) = 359 := by decide +kernel
+
+
+def allowed_8151 (t : ℕ) : Prop := t % 23 ≠ 0 ∧ t % 23 ≠ 9 ∧ t % 23 ≠ 11 ∧ t % 23 ≠ 14 ∧ t % 23 ≠ 17 ∧ t % 23 ≠ 22 ∧ t % 529 ≠ 142 ∧ t % 529 ≠ 511 ∧ t % 529 ≠ 213 ∧ t % 529 ≠ 351 ∧ t % 529 ≠ 53 ∧ t % 529 ≠ 102 ∧ t % 529 ≠ 502 ∧ t % 529 ≠ 182
+instance (t : ℕ) : Decidable (allowed_8151 t) := by unfold allowed_8151; infer_instance
+theorem remaining_8151 (t : ℕ) (hb : Budget (2520*(46189*t+8151))) : allowed_8151 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 0) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r8151_c0 hb,
+    excluded_residue (m := 23) (j := 9) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r8151_c9 hb,
+    excluded_residue (m := 23) (j := 11) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r8151_c11 hb,
+    excluded_residue (m := 23) (j := 14) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r8151_c14 hb,
+    excluded_residue (m := 23) (j := 17) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r8151_c17 hb,
+    excluded_residue (m := 23) (j := 22) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r8151_c22 hb,
+    excluded_residue (m := 529) (j := 142) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r8151_s142 hb,
+    excluded_residue (m := 529) (j := 511) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r8151_s511 hb,
+    excluded_residue (m := 529) (j := 213) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r8151_s213 hb,
+    excluded_residue (m := 529) (j := 351) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r8151_s351 hb,
+    excluded_residue (m := 529) (j := 53) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r8151_s53 hb,
+    excluded_residue (m := 529) (j := 102) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r8151_s102 hb,
+    excluded_residue (m := 529) (j := 502) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r8151_s502 hb,
+    excluded_residue (m := 529) (j := 182) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r8151_s182 hb⟩
+
+
+theorem count_8151 : ((List.range 529).countP (fun t => decide (allowed_8151 t))) = 383 := by decide +kernel
+
+
+def allowed_9009 (t : ℕ) : Prop := t % 23 ≠ 3 ∧ t % 23 ≠ 5 ∧ t % 23 ≠ 10 ∧ t % 23 ≠ 11 ∧ t % 23 ≠ 16 ∧ t % 23 ≠ 17 ∧ t % 23 ≠ 20 ∧ t % 529 ≠ 23 ∧ t % 529 ≠ 161 ∧ t % 529 ≠ 392 ∧ t % 529 ≠ 441 ∧ t % 529 ≠ 312 ∧ t % 529 ≠ 521 ∧ t % 529 ≠ 481 ∧ t % 529 ≠ 321
+instance (t : ℕ) : Decidable (allowed_9009 t) := by unfold allowed_9009; infer_instance
+theorem remaining_9009 (t : ℕ) (hb : Budget (2520*(46189*t+9009))) : allowed_9009 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 3) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r9009_c3 hb,
+    excluded_residue (m := 23) (j := 5) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r9009_c5 hb,
+    excluded_residue (m := 23) (j := 10) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r9009_c10 hb,
+    excluded_residue (m := 23) (j := 11) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r9009_c11 hb,
+    excluded_residue (m := 23) (j := 16) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r9009_c16 hb,
+    excluded_residue (m := 23) (j := 17) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r9009_c17 hb,
+    excluded_residue (m := 23) (j := 20) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r9009_c20 hb,
+    excluded_residue (m := 529) (j := 23) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r9009_s23 hb,
+    excluded_residue (m := 529) (j := 161) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r9009_s161 hb,
+    excluded_residue (m := 529) (j := 392) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r9009_s392 hb,
+    excluded_residue (m := 529) (j := 441) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r9009_s441 hb,
+    excluded_residue (m := 529) (j := 312) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r9009_s312 hb,
+    excluded_residue (m := 529) (j := 521) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r9009_s521 hb,
+    excluded_residue (m := 529) (j := 481) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r9009_s481 hb,
+    excluded_residue (m := 529) (j := 321) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r9009_s321 hb⟩
+
+
+theorem count_9009 : ((List.range 529).countP (fun t => decide (allowed_9009 t))) = 360 := by decide +kernel
+
+
+def allowed_9867 (t : ℕ) : Prop := t % 23 ≠ 2 ∧ t % 23 ≠ 5 ∧ t % 23 ≠ 10 ∧ t % 23 ≠ 11 ∧ t % 23 ≠ 16 ∧ t % 23 ≠ 20 ∧ t % 23 ≠ 22 ∧ t % 529 ≠ 371 ∧ t % 529 ≠ 144 ∧ t % 529 ≠ 122 ∧ t % 529 ≠ 331 ∧ t % 529 ≠ 291 ∧ t % 529 ≠ 362 ∧ t % 529 ≠ 500 ∧ t % 529 ≠ 202 ∧ t % 529 ≠ 251
+instance (t : ℕ) : Decidable (allowed_9867 t) := by unfold allowed_9867; infer_instance
+theorem remaining_9867 (t : ℕ) (hb : Budget (2520*(46189*t+9867))) : allowed_9867 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 2) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r9867_c2 hb,
+    excluded_residue (m := 23) (j := 5) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r9867_c5 hb,
+    excluded_residue (m := 23) (j := 10) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r9867_c10 hb,
+    excluded_residue (m := 23) (j := 11) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r9867_c11 hb,
+    excluded_residue (m := 23) (j := 16) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r9867_c16 hb,
+    excluded_residue (m := 23) (j := 20) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r9867_c20 hb,
+    excluded_residue (m := 23) (j := 22) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r9867_c22 hb,
+    excluded_residue (m := 529) (j := 371) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r9867_s371 hb,
+    excluded_residue (m := 529) (j := 144) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r9867_s144 hb,
+    excluded_residue (m := 529) (j := 122) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r9867_s122 hb,
+    excluded_residue (m := 529) (j := 331) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r9867_s331 hb,
+    excluded_residue (m := 529) (j := 291) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r9867_s291 hb,
+    excluded_residue (m := 529) (j := 362) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r9867_s362 hb,
+    excluded_residue (m := 529) (j := 500) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r9867_s500 hb,
+    excluded_residue (m := 529) (j := 202) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r9867_s202 hb,
+    excluded_residue (m := 529) (j := 251) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r9867_s251 hb⟩
+
+
+theorem count_9867 : ((List.range 529).countP (fun t => decide (allowed_9867 t))) = 359 := by decide +kernel
+
+
+def allowed_10582 (t : ℕ) : Prop := t % 23 ≠ 0 ∧ t % 23 ≠ 5 ∧ t % 23 ≠ 6 ∧ t % 23 ≠ 15 ∧ t % 23 ≠ 17 ∧ t % 23 ≠ 20 ∧ t % 23 ≠ 22 ∧ t % 529 ≠ 162 ∧ t % 529 ≠ 140 ∧ t % 529 ≠ 349 ∧ t % 529 ≠ 309 ∧ t % 529 ≠ 149 ∧ t % 529 ≠ 380 ∧ t % 529 ≠ 518 ∧ t % 529 ≠ 220 ∧ t % 529 ≠ 269
+instance (t : ℕ) : Decidable (allowed_10582 t) := by unfold allowed_10582; infer_instance
+theorem remaining_10582 (t : ℕ) (hb : Budget (2520*(46189*t+10582))) : allowed_10582 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 0) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r10582_c0 hb,
+    excluded_residue (m := 23) (j := 5) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r10582_c5 hb,
+    excluded_residue (m := 23) (j := 6) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r10582_c6 hb,
+    excluded_residue (m := 23) (j := 15) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r10582_c15 hb,
+    excluded_residue (m := 23) (j := 17) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r10582_c17 hb,
+    excluded_residue (m := 23) (j := 20) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r10582_c20 hb,
+    excluded_residue (m := 23) (j := 22) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r10582_c22 hb,
+    excluded_residue (m := 529) (j := 162) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r10582_s162 hb,
+    excluded_residue (m := 529) (j := 140) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r10582_s140 hb,
+    excluded_residue (m := 529) (j := 349) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r10582_s349 hb,
+    excluded_residue (m := 529) (j := 309) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r10582_s309 hb,
+    excluded_residue (m := 529) (j := 149) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r10582_s149 hb,
+    excluded_residue (m := 529) (j := 380) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r10582_s380 hb,
+    excluded_residue (m := 529) (j := 518) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r10582_s518 hb,
+    excluded_residue (m := 529) (j := 220) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r10582_s220 hb,
+    excluded_residue (m := 529) (j := 269) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r10582_s269 hb⟩
+
+
+theorem count_10582 : ((List.range 529).countP (fun t => decide (allowed_10582 t))) = 359 := by decide +kernel
+
+
+def allowed_12155 (t : ℕ) : Prop := t % 23 ≠ 3 ∧ t % 23 ≠ 4 ∧ t % 23 ≠ 6 ∧ t % 23 ≠ 12 ∧ t % 23 ≠ 17 ∧ t % 23 ≠ 18 ∧ t % 529 ≠ 506 ∧ t % 529 ≠ 208 ∧ t % 529 ≠ 346 ∧ t % 529 ≠ 48 ∧ t % 529 ≠ 97 ∧ t % 529 ≠ 497 ∧ t % 529 ≠ 177 ∧ t % 529 ≠ 137
+instance (t : ℕ) : Decidable (allowed_12155 t) := by unfold allowed_12155; infer_instance
+theorem remaining_12155 (t : ℕ) (hb : Budget (2520*(46189*t+12155))) : allowed_12155 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 3) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r12155_c3 hb,
+    excluded_residue (m := 23) (j := 4) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r12155_c4 hb,
+    excluded_residue (m := 23) (j := 6) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r12155_c6 hb,
+    excluded_residue (m := 23) (j := 12) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r12155_c12 hb,
+    excluded_residue (m := 23) (j := 17) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r12155_c17 hb,
+    excluded_residue (m := 23) (j := 18) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r12155_c18 hb,
+    excluded_residue (m := 529) (j := 506) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r12155_s506 hb,
+    excluded_residue (m := 529) (j := 208) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r12155_s208 hb,
+    excluded_residue (m := 529) (j := 346) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r12155_s346 hb,
+    excluded_residue (m := 529) (j := 48) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r12155_s48 hb,
+    excluded_residue (m := 529) (j := 97) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r12155_s97 hb,
+    excluded_residue (m := 529) (j := 497) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r12155_s497 hb,
+    excluded_residue (m := 529) (j := 177) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r12155_s177 hb,
+    excluded_residue (m := 529) (j := 137) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r12155_s137 hb⟩
+
+
+theorem count_12155 : ((List.range 529).countP (fun t => decide (allowed_12155 t))) = 383 := by decide +kernel
+
+
+def allowed_12584 (t : ℕ) : Prop := t % 23 ≠ 0 ∧ t % 23 ≠ 1 ∧ t % 23 ≠ 3 ∧ t % 23 ≠ 6 ∧ t % 23 ≠ 9 ∧ t % 23 ≠ 14 ∧ t % 23 ≠ 15 ∧ t % 529 ≠ 2 ∧ t % 529 ≠ 402 ∧ t % 529 ≠ 82 ∧ t % 529 ≠ 42 ∧ t % 529 ≠ 411 ∧ t % 529 ≠ 113 ∧ t % 529 ≠ 251 ∧ t % 529 ≠ 482
+instance (t : ℕ) : Decidable (allowed_12584 t) := by unfold allowed_12584; infer_instance
+theorem remaining_12584 (t : ℕ) (hb : Budget (2520*(46189*t+12584))) : allowed_12584 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 0) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r12584_c0 hb,
+    excluded_residue (m := 23) (j := 1) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r12584_c1 hb,
+    excluded_residue (m := 23) (j := 3) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r12584_c3 hb,
+    excluded_residue (m := 23) (j := 6) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r12584_c6 hb,
+    excluded_residue (m := 23) (j := 9) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r12584_c9 hb,
+    excluded_residue (m := 23) (j := 14) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r12584_c14 hb,
+    excluded_residue (m := 23) (j := 15) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r12584_c15 hb,
+    excluded_residue (m := 529) (j := 2) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r12584_s2 hb,
+    excluded_residue (m := 529) (j := 402) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r12584_s402 hb,
+    excluded_residue (m := 529) (j := 82) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r12584_s82 hb,
+    excluded_residue (m := 529) (j := 42) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r12584_s42 hb,
+    excluded_residue (m := 529) (j := 411) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r12584_s411 hb,
+    excluded_residue (m := 529) (j := 113) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r12584_s113 hb,
+    excluded_residue (m := 529) (j := 251) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r12584_s251 hb,
+    excluded_residue (m := 529) (j := 482) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r12584_s482 hb⟩
+
+
+theorem count_12584 : ((List.range 529).countP (fun t => decide (allowed_12584 t))) = 360 := by decide +kernel
+
+
+def allowed_13013 (t : ℕ) : Prop := t % 23 ≠ 0 ∧ t % 23 ≠ 3 ∧ t % 23 ≠ 6 ∧ t % 23 ≠ 9 ∧ t % 23 ≠ 11 ∧ t % 23 ≠ 12 ∧ t % 23 ≠ 21 ∧ t % 529 ≠ 307 ∧ t % 529 ≠ 516 ∧ t % 529 ≠ 13 ∧ t % 529 ≠ 476 ∧ t % 529 ≠ 316 ∧ t % 529 ≠ 18 ∧ t % 529 ≠ 156 ∧ t % 529 ≠ 387 ∧ t % 529 ≠ 436
+instance (t : ℕ) : Decidable (allowed_13013 t) := by unfold allowed_13013; infer_instance
+theorem remaining_13013 (t : ℕ) (hb : Budget (2520*(46189*t+13013))) : allowed_13013 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 0) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r13013_c0 hb,
+    excluded_residue (m := 23) (j := 3) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r13013_c3 hb,
+    excluded_residue (m := 23) (j := 6) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r13013_c6 hb,
+    excluded_residue (m := 23) (j := 9) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r13013_c9 hb,
+    excluded_residue (m := 23) (j := 11) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r13013_c11 hb,
+    excluded_residue (m := 23) (j := 12) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r13013_c12 hb,
+    excluded_residue (m := 23) (j := 21) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r13013_c21 hb,
+    excluded_residue (m := 529) (j := 307) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r13013_s307 hb,
+    excluded_residue (m := 529) (j := 516) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r13013_s516 hb,
+    excluded_residue (m := 529) (j := 13) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r13013_s13 hb,
+    excluded_residue (m := 529) (j := 476) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r13013_s476 hb,
+    excluded_residue (m := 529) (j := 316) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r13013_s316 hb,
+    excluded_residue (m := 529) (j := 18) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r13013_s18 hb,
+    excluded_residue (m := 529) (j := 156) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r13013_s156 hb,
+    excluded_residue (m := 529) (j := 387) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r13013_s387 hb,
+    excluded_residue (m := 529) (j := 436) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r13013_s436 hb⟩
+
+
+theorem count_13013 : ((List.range 529).countP (fun t => decide (allowed_13013 t))) = 359 := by decide +kernel
+
+
+def allowed_13442 (t : ℕ) : Prop := t % 23 ≠ 3 ∧ t % 23 ≠ 6 ∧ t % 23 ≠ 8 ∧ t % 23 ≠ 9 ∧ t % 23 ≠ 18 ∧ t % 23 ≠ 20 ∧ t % 529 ≠ 212 ∧ t % 529 ≠ 421 ∧ t % 529 ≠ 12 ∧ t % 529 ≠ 381 ∧ t % 529 ≠ 221 ∧ t % 529 ≠ 61 ∧ t % 529 ≠ 452 ∧ t % 529 ≠ 292 ∧ t % 529 ≠ 341
+instance (t : ℕ) : Decidable (allowed_13442 t) := by unfold allowed_13442; infer_instance
+theorem remaining_13442 (t : ℕ) (hb : Budget (2520*(46189*t+13442))) : allowed_13442 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 3) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r13442_c3 hb,
+    excluded_residue (m := 23) (j := 6) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r13442_c6 hb,
+    excluded_residue (m := 23) (j := 8) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r13442_c8 hb,
+    excluded_residue (m := 23) (j := 9) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r13442_c9 hb,
+    excluded_residue (m := 23) (j := 18) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r13442_c18 hb,
+    excluded_residue (m := 23) (j := 20) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r13442_c20 hb,
+    excluded_residue (m := 529) (j := 212) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r13442_s212 hb,
+    excluded_residue (m := 529) (j := 421) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r13442_s421 hb,
+    excluded_residue (m := 529) (j := 12) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r13442_s12 hb,
+    excluded_residue (m := 529) (j := 381) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r13442_s381 hb,
+    excluded_residue (m := 529) (j := 221) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r13442_s221 hb,
+    excluded_residue (m := 529) (j := 61) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r13442_s61 hb,
+    excluded_residue (m := 529) (j := 452) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r13442_s452 hb,
+    excluded_residue (m := 529) (j := 292) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r13442_s292 hb,
+    excluded_residue (m := 529) (j := 341) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r13442_s341 hb⟩
+
+
+theorem count_13442 : ((List.range 529).countP (fun t => decide (allowed_13442 t))) = 382 := by decide +kernel
+
+
+def allowed_16302 (t : ℕ) : Prop := t % 23 ≠ 0 ∧ t % 23 ≠ 5 ∧ t % 23 ≠ 6 ∧ t % 23 ≠ 11 ∧ t % 23 ≠ 12 ∧ t % 23 ≠ 21 ∧ t % 529 ≠ 284 ∧ t % 529 ≠ 493 ∧ t % 529 ≠ 84 ∧ t % 529 ≠ 453 ∧ t % 529 ≠ 293 ∧ t % 529 ≠ 133 ∧ t % 529 ≠ 524 ∧ t % 529 ≠ 364 ∧ t % 529 ≠ 413
+instance (t : ℕ) : Decidable (allowed_16302 t) := by unfold allowed_16302; infer_instance
+theorem remaining_16302 (t : ℕ) (hb : Budget (2520*(46189*t+16302))) : allowed_16302 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 0) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r16302_c0 hb,
+    excluded_residue (m := 23) (j := 5) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r16302_c5 hb,
+    excluded_residue (m := 23) (j := 6) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r16302_c6 hb,
+    excluded_residue (m := 23) (j := 11) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r16302_c11 hb,
+    excluded_residue (m := 23) (j := 12) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r16302_c12 hb,
+    excluded_residue (m := 23) (j := 21) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r16302_c21 hb,
+    excluded_residue (m := 529) (j := 284) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r16302_s284 hb,
+    excluded_residue (m := 529) (j := 493) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r16302_s493 hb,
+    excluded_residue (m := 529) (j := 84) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r16302_s84 hb,
+    excluded_residue (m := 529) (j := 453) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r16302_s453 hb,
+    excluded_residue (m := 529) (j := 293) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r16302_s293 hb,
+    excluded_residue (m := 529) (j := 133) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r16302_s133 hb,
+    excluded_residue (m := 529) (j := 524) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r16302_s524 hb,
+    excluded_residue (m := 529) (j := 364) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r16302_s364 hb,
+    excluded_residue (m := 529) (j := 413) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r16302_s413 hb⟩
+
+
+theorem count_16302 : ((List.range 529).countP (fun t => decide (allowed_16302 t))) = 382 := by decide +kernel
+
+
+def allowed_17017 (t : ℕ) : Prop := t % 23 ≠ 0 ∧ t % 23 ≠ 1 ∧ t % 23 ≠ 6 ∧ t % 23 ≠ 7 ∧ t % 23 ≠ 16 ∧ t % 23 ≠ 18 ∧ t % 529 ≠ 302 ∧ t % 529 ≠ 511 ∧ t % 529 ≠ 471 ∧ t % 529 ≠ 311 ∧ t % 529 ≠ 13 ∧ t % 529 ≠ 151 ∧ t % 529 ≠ 382 ∧ t % 529 ≠ 431 ∧ t % 529 ≠ 22
+instance (t : ℕ) : Decidable (allowed_17017 t) := by unfold allowed_17017; infer_instance
+theorem remaining_17017 (t : ℕ) (hb : Budget (2520*(46189*t+17017))) : allowed_17017 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 0) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r17017_c0 hb,
+    excluded_residue (m := 23) (j := 1) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r17017_c1 hb,
+    excluded_residue (m := 23) (j := 6) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r17017_c6 hb,
+    excluded_residue (m := 23) (j := 7) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r17017_c7 hb,
+    excluded_residue (m := 23) (j := 16) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r17017_c16 hb,
+    excluded_residue (m := 23) (j := 18) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r17017_c18 hb,
+    excluded_residue (m := 529) (j := 302) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r17017_s302 hb,
+    excluded_residue (m := 529) (j := 511) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r17017_s511 hb,
+    excluded_residue (m := 529) (j := 471) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r17017_s471 hb,
+    excluded_residue (m := 529) (j := 311) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r17017_s311 hb,
+    excluded_residue (m := 529) (j := 13) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r17017_s13 hb,
+    excluded_residue (m := 529) (j := 151) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r17017_s151 hb,
+    excluded_residue (m := 529) (j := 382) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r17017_s382 hb,
+    excluded_residue (m := 529) (j := 431) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r17017_s431 hb,
+    excluded_residue (m := 529) (j := 22) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r17017_s22 hb⟩
+
+
+theorem count_17017 : ((List.range 529).countP (fun t => decide (allowed_17017 t))) = 382 := by decide +kernel
+
+
+def allowed_17160 (t : ℕ) : Prop := t % 23 ≠ 0 ∧ t % 23 ≠ 5 ∧ t % 23 ≠ 6 ∧ t % 23 ≠ 9 ∧ t % 23 ≠ 11 ∧ t % 23 ≠ 15 ∧ t % 23 ≠ 17 ∧ t % 529 ≠ 116 ∧ t % 529 ≠ 94 ∧ t % 529 ≠ 303 ∧ t % 529 ≠ 263 ∧ t % 529 ≠ 334 ∧ t % 529 ≠ 472 ∧ t % 529 ≠ 174 ∧ t % 529 ≠ 223 ∧ t % 529 ≠ 343
+instance (t : ℕ) : Decidable (allowed_17160 t) := by unfold allowed_17160; infer_instance
+theorem remaining_17160 (t : ℕ) (hb : Budget (2520*(46189*t+17160))) : allowed_17160 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 0) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r17160_c0 hb,
+    excluded_residue (m := 23) (j := 5) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r17160_c5 hb,
+    excluded_residue (m := 23) (j := 6) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r17160_c6 hb,
+    excluded_residue (m := 23) (j := 9) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r17160_c9 hb,
+    excluded_residue (m := 23) (j := 11) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r17160_c11 hb,
+    excluded_residue (m := 23) (j := 15) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r17160_c15 hb,
+    excluded_residue (m := 23) (j := 17) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r17160_c17 hb,
+    excluded_residue (m := 529) (j := 116) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r17160_s116 hb,
+    excluded_residue (m := 529) (j := 94) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r17160_s94 hb,
+    excluded_residue (m := 529) (j := 303) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r17160_s303 hb,
+    excluded_residue (m := 529) (j := 263) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r17160_s263 hb,
+    excluded_residue (m := 529) (j := 334) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r17160_s334 hb,
+    excluded_residue (m := 529) (j := 472) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r17160_s472 hb,
+    excluded_residue (m := 529) (j := 174) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r17160_s174 hb,
+    excluded_residue (m := 529) (j := 223) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r17160_s223 hb,
+    excluded_residue (m := 529) (j := 343) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r17160_s343 hb⟩
+
+
+theorem count_17160 : ((List.range 529).countP (fun t => decide (allowed_17160 t))) = 359 := by decide +kernel
+
+
+def allowed_18733 (t : ℕ) : Prop := t % 23 ≠ 4 ∧ t % 23 ≠ 6 ∧ t % 23 ≠ 11 ∧ t % 23 ≠ 12 ∧ t % 23 ≠ 17 ∧ t % 23 ≠ 18 ∧ t % 529 ≠ 460 ∧ t % 529 ≠ 162 ∧ t % 529 ≠ 300 ∧ t % 529 ≠ 2 ∧ t % 529 ≠ 51 ∧ t % 529 ≠ 473 ∧ t % 529 ≠ 451 ∧ t % 529 ≠ 131 ∧ t % 529 ≠ 251 ∧ t % 529 ≠ 91
+instance (t : ℕ) : Decidable (allowed_18733 t) := by unfold allowed_18733; infer_instance
+theorem remaining_18733 (t : ℕ) (hb : Budget (2520*(46189*t+18733))) : allowed_18733 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 4) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r18733_c4 hb,
+    excluded_residue (m := 23) (j := 6) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r18733_c6 hb,
+    excluded_residue (m := 23) (j := 11) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r18733_c11 hb,
+    excluded_residue (m := 23) (j := 12) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r18733_c12 hb,
+    excluded_residue (m := 23) (j := 17) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r18733_c17 hb,
+    excluded_residue (m := 23) (j := 18) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r18733_c18 hb,
+    excluded_residue (m := 529) (j := 460) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r18733_s460 hb,
+    excluded_residue (m := 529) (j := 162) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r18733_s162 hb,
+    excluded_residue (m := 529) (j := 300) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r18733_s300 hb,
+    excluded_residue (m := 529) (j := 2) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r18733_s2 hb,
+    excluded_residue (m := 529) (j := 51) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r18733_s51 hb,
+    excluded_residue (m := 529) (j := 473) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r18733_s473 hb,
+    excluded_residue (m := 529) (j := 451) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r18733_s451 hb,
+    excluded_residue (m := 529) (j := 131) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r18733_s131 hb,
+    excluded_residue (m := 529) (j := 251) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r18733_s251 hb,
+    excluded_residue (m := 529) (j := 91) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r18733_s91 hb⟩
+
+
+theorem count_18733 : ((List.range 529).countP (fun t => decide (allowed_18733 t))) = 381 := by decide +kernel
+
+
+def allowed_19877 (t : ℕ) : Prop := t % 23 ≠ 4 ∧ t % 23 ≠ 9 ∧ t % 23 ≠ 10 ∧ t % 23 ≠ 13 ∧ t % 23 ≠ 18 ∧ t % 23 ≠ 19 ∧ t % 23 ≠ 21 ∧ t % 529 ≠ 369 ∧ t % 529 ≠ 374 ∧ t % 529 ≠ 54 ∧ t % 529 ≠ 14 ∧ t % 529 ≠ 383 ∧ t % 529 ≠ 85 ∧ t % 529 ≠ 223 ∧ t % 529 ≠ 454 ∧ t % 529 ≠ 503
+instance (t : ℕ) : Decidable (allowed_19877 t) := by unfold allowed_19877; infer_instance
+theorem remaining_19877 (t : ℕ) (hb : Budget (2520*(46189*t+19877))) : allowed_19877 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 4) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r19877_c4 hb,
+    excluded_residue (m := 23) (j := 9) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r19877_c9 hb,
+    excluded_residue (m := 23) (j := 10) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r19877_c10 hb,
+    excluded_residue (m := 23) (j := 13) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r19877_c13 hb,
+    excluded_residue (m := 23) (j := 18) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r19877_c18 hb,
+    excluded_residue (m := 23) (j := 19) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r19877_c19 hb,
+    excluded_residue (m := 23) (j := 21) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r19877_c21 hb,
+    excluded_residue (m := 529) (j := 369) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r19877_s369 hb,
+    excluded_residue (m := 529) (j := 374) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r19877_s374 hb,
+    excluded_residue (m := 529) (j := 54) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r19877_s54 hb,
+    excluded_residue (m := 529) (j := 14) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r19877_s14 hb,
+    excluded_residue (m := 529) (j := 383) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r19877_s383 hb,
+    excluded_residue (m := 529) (j := 85) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r19877_s85 hb,
+    excluded_residue (m := 529) (j := 223) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r19877_s223 hb,
+    excluded_residue (m := 529) (j := 454) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r19877_s454 hb,
+    excluded_residue (m := 529) (j := 503) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r19877_s503 hb⟩
+
+
+theorem count_19877 : ((List.range 529).countP (fun t => decide (allowed_19877 t))) = 359 := by decide +kernel
+
+
+def allowed_20306 (t : ℕ) : Prop := t % 23 ≠ 1 ∧ t % 23 ≠ 6 ∧ t % 23 ≠ 7 ∧ t % 23 ≠ 15 ∧ t % 23 ≠ 16 ∧ t % 23 ≠ 18 ∧ t % 23 ≠ 21 ∧ t % 529 ≠ 279 ∧ t % 529 ≠ 488 ∧ t % 529 ≠ 448 ∧ t % 529 ≠ 288 ∧ t % 529 ≠ 128 ∧ t % 529 ≠ 519 ∧ t % 529 ≠ 359 ∧ t % 529 ≠ 408
+instance (t : ℕ) : Decidable (allowed_20306 t) := by unfold allowed_20306; infer_instance
+theorem remaining_20306 (t : ℕ) (hb : Budget (2520*(46189*t+20306))) : allowed_20306 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 1) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r20306_c1 hb,
+    excluded_residue (m := 23) (j := 6) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r20306_c6 hb,
+    excluded_residue (m := 23) (j := 7) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r20306_c7 hb,
+    excluded_residue (m := 23) (j := 15) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r20306_c15 hb,
+    excluded_residue (m := 23) (j := 16) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r20306_c16 hb,
+    excluded_residue (m := 23) (j := 18) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r20306_c18 hb,
+    excluded_residue (m := 23) (j := 21) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r20306_c21 hb,
+    excluded_residue (m := 529) (j := 279) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r20306_s279 hb,
+    excluded_residue (m := 529) (j := 488) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r20306_s488 hb,
+    excluded_residue (m := 529) (j := 448) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r20306_s448 hb,
+    excluded_residue (m := 529) (j := 288) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r20306_s288 hb,
+    excluded_residue (m := 529) (j := 128) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r20306_s128 hb,
+    excluded_residue (m := 529) (j := 519) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r20306_s519 hb,
+    excluded_residue (m := 529) (j := 359) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r20306_s359 hb,
+    excluded_residue (m := 529) (j := 408) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r20306_s408 hb⟩
+
+
+theorem count_20306 : ((List.range 529).countP (fun t => decide (allowed_20306 t))) = 360 := by decide +kernel
+
+
+def allowed_20735 (t : ℕ) : Prop := t % 23 ≠ 1 ∧ t % 23 ≠ 3 ∧ t % 23 ≠ 4 ∧ t % 23 ≠ 13 ∧ t % 23 ≠ 15 ∧ t % 23 ≠ 18 ∧ t % 23 ≠ 21 ∧ t % 529 ≠ 184 ∧ t % 529 ≠ 393 ∧ t % 529 ≠ 353 ∧ t % 529 ≠ 193 ∧ t % 529 ≠ 33 ∧ t % 529 ≠ 424 ∧ t % 529 ≠ 264 ∧ t % 529 ≠ 313
+instance (t : ℕ) : Decidable (allowed_20735 t) := by unfold allowed_20735; infer_instance
+theorem remaining_20735 (t : ℕ) (hb : Budget (2520*(46189*t+20735))) : allowed_20735 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 1) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r20735_c1 hb,
+    excluded_residue (m := 23) (j := 3) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r20735_c3 hb,
+    excluded_residue (m := 23) (j := 4) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r20735_c4 hb,
+    excluded_residue (m := 23) (j := 13) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r20735_c13 hb,
+    excluded_residue (m := 23) (j := 15) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r20735_c15 hb,
+    excluded_residue (m := 23) (j := 18) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r20735_c18 hb,
+    excluded_residue (m := 23) (j := 21) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r20735_c21 hb,
+    excluded_residue (m := 529) (j := 184) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r20735_s184 hb,
+    excluded_residue (m := 529) (j := 393) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r20735_s393 hb,
+    excluded_residue (m := 529) (j := 353) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r20735_s353 hb,
+    excluded_residue (m := 529) (j := 193) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r20735_s193 hb,
+    excluded_residue (m := 529) (j := 33) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r20735_s33 hb,
+    excluded_residue (m := 529) (j := 424) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r20735_s424 hb,
+    excluded_residue (m := 529) (j := 264) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r20735_s264 hb,
+    excluded_residue (m := 529) (j := 313) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r20735_s313 hb⟩
+
+
+theorem count_20735 : ((List.range 529).countP (fun t => decide (allowed_20735 t))) = 360 := by decide +kernel
+
+
+def allowed_21164 (t : ℕ) : Prop := t % 23 ≠ 0 ∧ t % 23 ≠ 1 ∧ t % 23 ≠ 10 ∧ t % 23 ≠ 12 ∧ t % 23 ≠ 17 ∧ t % 23 ≠ 18 ∧ t % 23 ≠ 21 ∧ t % 529 ≠ 324 ∧ t % 529 ≠ 418 ∧ t % 529 ≠ 258 ∧ t % 529 ≠ 98 ∧ t % 529 ≠ 329 ∧ t % 529 ≠ 467 ∧ t % 529 ≠ 169 ∧ t % 529 ≠ 218 ∧ t % 529 ≠ 89 ∧ t % 529 ≠ 298
+instance (t : ℕ) : Decidable (allowed_21164 t) := by unfold allowed_21164; infer_instance
+theorem remaining_21164 (t : ℕ) (hb : Budget (2520*(46189*t+21164))) : allowed_21164 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 0) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r21164_c0 hb,
+    excluded_residue (m := 23) (j := 1) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r21164_c1 hb,
+    excluded_residue (m := 23) (j := 10) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r21164_c10 hb,
+    excluded_residue (m := 23) (j := 12) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r21164_c12 hb,
+    excluded_residue (m := 23) (j := 17) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r21164_c17 hb,
+    excluded_residue (m := 23) (j := 18) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r21164_c18 hb,
+    excluded_residue (m := 23) (j := 21) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r21164_c21 hb,
+    excluded_residue (m := 529) (j := 324) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r21164_s324 hb,
+    excluded_residue (m := 529) (j := 418) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r21164_s418 hb,
+    excluded_residue (m := 529) (j := 258) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r21164_s258 hb,
+    excluded_residue (m := 529) (j := 98) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r21164_s98 hb,
+    excluded_residue (m := 529) (j := 329) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r21164_s329 hb,
+    excluded_residue (m := 529) (j := 467) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r21164_s467 hb,
+    excluded_residue (m := 529) (j := 169) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r21164_s169 hb,
+    excluded_residue (m := 529) (j := 218) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r21164_s218 hb,
+    excluded_residue (m := 529) (j := 89) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r21164_s89 hb,
+    excluded_residue (m := 529) (j := 298) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r21164_s298 hb⟩
+
+
+theorem count_21164 : ((List.range 529).countP (fun t => decide (allowed_21164 t))) = 358 := by decide +kernel
+
+
+def allowed_24310 (t : ℕ) : Prop := t % 23 ≠ 1 ∧ t % 23 ≠ 2 ∧ t % 23 ≠ 11 ∧ t % 23 ≠ 13 ∧ t % 23 ≠ 19 ∧ t % 529 ≠ 483 ∧ t % 529 ≠ 74 ∧ t % 529 ≠ 443 ∧ t % 529 ≠ 283 ∧ t % 529 ≠ 123 ∧ t % 529 ≠ 514 ∧ t % 529 ≠ 354 ∧ t % 529 ≠ 403 ∧ t % 529 ≠ 274
+instance (t : ℕ) : Decidable (allowed_24310 t) := by unfold allowed_24310; infer_instance
+theorem remaining_24310 (t : ℕ) (hb : Budget (2520*(46189*t+24310))) : allowed_24310 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 1) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r24310_c1 hb,
+    excluded_residue (m := 23) (j := 2) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r24310_c2 hb,
+    excluded_residue (m := 23) (j := 11) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r24310_c11 hb,
+    excluded_residue (m := 23) (j := 13) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r24310_c13 hb,
+    excluded_residue (m := 23) (j := 19) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r24310_c19 hb,
+    excluded_residue (m := 529) (j := 483) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r24310_s483 hb,
+    excluded_residue (m := 529) (j := 74) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r24310_s74 hb,
+    excluded_residue (m := 529) (j := 443) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r24310_s443 hb,
+    excluded_residue (m := 529) (j := 283) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r24310_s283 hb,
+    excluded_residue (m := 529) (j := 123) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r24310_s123 hb,
+    excluded_residue (m := 529) (j := 514) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r24310_s514 hb,
+    excluded_residue (m := 529) (j := 354) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r24310_s354 hb,
+    excluded_residue (m := 529) (j := 403) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r24310_s403 hb,
+    excluded_residue (m := 529) (j := 274) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r24310_s274 hb⟩
+
+
+theorem count_24310 : ((List.range 529).countP (fun t => decide (allowed_24310 t))) = 405 := by decide +kernel
+
+
+def allowed_24453 (t : ℕ) : Prop := t % 23 ≠ 0 ∧ t % 23 ≠ 1 ∧ t % 23 ≠ 6 ∧ t % 23 ≠ 10 ∧ t % 23 ≠ 12 ∧ t % 23 ≠ 18 ∧ t % 529 ≠ 235 ∧ t % 529 ≠ 306 ∧ t % 529 ≠ 444 ∧ t % 529 ≠ 146 ∧ t % 529 ≠ 195 ∧ t % 529 ≠ 315 ∧ t % 529 ≠ 88 ∧ t % 529 ≠ 66 ∧ t % 529 ≠ 275
+instance (t : ℕ) : Decidable (allowed_24453 t) := by unfold allowed_24453; infer_instance
+theorem remaining_24453 (t : ℕ) (hb : Budget (2520*(46189*t+24453))) : allowed_24453 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 0) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r24453_c0 hb,
+    excluded_residue (m := 23) (j := 1) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r24453_c1 hb,
+    excluded_residue (m := 23) (j := 6) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r24453_c6 hb,
+    excluded_residue (m := 23) (j := 10) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r24453_c10 hb,
+    excluded_residue (m := 23) (j := 12) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r24453_c12 hb,
+    excluded_residue (m := 23) (j := 18) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r24453_c18 hb,
+    excluded_residue (m := 529) (j := 235) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r24453_s235 hb,
+    excluded_residue (m := 529) (j := 306) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r24453_s306 hb,
+    excluded_residue (m := 529) (j := 444) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r24453_s444 hb,
+    excluded_residue (m := 529) (j := 146) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r24453_s146 hb,
+    excluded_residue (m := 529) (j := 195) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r24453_s195 hb,
+    excluded_residue (m := 529) (j := 315) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r24453_s315 hb,
+    excluded_residue (m := 529) (j := 88) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r24453_s88 hb,
+    excluded_residue (m := 529) (j := 66) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r24453_s66 hb,
+    excluded_residue (m := 529) (j := 275) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r24453_s275 hb⟩
+
+
+theorem count_24453 : ((List.range 529).countP (fun t => decide (allowed_24453 t))) = 382 := by decide +kernel
+
+
+def allowed_25168 (t : ℕ) : Prop := t % 23 ≠ 5 ∧ t % 23 ≠ 7 ∧ t % 23 ≠ 10 ∧ t % 23 ≠ 12 ∧ t % 23 ≠ 13 ∧ t % 23 ≠ 18 ∧ t % 23 ≠ 19 ∧ t % 529 ≠ 253 ∧ t % 529 ≠ 93 ∧ t % 529 ≠ 324 ∧ t % 529 ≠ 462 ∧ t % 529 ≠ 164 ∧ t % 529 ≠ 213 ∧ t % 529 ≠ 333 ∧ t % 529 ≠ 84 ∧ t % 529 ≠ 293
+instance (t : ℕ) : Decidable (allowed_25168 t) := by unfold allowed_25168; infer_instance
+theorem remaining_25168 (t : ℕ) (hb : Budget (2520*(46189*t+25168))) : allowed_25168 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 5) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r25168_c5 hb,
+    excluded_residue (m := 23) (j := 7) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r25168_c7 hb,
+    excluded_residue (m := 23) (j := 10) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r25168_c10 hb,
+    excluded_residue (m := 23) (j := 12) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r25168_c12 hb,
+    excluded_residue (m := 23) (j := 13) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r25168_c13 hb,
+    excluded_residue (m := 23) (j := 18) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r25168_c18 hb,
+    excluded_residue (m := 23) (j := 19) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r25168_c19 hb,
+    excluded_residue (m := 529) (j := 253) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r25168_s253 hb,
+    excluded_residue (m := 529) (j := 93) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r25168_s93 hb,
+    excluded_residue (m := 529) (j := 324) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r25168_s324 hb,
+    excluded_residue (m := 529) (j := 462) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r25168_s462 hb,
+    excluded_residue (m := 529) (j := 164) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r25168_s164 hb,
+    excluded_residue (m := 529) (j := 213) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r25168_s213 hb,
+    excluded_residue (m := 529) (j := 333) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r25168_s333 hb,
+    excluded_residue (m := 529) (j := 84) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r25168_s84 hb,
+    excluded_residue (m := 529) (j := 293) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r25168_s293 hb⟩
+
+
+theorem count_25168 : ((List.range 529).countP (fun t => decide (allowed_25168 t))) = 359 := by decide +kernel
+
+
+def allowed_27170 (t : ℕ) : Prop := t % 23 ≠ 4 ∧ t % 23 ≠ 5 ∧ t % 23 ≠ 13 ∧ t % 23 ≠ 14 ∧ t % 23 ≠ 16 ∧ t % 23 ≠ 22 ∧ t % 529 ≠ 346 ∧ t % 529 ≠ 26 ∧ t % 529 ≠ 515 ∧ t % 529 ≠ 355 ∧ t % 529 ≠ 57 ∧ t % 529 ≠ 195 ∧ t % 529 ≠ 426 ∧ t % 529 ≠ 475 ∧ t % 529 ≠ 341
+instance (t : ℕ) : Decidable (allowed_27170 t) := by unfold allowed_27170; infer_instance
+theorem remaining_27170 (t : ℕ) (hb : Budget (2520*(46189*t+27170))) : allowed_27170 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 4) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r27170_c4 hb,
+    excluded_residue (m := 23) (j := 5) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r27170_c5 hb,
+    excluded_residue (m := 23) (j := 13) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r27170_c13 hb,
+    excluded_residue (m := 23) (j := 14) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r27170_c14 hb,
+    excluded_residue (m := 23) (j := 16) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r27170_c16 hb,
+    excluded_residue (m := 23) (j := 22) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r27170_c22 hb,
+    excluded_residue (m := 529) (j := 346) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r27170_s346 hb,
+    excluded_residue (m := 529) (j := 26) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r27170_s26 hb,
+    excluded_residue (m := 529) (j := 515) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r27170_s515 hb,
+    excluded_residue (m := 529) (j := 355) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r27170_s355 hb,
+    excluded_residue (m := 529) (j := 57) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r27170_s57 hb,
+    excluded_residue (m := 529) (j := 195) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r27170_s195 hb,
+    excluded_residue (m := 529) (j := 426) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r27170_s426 hb,
+    excluded_residue (m := 529) (j := 475) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r27170_s475 hb,
+    excluded_residue (m := 529) (j := 341) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r27170_s341 hb⟩
+
+
+theorem count_27170 : ((List.range 529).countP (fun t => decide (allowed_27170 t))) = 382 := by decide +kernel
+
+
+def allowed_28028 (t : ℕ) : Prop := t % 23 ≠ 2 ∧ t % 23 ≠ 8 ∧ t % 23 ≠ 10 ∧ t % 23 ≠ 16 ∧ t % 23 ≠ 19 ∧ t % 23 ≠ 21 ∧ t % 23 ≠ 22 ∧ t % 529 ≠ 325 ∧ t % 529 ≠ 165 ∧ t % 529 ≠ 5 ∧ t % 529 ≠ 396 ∧ t % 529 ≠ 236 ∧ t % 529 ≠ 285 ∧ t % 529 ≠ 156 ∧ t % 529 ≠ 365
+instance (t : ℕ) : Decidable (allowed_28028 t) := by unfold allowed_28028; infer_instance
+theorem remaining_28028 (t : ℕ) (hb : Budget (2520*(46189*t+28028))) : allowed_28028 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 2) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r28028_c2 hb,
+    excluded_residue (m := 23) (j := 8) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r28028_c8 hb,
+    excluded_residue (m := 23) (j := 10) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r28028_c10 hb,
+    excluded_residue (m := 23) (j := 16) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r28028_c16 hb,
+    excluded_residue (m := 23) (j := 19) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r28028_c19 hb,
+    excluded_residue (m := 23) (j := 21) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r28028_c21 hb,
+    excluded_residue (m := 23) (j := 22) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r28028_c22 hb,
+    excluded_residue (m := 529) (j := 325) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r28028_s325 hb,
+    excluded_residue (m := 529) (j := 165) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r28028_s165 hb,
+    excluded_residue (m := 529) (j := 5) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r28028_s5 hb,
+    excluded_residue (m := 529) (j := 396) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r28028_s396 hb,
+    excluded_residue (m := 529) (j := 236) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r28028_s236 hb,
+    excluded_residue (m := 529) (j := 285) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r28028_s285 hb,
+    excluded_residue (m := 529) (j := 156) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r28028_s156 hb,
+    excluded_residue (m := 529) (j := 365) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r28028_s365 hb⟩
+
+
+theorem count_28028 : ((List.range 529).countP (fun t => decide (allowed_28028 t))) = 360 := by decide +kernel
+
+
+def allowed_28457 (t : ℕ) : Prop := t % 23 ≠ 4 ∧ t % 23 ≠ 5 ∧ t % 23 ≠ 7 ∧ t % 23 ≠ 12 ∧ t % 23 ≠ 13 ∧ t % 23 ≠ 18 ∧ t % 23 ≠ 19 ∧ t % 529 ≠ 230 ∧ t % 529 ≠ 70 ∧ t % 529 ≠ 301 ∧ t % 529 ≠ 439 ∧ t % 529 ≠ 141 ∧ t % 529 ≠ 190 ∧ t % 529 ≠ 61 ∧ t % 529 ≠ 270 ∧ t % 529 ≠ 390
+instance (t : ℕ) : Decidable (allowed_28457 t) := by unfold allowed_28457; infer_instance
+theorem remaining_28457 (t : ℕ) (hb : Budget (2520*(46189*t+28457))) : allowed_28457 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 4) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r28457_c4 hb,
+    excluded_residue (m := 23) (j := 5) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r28457_c5 hb,
+    excluded_residue (m := 23) (j := 7) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r28457_c7 hb,
+    excluded_residue (m := 23) (j := 12) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r28457_c12 hb,
+    excluded_residue (m := 23) (j := 13) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r28457_c13 hb,
+    excluded_residue (m := 23) (j := 18) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r28457_c18 hb,
+    excluded_residue (m := 23) (j := 19) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r28457_c19 hb,
+    excluded_residue (m := 529) (j := 230) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r28457_s230 hb,
+    excluded_residue (m := 529) (j := 70) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r28457_s70 hb,
+    excluded_residue (m := 529) (j := 301) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r28457_s301 hb,
+    excluded_residue (m := 529) (j := 439) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r28457_s439 hb,
+    excluded_residue (m := 529) (j := 141) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r28457_s141 hb,
+    excluded_residue (m := 529) (j := 190) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r28457_s190 hb,
+    excluded_residue (m := 529) (j := 61) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r28457_s61 hb,
+    excluded_residue (m := 529) (j := 270) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r28457_s270 hb,
+    excluded_residue (m := 529) (j := 390) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r28457_s390 hb⟩
+
+
+theorem count_28457 : ((List.range 529).countP (fun t => decide (allowed_28457 t))) = 359 := by decide +kernel
+
+
+def allowed_29315 (t : ℕ) : Prop := t % 23 ≠ 1 ∧ t % 23 ≠ 7 ∧ t % 23 ≠ 10 ∧ t % 23 ≠ 12 ∧ t % 23 ≠ 13 ∧ t % 23 ≠ 18 ∧ t % 23 ≠ 22 ∧ t % 529 ≠ 0 ∧ t % 529 ≠ 120 ∧ t % 529 ≠ 422 ∧ t % 529 ≠ 400 ∧ t % 529 ≠ 80 ∧ t % 529 ≠ 106 ∧ t % 529 ≠ 40 ∧ t % 529 ≠ 111 ∧ t % 529 ≠ 249 ∧ t % 529 ≠ 480
+instance (t : ℕ) : Decidable (allowed_29315 t) := by unfold allowed_29315; infer_instance
+theorem remaining_29315 (t : ℕ) (hb : Budget (2520*(46189*t+29315))) : allowed_29315 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 1) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r29315_c1 hb,
+    excluded_residue (m := 23) (j := 7) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r29315_c7 hb,
+    excluded_residue (m := 23) (j := 10) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r29315_c10 hb,
+    excluded_residue (m := 23) (j := 12) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r29315_c12 hb,
+    excluded_residue (m := 23) (j := 13) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r29315_c13 hb,
+    excluded_residue (m := 23) (j := 18) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r29315_c18 hb,
+    excluded_residue (m := 23) (j := 22) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r29315_c22 hb,
+    excluded_residue (m := 529) (j := 0) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r29315_s0 hb,
+    excluded_residue (m := 529) (j := 120) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r29315_s120 hb,
+    excluded_residue (m := 529) (j := 422) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r29315_s422 hb,
+    excluded_residue (m := 529) (j := 400) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r29315_s400 hb,
+    excluded_residue (m := 529) (j := 80) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r29315_s80 hb,
+    excluded_residue (m := 529) (j := 106) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r29315_s106 hb,
+    excluded_residue (m := 529) (j := 40) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r29315_s40 hb,
+    excluded_residue (m := 529) (j := 111) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r29315_s111 hb,
+    excluded_residue (m := 529) (j := 249) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r29315_s249 hb,
+    excluded_residue (m := 529) (j := 480) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r29315_s480 hb⟩
+
+
+theorem count_29315 : ((List.range 529).countP (fun t => decide (allowed_29315 t))) = 358 := by decide +kernel
+
+
+def allowed_29601 (t : ℕ) : Prop := t % 23 ≠ 4 ∧ t % 23 ≠ 5 ∧ t % 23 ≠ 10 ∧ t % 23 ≠ 11 ∧ t % 23 ≠ 19 ∧ t % 23 ≠ 20 ∧ t % 23 ≠ 22 ∧ t % 529 ≠ 508 ∧ t % 529 ≠ 6 ∧ t % 529 ≠ 513 ∧ t % 529 ≠ 193 ∧ t % 529 ≠ 153 ∧ t % 529 ≠ 522 ∧ t % 529 ≠ 224 ∧ t % 529 ≠ 362 ∧ t % 529 ≠ 64 ∧ t % 529 ≠ 113
+instance (t : ℕ) : Decidable (allowed_29601 t) := by unfold allowed_29601; infer_instance
+theorem remaining_29601 (t : ℕ) (hb : Budget (2520*(46189*t+29601))) : allowed_29601 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 4) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r29601_c4 hb,
+    excluded_residue (m := 23) (j := 5) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r29601_c5 hb,
+    excluded_residue (m := 23) (j := 10) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r29601_c10 hb,
+    excluded_residue (m := 23) (j := 11) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r29601_c11 hb,
+    excluded_residue (m := 23) (j := 19) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r29601_c19 hb,
+    excluded_residue (m := 23) (j := 20) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r29601_c20 hb,
+    excluded_residue (m := 23) (j := 22) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r29601_c22 hb,
+    excluded_residue (m := 529) (j := 508) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r29601_s508 hb,
+    excluded_residue (m := 529) (j := 6) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r29601_s6 hb,
+    excluded_residue (m := 529) (j := 513) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r29601_s513 hb,
+    excluded_residue (m := 529) (j := 193) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r29601_s193 hb,
+    excluded_residue (m := 529) (j := 153) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r29601_s153 hb,
+    excluded_residue (m := 529) (j := 522) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r29601_s522 hb,
+    excluded_residue (m := 529) (j := 224) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r29601_s224 hb,
+    excluded_residue (m := 529) (j := 362) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r29601_s362 hb,
+    excluded_residue (m := 529) (j := 64) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r29601_s64 hb,
+    excluded_residue (m := 529) (j := 113) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r29601_s113 hb⟩
+
+
+theorem count_29601 : ((List.range 529).countP (fun t => decide (allowed_29601 t))) = 358 := by decide +kernel
+
+
+def allowed_31603 (t : ℕ) : Prop := t % 23 ≠ 6 ∧ t % 23 ≠ 8 ∧ t % 23 ≠ 11 ∧ t % 23 ≠ 14 ∧ t % 23 ≠ 19 ∧ t % 23 ≠ 20 ∧ t % 529 ≠ 415 ∧ t % 529 ≠ 255 ∧ t % 529 ≠ 95 ∧ t % 529 ≠ 486 ∧ t % 529 ≠ 326 ∧ t % 529 ≠ 375 ∧ t % 529 ≠ 246 ∧ t % 529 ≠ 455
+instance (t : ℕ) : Decidable (allowed_31603 t) := by unfold allowed_31603; infer_instance
+theorem remaining_31603 (t : ℕ) (hb : Budget (2520*(46189*t+31603))) : allowed_31603 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 6) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r31603_c6 hb,
+    excluded_residue (m := 23) (j := 8) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r31603_c8 hb,
+    excluded_residue (m := 23) (j := 11) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r31603_c11 hb,
+    excluded_residue (m := 23) (j := 14) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r31603_c14 hb,
+    excluded_residue (m := 23) (j := 19) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r31603_c19 hb,
+    excluded_residue (m := 23) (j := 20) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r31603_c20 hb,
+    excluded_residue (m := 529) (j := 415) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r31603_s415 hb,
+    excluded_residue (m := 529) (j := 255) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r31603_s255 hb,
+    excluded_residue (m := 529) (j := 95) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r31603_s95 hb,
+    excluded_residue (m := 529) (j := 486) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r31603_s486 hb,
+    excluded_residue (m := 529) (j := 326) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r31603_s326 hb,
+    excluded_residue (m := 529) (j := 375) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r31603_s375 hb,
+    excluded_residue (m := 529) (j := 246) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r31603_s246 hb,
+    excluded_residue (m := 529) (j := 455) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r31603_s455 hb⟩
+
+
+theorem count_31603 : ((List.range 529).countP (fun t => decide (allowed_31603 t))) = 383 := by decide +kernel
+
+
+def allowed_32032 (t : ℕ) : Prop := t % 23 ≠ 2 ∧ t % 23 ≠ 3 ∧ t % 23 ≠ 5 ∧ t % 23 ≠ 11 ∧ t % 23 ≠ 14 ∧ t % 23 ≠ 15 ∧ t % 23 ≠ 16 ∧ t % 23 ≠ 17 ∧ t % 529 ≠ 0 ∧ t % 529 ≠ 391 ∧ t % 529 ≠ 231 ∧ t % 529 ≠ 280 ∧ t % 529 ≠ 146 ∧ t % 529 ≠ 151 ∧ t % 529 ≠ 386 ∧ t % 529 ≠ 320 ∧ t % 529 ≠ 160
+instance (t : ℕ) : Decidable (allowed_32032 t) := by unfold allowed_32032; infer_instance
+theorem remaining_32032 (t : ℕ) (hb : Budget (2520*(46189*t+32032))) : allowed_32032 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 2) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r32032_c2 hb,
+    excluded_residue (m := 23) (j := 3) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r32032_c3 hb,
+    excluded_residue (m := 23) (j := 5) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r32032_c5 hb,
+    excluded_residue (m := 23) (j := 11) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r32032_c11 hb,
+    excluded_residue (m := 23) (j := 14) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r32032_c14 hb,
+    excluded_residue (m := 23) (j := 15) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r32032_c15 hb,
+    excluded_residue (m := 23) (j := 16) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r32032_c16 hb,
+    excluded_residue (m := 23) (j := 17) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r32032_c17 hb,
+    excluded_residue (m := 529) (j := 0) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r32032_s0 hb,
+    excluded_residue (m := 529) (j := 391) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r32032_s391 hb,
+    excluded_residue (m := 529) (j := 231) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r32032_s231 hb,
+    excluded_residue (m := 529) (j := 280) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r32032_s280 hb,
+    excluded_residue (m := 529) (j := 146) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r32032_s146 hb,
+    excluded_residue (m := 529) (j := 151) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r32032_s151 hb,
+    excluded_residue (m := 529) (j := 386) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r32032_s386 hb,
+    excluded_residue (m := 529) (j := 320) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r32032_s320 hb,
+    excluded_residue (m := 529) (j := 160) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r32032_s160 hb⟩
+
+
+theorem count_32032 : ((List.range 529).countP (fun t => decide (allowed_32032 t))) = 336 := by decide +kernel
+
+
+def allowed_32461 (t : ℕ) : Prop := t % 23 ≠ 0 ∧ t % 23 ≠ 2 ∧ t % 23 ≠ 5 ∧ t % 23 ≠ 8 ∧ t % 23 ≠ 13 ∧ t % 23 ≠ 14 ∧ t % 23 ≠ 18 ∧ t % 529 ≠ 185 ∧ t % 529 ≠ 56 ∧ t % 529 ≠ 265 ∧ t % 529 ≠ 385 ∧ t % 529 ≠ 65 ∧ t % 529 ≠ 296 ∧ t % 529 ≠ 434 ∧ t % 529 ≠ 136
+instance (t : ℕ) : Decidable (allowed_32461 t) := by unfold allowed_32461; infer_instance
+theorem remaining_32461 (t : ℕ) (hb : Budget (2520*(46189*t+32461))) : allowed_32461 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 0) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r32461_c0 hb,
+    excluded_residue (m := 23) (j := 2) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r32461_c2 hb,
+    excluded_residue (m := 23) (j := 5) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r32461_c5 hb,
+    excluded_residue (m := 23) (j := 8) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r32461_c8 hb,
+    excluded_residue (m := 23) (j := 13) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r32461_c13 hb,
+    excluded_residue (m := 23) (j := 14) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r32461_c14 hb,
+    excluded_residue (m := 23) (j := 18) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r32461_c18 hb,
+    excluded_residue (m := 529) (j := 185) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r32461_s185 hb,
+    excluded_residue (m := 529) (j := 56) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r32461_s56 hb,
+    excluded_residue (m := 529) (j := 265) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r32461_s265 hb,
+    excluded_residue (m := 529) (j := 385) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r32461_s385 hb,
+    excluded_residue (m := 529) (j := 65) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r32461_s65 hb,
+    excluded_residue (m := 529) (j := 296) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r32461_s296 hb,
+    excluded_residue (m := 529) (j := 434) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r32461_s434 hb,
+    excluded_residue (m := 529) (j := 136) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r32461_s136 hb⟩
+
+
+theorem count_32461 : ((List.range 529).countP (fun t => decide (allowed_32461 t))) = 360 := by decide +kernel
+
+
+def allowed_35321 (t : ℕ) : Prop := t % 23 ≠ 3 ∧ t % 23 ≠ 5 ∧ t % 23 ≠ 11 ∧ t % 23 ≠ 14 ∧ t % 23 ≠ 16 ∧ t % 23 ≠ 17 ∧ t % 529 ≠ 368 ∧ t % 529 ≠ 506 ∧ t % 529 ≠ 208 ∧ t % 529 ≠ 257 ∧ t % 529 ≠ 128 ∧ t % 529 ≠ 337 ∧ t % 529 ≠ 297 ∧ t % 529 ≠ 137
+instance (t : ℕ) : Decidable (allowed_35321 t) := by unfold allowed_35321; infer_instance
+theorem remaining_35321 (t : ℕ) (hb : Budget (2520*(46189*t+35321))) : allowed_35321 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 3) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r35321_c3 hb,
+    excluded_residue (m := 23) (j := 5) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r35321_c5 hb,
+    excluded_residue (m := 23) (j := 11) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r35321_c11 hb,
+    excluded_residue (m := 23) (j := 14) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r35321_c14 hb,
+    excluded_residue (m := 23) (j := 16) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r35321_c16 hb,
+    excluded_residue (m := 23) (j := 17) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r35321_c17 hb,
+    excluded_residue (m := 529) (j := 368) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r35321_s368 hb,
+    excluded_residue (m := 529) (j := 506) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r35321_s506 hb,
+    excluded_residue (m := 529) (j := 208) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r35321_s208 hb,
+    excluded_residue (m := 529) (j := 257) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r35321_s257 hb,
+    excluded_residue (m := 529) (j := 128) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r35321_s128 hb,
+    excluded_residue (m := 529) (j := 337) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r35321_s337 hb,
+    excluded_residue (m := 529) (j := 297) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r35321_s297 hb,
+    excluded_residue (m := 529) (j := 137) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r35321_s137 hb⟩
+
+
+theorem count_35321 : ((List.range 529).countP (fun t => decide (allowed_35321 t))) = 383 := by decide +kernel
+
+
+def allowed_36608 (t : ℕ) : Prop := t % 23 ≠ 2 ∧ t % 23 ≠ 7 ∧ t % 23 ≠ 8 ∧ t % 23 ≠ 13 ∧ t % 23 ≠ 16 ∧ t % 23 ≠ 17 ∧ t % 23 ≠ 19 ∧ t % 529 ≠ 92 ∧ t % 529 ≠ 394 ∧ t % 529 ≠ 372 ∧ t % 529 ≠ 52 ∧ t % 529 ≠ 12 ∧ t % 529 ≠ 83 ∧ t % 529 ≠ 221 ∧ t % 529 ≠ 452 ∧ t % 529 ≠ 501
+instance (t : ℕ) : Decidable (allowed_36608 t) := by unfold allowed_36608; infer_instance
+theorem remaining_36608 (t : ℕ) (hb : Budget (2520*(46189*t+36608))) : allowed_36608 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 2) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r36608_c2 hb,
+    excluded_residue (m := 23) (j := 7) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r36608_c7 hb,
+    excluded_residue (m := 23) (j := 8) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r36608_c8 hb,
+    excluded_residue (m := 23) (j := 13) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r36608_c13 hb,
+    excluded_residue (m := 23) (j := 16) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r36608_c16 hb,
+    excluded_residue (m := 23) (j := 17) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r36608_c17 hb,
+    excluded_residue (m := 23) (j := 19) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r36608_c19 hb,
+    excluded_residue (m := 529) (j := 92) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r36608_s92 hb,
+    excluded_residue (m := 529) (j := 394) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r36608_s394 hb,
+    excluded_residue (m := 529) (j := 372) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r36608_s372 hb,
+    excluded_residue (m := 529) (j := 52) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r36608_s52 hb,
+    excluded_residue (m := 529) (j := 12) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r36608_s12 hb,
+    excluded_residue (m := 529) (j := 83) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r36608_s83 hb,
+    excluded_residue (m := 529) (j := 221) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r36608_s221 hb,
+    excluded_residue (m := 529) (j := 452) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r36608_s452 hb,
+    excluded_residue (m := 529) (j := 501) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r36608_s501 hb⟩
+
+
+theorem count_36608 : ((List.range 529).countP (fun t => decide (allowed_36608 t))) = 359 := by decide +kernel
+
+
+def allowed_37752 (t : ℕ) : Prop := t % 23 ≠ 0 ∧ t % 23 ≠ 9 ∧ t % 23 ≠ 11 ∧ t % 23 ≠ 16 ∧ t % 23 ≠ 17 ∧ t % 23 ≠ 20 ∧ t % 23 ≠ 22 ∧ t % 529 ≠ 464 ∧ t % 529 ≠ 304 ∧ t % 529 ≠ 6 ∧ t % 529 ≠ 144 ∧ t % 529 ≠ 375 ∧ t % 529 ≠ 424 ∧ t % 529 ≠ 317 ∧ t % 529 ≠ 295 ∧ t % 529 ≠ 504
+instance (t : ℕ) : Decidable (allowed_37752 t) := by unfold allowed_37752; infer_instance
+theorem remaining_37752 (t : ℕ) (hb : Budget (2520*(46189*t+37752))) : allowed_37752 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 0) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r37752_c0 hb,
+    excluded_residue (m := 23) (j := 9) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r37752_c9 hb,
+    excluded_residue (m := 23) (j := 11) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r37752_c11 hb,
+    excluded_residue (m := 23) (j := 16) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r37752_c16 hb,
+    excluded_residue (m := 23) (j := 17) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r37752_c17 hb,
+    excluded_residue (m := 23) (j := 20) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r37752_c20 hb,
+    excluded_residue (m := 23) (j := 22) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r37752_c22 hb,
+    excluded_residue (m := 529) (j := 464) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r37752_s464 hb,
+    excluded_residue (m := 529) (j := 304) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r37752_s304 hb,
+    excluded_residue (m := 529) (j := 6) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r37752_s6 hb,
+    excluded_residue (m := 529) (j := 144) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r37752_s144 hb,
+    excluded_residue (m := 529) (j := 375) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r37752_s375 hb,
+    excluded_residue (m := 529) (j := 424) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r37752_s424 hb,
+    excluded_residue (m := 529) (j := 317) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r37752_s317 hb,
+    excluded_residue (m := 529) (j := 295) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r37752_s295 hb,
+    excluded_residue (m := 529) (j := 504) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r37752_s504 hb⟩
+
+
+theorem count_37752 : ((List.range 529).countP (fun t => decide (allowed_37752 t))) = 359 := by decide +kernel
+
+
+def allowed_38896 (t : ℕ) : Prop := t % 23 ≠ 1 ∧ t % 23 ≠ 3 ∧ t % 23 ≠ 9 ∧ t % 23 ≠ 14 ∧ t % 23 ≠ 15 ∧ t % 23 ≠ 18 ∧ t % 529 ≠ 347 ∧ t % 529 ≠ 218 ∧ t % 529 ≠ 427 ∧ t % 529 ≠ 387 ∧ t % 529 ≠ 227 ∧ t % 529 ≠ 67 ∧ t % 529 ≠ 458 ∧ t % 529 ≠ 298
+instance (t : ℕ) : Decidable (allowed_38896 t) := by unfold allowed_38896; infer_instance
+theorem remaining_38896 (t : ℕ) (hb : Budget (2520*(46189*t+38896))) : allowed_38896 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 1) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r38896_c1 hb,
+    excluded_residue (m := 23) (j := 3) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r38896_c3 hb,
+    excluded_residue (m := 23) (j := 9) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r38896_c9 hb,
+    excluded_residue (m := 23) (j := 14) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r38896_c14 hb,
+    excluded_residue (m := 23) (j := 15) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r38896_c15 hb,
+    excluded_residue (m := 23) (j := 18) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r38896_c18 hb,
+    excluded_residue (m := 529) (j := 347) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r38896_s347 hb,
+    excluded_residue (m := 529) (j := 218) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r38896_s218 hb,
+    excluded_residue (m := 529) (j := 427) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r38896_s427 hb,
+    excluded_residue (m := 529) (j := 387) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r38896_s387 hb,
+    excluded_residue (m := 529) (j := 227) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r38896_s227 hb,
+    excluded_residue (m := 529) (j := 67) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r38896_s67 hb,
+    excluded_residue (m := 529) (j := 458) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r38896_s458 hb,
+    excluded_residue (m := 529) (j := 298) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r38896_s298 hb⟩
+
+
+theorem count_38896 : ((List.range 529).countP (fun t => decide (allowed_38896 t))) = 383 := by decide +kernel
+
+
+def allowed_44187 (t : ℕ) : Prop := t % 23 ≠ 0 ∧ t % 23 ≠ 1 ∧ t % 23 ≠ 9 ∧ t % 23 ≠ 10 ∧ t % 23 ≠ 12 ∧ t % 23 ≠ 17 ∧ t % 23 ≠ 18 ∧ t % 529 ≠ 97 ∧ t % 529 ≠ 466 ∧ t % 529 ≠ 168 ∧ t % 529 ≠ 306 ∧ t % 529 ≠ 8 ∧ t % 529 ≠ 57 ∧ t % 529 ≠ 452 ∧ t % 529 ≠ 177 ∧ t % 529 ≠ 457 ∧ t % 529 ≠ 137
+instance (t : ℕ) : Decidable (allowed_44187 t) := by unfold allowed_44187; infer_instance
+theorem remaining_44187 (t : ℕ) (hb : Budget (2520*(46189*t+44187))) : allowed_44187 t := by
+  exact ⟨
+    excluded_residue (m := 23) (j := 0) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r44187_c0 hb,
+    excluded_residue (m := 23) (j := 1) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r44187_c1 hb,
+    excluded_residue (m := 23) (j := 9) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r44187_c9 hb,
+    excluded_residue (m := 23) (j := 10) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r44187_c10 hb,
+    excluded_residue (m := 23) (j := 12) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r44187_c12 hb,
+    excluded_residue (m := 23) (j := 17) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r44187_c17 hb,
+    excluded_residue (m := 23) (j := 18) (by decide) (by decide) (by decide) Batch.mod23_rootline_partial_r44187_c18 hb,
+    excluded_residue (m := 529) (j := 97) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r44187_s97 hb,
+    excluded_residue (m := 529) (j := 466) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r44187_s466 hb,
+    excluded_residue (m := 529) (j := 168) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r44187_s168 hb,
+    excluded_residue (m := 529) (j := 306) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r44187_s306 hb,
+    excluded_residue (m := 529) (j := 8) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r44187_s8 hb,
+    excluded_residue (m := 529) (j := 57) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r44187_s57 hb,
+    excluded_residue (m := 529) (j := 452) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r44187_s452 hb,
+    excluded_residue (m := 529) (j := 177) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r44187_s177 hb,
+    excluded_residue (m := 529) (j := 457) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r44187_s457 hb,
+    excluded_residue (m := 529) (j := 137) (by decide) (by decide) (by decide) Batch.mod529_rootline_partial_r44187_s137 hb⟩
+
+
+theorem count_44187 : ((List.range 529).countP (fun t => decide (allowed_44187 t))) = 358 := by decide +kernel
+
+
+def remains (r t : ℕ) : Bool := match r with
+  | 0 => decide (allowed_0 t)
+  | 858 => decide (allowed_858 t)
+  | 1287 => decide (allowed_1287 t)
+  | 1716 => decide (allowed_1716 t)
+  | 2431 => decide (allowed_2431 t)
+  | 2574 => decide (allowed_2574 t)
+  | 4862 => decide (allowed_4862 t)
+  | 5291 => decide (allowed_5291 t)
+  | 6149 => decide (allowed_6149 t)
+  | 8151 => decide (allowed_8151 t)
+  | 9009 => decide (allowed_9009 t)
+  | 9867 => decide (allowed_9867 t)
+  | 10582 => decide (allowed_10582 t)
+  | 12155 => decide (allowed_12155 t)
+  | 12584 => decide (allowed_12584 t)
+  | 13013 => decide (allowed_13013 t)
+  | 13442 => decide (allowed_13442 t)
+  | 16302 => decide (allowed_16302 t)
+  | 17017 => decide (allowed_17017 t)
+  | 17160 => decide (allowed_17160 t)
+  | 18733 => decide (allowed_18733 t)
+  | 19877 => decide (allowed_19877 t)
+  | 20306 => decide (allowed_20306 t)
+  | 20735 => decide (allowed_20735 t)
+  | 21164 => decide (allowed_21164 t)
+  | 24310 => decide (allowed_24310 t)
+  | 24453 => decide (allowed_24453 t)
+  | 25168 => decide (allowed_25168 t)
+  | 27170 => decide (allowed_27170 t)
+  | 28028 => decide (allowed_28028 t)
+  | 28457 => decide (allowed_28457 t)
+  | 29315 => decide (allowed_29315 t)
+  | 29601 => decide (allowed_29601 t)
+  | 31603 => decide (allowed_31603 t)
+  | 32032 => decide (allowed_32032 t)
+  | 32461 => decide (allowed_32461 t)
+  | 35321 => decide (allowed_35321 t)
+  | 36608 => decide (allowed_36608 t)
+  | 37752 => decide (allowed_37752 t)
+  | 38896 => decide (allowed_38896 t)
+  | 44187 => decide (allowed_44187 t)
+  | _ => false
+
+
+theorem remaining_of_known_residues (r t : ℕ) (hr : r ∈ ([0,858,1287,1716,2431,2574,4862,5291,6149,8151,9009,9867,10582,12155,12584,13013,13442,16302,17017,17160,18733,19877,20306,20735,21164,24310,24453,25168,27170,28028,28457,29315,29601,31603,32032,32461,35321,36608,37752,38896,44187] : List ℕ)) (hb : Budget (2520*(46189*t+r))) : remains r t = true := by
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
+  rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp only [remains, decide_eq_true_eq]
+  all_goals first
+    | exact remaining_0 t hb
+    | exact remaining_858 t hb
+    | exact remaining_1287 t hb
+    | exact remaining_1716 t hb
+    | exact remaining_2431 t hb
+    | exact remaining_2574 t hb
+    | exact remaining_4862 t hb
+    | exact remaining_5291 t hb
+    | exact remaining_6149 t hb
+    | exact remaining_8151 t hb
+    | exact remaining_9009 t hb
+    | exact remaining_9867 t hb
+    | exact remaining_10582 t hb
+    | exact remaining_12155 t hb
+    | exact remaining_12584 t hb
+    | exact remaining_13013 t hb
+    | exact remaining_13442 t hb
+    | exact remaining_16302 t hb
+    | exact remaining_17017 t hb
+    | exact remaining_17160 t hb
+    | exact remaining_18733 t hb
+    | exact remaining_19877 t hb
+    | exact remaining_20306 t hb
+    | exact remaining_20735 t hb
+    | exact remaining_21164 t hb
+    | exact remaining_24310 t hb
+    | exact remaining_24453 t hb
+    | exact remaining_25168 t hb
+    | exact remaining_27170 t hb
+    | exact remaining_28028 t hb
+    | exact remaining_28457 t hb
+    | exact remaining_29315 t hb
+    | exact remaining_29601 t hb
+    | exact remaining_31603 t hb
+    | exact remaining_32032 t hb
+    | exact remaining_32461 t hb
+    | exact remaining_35321 t hb
+    | exact remaining_36608 t hb
+    | exact remaining_37752 t hb
+    | exact remaining_38896 t hb
+    | exact remaining_44187 t hb
+#print axioms remaining_of_known_residues
+end Coverage
 end Erdos647Certificate
