@@ -6072,9 +6072,9 @@ theorem reject_class_shift9 (u b : ℕ) (hb : 42858 < b) (hr : b % 207 = 9) :
   change 9 + 207*q = n at he
   have hq : 207 < q := by omega
   change 24 < n ∧ 9 ≤ n ∧ 12^6 ≤ 139^6*(n-9) ∧ 11 < σ 0 (n-9)
-  have hf : n-9 = 97*q := by omega
+  have hf : n-9 = 207*q := by omega
   rw [hf]
-  have bound := paired_divisors (d := 97) (q := q) (lo := 97) (hi := 1)
+  have bound := paired_divisors (d := 207) (q := q) (lo := 207) (hi := 1)
     ({1,3,9,23,69,207} : Finset ℕ) ({1,3,9,23,69,207} : Finset ℕ)
     (by decide) (by omega) (by decide) (by decide) (by omega)
   exact ⟨by omega, by omega, le_trans (by decide : (12 : ℕ)^6 ≤ 139^6*1)
