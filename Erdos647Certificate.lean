@@ -4632,6 +4632,9 @@ theorem mod529_rootline_partial_r32032_s386 (s : ℕ) :
 end Batch
 namespace Coverage
 
+set_option maxRecDepth 8192
+set_option maxHeartbeats 4000000
+
 /-- The divisor budget in shifted form, implied by the original candidate condition. -/
 def Budget (n : ℕ) := ∀ k : ℕ, 0 < k → k ≤ n → σ 0 (n-k) ≤ k+2
 
