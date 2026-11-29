@@ -6647,6 +6647,143 @@ theorem rejected_34_341734 (b : ℕ) (hb : b ∈ bases_34_341734) (u : ℕ) :
     (by decide) (by omega) (by decide) (by decide) (by omega)
   exact lt_of_lt_of_le (by decide) bound
 
+/-- A shared divisor between the unscaled and scaled lists would force q ∣ d. -/
+theorem double_divisors_of_not_dvd {d q : ℕ} (hd : 0 < d) (hq : 0 < q)
+    (hnot : ¬ q ∣ d) (S : Finset ℕ) (hs : ∀ x ∈ S, x ∣ d) :
+    S.card + S.card ≤ σ 0 (d*q) := by
+  let e : ℕ ↪ ℕ := ⟨fun x => x*q, fun _ _ h => Nat.eq_of_mul_eq_mul_right hq h⟩
+  have hdis : Disjoint S (S.map e) := by
+    apply Finset.disjoint_left.mpr
+    intro x hx hx'
+    obtain ⟨y, hy, rfl⟩ := Finset.mem_map.mp hx'
+    exact hnot (dvd_trans (dvd_mul_left q y) (hs _ hx))
+  have hu : S ∪ S.map e ⊆ (d*q).divisors := by
+    intro x hx
+    refine Nat.mem_divisors.mpr ⟨?_, (Nat.mul_pos hd hq).ne'⟩
+    rcases Finset.mem_union.mp hx with h | h
+    · exact dvd_trans (hs _ h) (dvd_mul_right d q)
+    · obtain ⟨y, hy, rfl⟩ := Finset.mem_map.mp h
+      exact mul_dvd_mul (hs _ hy) (dvd_refl q)
+  simpa only [Finset.card_union_of_disjoint hdis, Finset.card_map, sigma_zero_apply]
+    using Finset.card_le_card hu
+
+theorem strengthened_128648520 (u : ℕ) :
+    let n := 61573632120*u+128648520
+    24 < n ∧ 90 ≤ n ∧ (90+3)^6 ≤ 139^6*(n-90) ∧ 90+2 < σ 0 (n-90) := by
+  let q := 1565564*u+3271
+  have hq : 0 < q := by dsimp [q]; omega
+  have hnot : ¬ q ∣ 39330 := by
+    cases u with
+    | zero => decide
+    | succ u =>
+      intro h
+      have := Nat.le_of_dvd (by decide : 0 < 39330) h
+      dsimp [q] at this
+      omega
+  have he : 61573632120*u+128648520-90 = 39330*q := by dsimp [q]; omega
+  let S : Finset ℕ := {1,2,3,5,6,9,10,15,18,19,23,30,38,45,46,57,69,90,95,114,115,138,171,190,207,230,285,342,345,414,437,570,690,855,874,1035,1311,1710,2070,2185,2622,3933,4370,6555,7866,13110,19665,39330}
+  have bound := double_divisors_of_not_dvd (by decide : 0 < 39330) hq hnot S (by decide)
+  dsimp only
+  refine ⟨by omega, by omega, ?_, ?_⟩
+  · exact le_trans (by decide : (90+3 : ℕ)^6 ≤ 139^6*(128648520-90))
+      (Nat.mul_le_mul_left _ (by omega))
+  · rw [he]
+    exact lt_of_lt_of_le (by decide) bound
+
+theorem strengthened_13333320 (u : ℕ) :
+    let n := 61573632120*u+13333320
+    24 < n ∧ 13 ≤ n ∧ (13+3)^6 ≤ 139^6*(n-13) ∧ 13+2 < σ 0 (n-13) := by
+  let q := 10838520*u+2347
+  have hq : 0 < q := by dsimp [q]; omega
+  have hnot : ¬ q ∣ 5681 := by
+    cases u with
+    | zero => decide
+    | succ u =>
+      intro h
+      have := Nat.le_of_dvd (by decide : 0 < 5681) h
+      dsimp [q] at this
+      omega
+  have he : 61573632120*u+13333320-13 = 5681*q := by dsimp [q]; omega
+  let S : Finset ℕ := {1,13,19,23,247,299,437,5681}
+  have bound := double_divisors_of_not_dvd (by decide : 0 < 5681) hq hnot S (by decide)
+  dsimp only
+  refine ⟨by omega, by omega, ?_, ?_⟩
+  · exact le_trans (by decide : (13+3 : ℕ)^6 ≤ 139^6*(13333320-13))
+      (Nat.mul_le_mul_left _ (by omega))
+  · rw [he]
+    exact lt_of_lt_of_le (by decide) bound
+
+theorem strengthened_143062920 (u : ℕ) :
+    let n := 61573632120*u+143062920
+    24 < n ∧ 45 ≤ n ∧ (45+3)^6 ≤ 139^6*(n-45) ∧ 45+2 < σ 0 (n-45) := by
+  let q := 3131128*u+7275
+  have hq : 0 < q := by dsimp [q]; omega
+  have hnot : ¬ q ∣ 19665 := by
+    cases u with
+    | zero => decide
+    | succ u =>
+      intro h
+      have := Nat.le_of_dvd (by decide : 0 < 19665) h
+      dsimp [q] at this
+      omega
+  have he : 61573632120*u+143062920-45 = 19665*q := by dsimp [q]; omega
+  let S : Finset ℕ := {1,3,5,9,15,19,23,45,57,69,95,115,171,207,285,345,437,855,1035,1311,2185,3933,6555,19665}
+  have bound := double_divisors_of_not_dvd (by decide : 0 < 19665) hq hnot S (by decide)
+  dsimp only
+  refine ⟨by omega, by omega, ?_, ?_⟩
+  · exact le_trans (by decide : (45+3 : ℕ)^6 ≤ 139^6*(143062920-45))
+      (Nat.mul_le_mul_left _ (by omega))
+  · rw [he]
+    exact lt_of_lt_of_le (by decide) bound
+
+theorem strengthened_159639480 (u : ℕ) :
+    let n := 61573632120*u+159639480
+    24 < n ∧ 45 ≤ n ∧ (45+3)^6 ≤ 139^6*(n-45) ∧ 45+2 < σ 0 (n-45) := by
+  let q := 3499496*u+9073
+  have hq : 0 < q := by dsimp [q]; omega
+  have hnot : ¬ q ∣ 17595 := by
+    cases u with
+    | zero => decide
+    | succ u =>
+      intro h
+      have := Nat.le_of_dvd (by decide : 0 < 17595) h
+      dsimp [q] at this
+      omega
+  have he : 61573632120*u+159639480-45 = 17595*q := by dsimp [q]; omega
+  let S : Finset ℕ := {1,3,5,9,15,17,23,45,51,69,85,115,153,207,255,345,391,765,1035,1173,1955,3519,5865,17595}
+  have bound := double_divisors_of_not_dvd (by decide : 0 < 17595) hq hnot S (by decide)
+  dsimp only
+  refine ⟨by omega, by omega, ?_, ?_⟩
+  · exact le_trans (by decide : (45+3 : ℕ)^6 ≤ 139^6*(159639480-45))
+      (Nat.mul_le_mul_left _ (by omega))
+  · rw [he]
+    exact lt_of_lt_of_le (by decide) bound
+
+theorem strengthened_286125840 (u : ℕ) :
+    let n := 61573632120*u+286125840
+    24 < n ∧ 90 ≤ n ∧ (90+3)^6 ≤ 139^6*(n-90) ∧ 90+2 < σ 0 (n-90) := by
+  let q := 1565564*u+7275
+  have hq : 0 < q := by dsimp [q]; omega
+  have hnot : ¬ q ∣ 39330 := by
+    cases u with
+    | zero => decide
+    | succ u =>
+      intro h
+      have := Nat.le_of_dvd (by decide : 0 < 39330) h
+      dsimp [q] at this
+      omega
+  have he : 61573632120*u+286125840-90 = 39330*q := by dsimp [q]; omega
+  let S : Finset ℕ := {1,2,3,5,6,9,10,15,18,19,23,30,38,45,46,57,69,90,95,114,115,138,171,190,207,230,285,342,345,414,437,570,690,855,874,1035,1311,1710,2070,2185,2622,3933,4370,6555,7866,13110,19665,39330}
+  have bound := double_divisors_of_not_dvd (by decide : 0 < 39330) hq hnot S (by decide)
+  dsimp only
+  refine ⟨by omega, by omega, ?_, ?_⟩
+  · exact le_trans (by decide : (90+3 : ℕ)^6 ≤ 139^6*(286125840-90))
+      (Nat.mul_le_mul_left _ (by omega))
+  · rw [he]
+    exact lt_of_lt_of_le (by decide) bound
+
+#print axioms double_divisors_of_not_dvd
+#print axioms strengthened_286125840
 end ShortShiftBatch
 end Coverage
 end Erdos647Certificate
