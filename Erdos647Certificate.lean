@@ -221,7 +221,7 @@ theorem paired_divisors {d q lo hi : ℕ} (S T : Finset ℕ) (hd : 0 < d) (hq : 
     rcases Finset.mem_union.mp hx with h | h
     · exact dvd_trans (hs _ h).1 (dvd_mul_right d q)
     · obtain ⟨y, hy, rfl⟩ := Finset.mem_map.mp h
-      exact Nat.mul_dvd_mul_right q (ht _ hy).1
+      exact mul_dvd_mul (ht _ hy).1 (dvd_refl q)
   simpa only [Finset.card_union_of_disjoint hdis, Finset.card_map, sigma_zero_apply]
     using Finset.card_le_card hu
 
