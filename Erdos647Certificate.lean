@@ -5708,53 +5708,96 @@ def remains (r t : ℕ) : Bool := match r with
 
 theorem remaining_of_known_residues (r t : ℕ) (hr : r ∈ ([0,858,1287,1716,2431,2574,4862,5291,6149,8151,9009,9867,10582,12155,12584,13013,13442,16302,17017,17160,18733,19877,20306,20735,21164,24310,24453,25168,27170,28028,28457,29315,29601,31603,32032,32461,35321,36608,37752,38896,44187] : List ℕ)) (hb : Budget (2520*(46189*t+r))) : remains r t = true := by
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
-  rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp only [remains, decide_eq_true_eq]
-  all_goals first
-    | exact remaining_0 t hb
-    | exact remaining_858 t hb
-    | exact remaining_1287 t hb
-    | exact remaining_1716 t hb
-    | exact remaining_2431 t hb
-    | exact remaining_2574 t hb
-    | exact remaining_4862 t hb
-    | exact remaining_5291 t hb
-    | exact remaining_6149 t hb
-    | exact remaining_8151 t hb
-    | exact remaining_9009 t hb
-    | exact remaining_9867 t hb
-    | exact remaining_10582 t hb
-    | exact remaining_12155 t hb
-    | exact remaining_12584 t hb
-    | exact remaining_13013 t hb
-    | exact remaining_13442 t hb
-    | exact remaining_16302 t hb
-    | exact remaining_17017 t hb
-    | exact remaining_17160 t hb
-    | exact remaining_18733 t hb
-    | exact remaining_19877 t hb
-    | exact remaining_20306 t hb
-    | exact remaining_20735 t hb
-    | exact remaining_21164 t hb
-    | exact remaining_24310 t hb
-    | exact remaining_24453 t hb
-    | exact remaining_25168 t hb
-    | exact remaining_27170 t hb
-    | exact remaining_28028 t hb
-    | exact remaining_28457 t hb
-    | exact remaining_29315 t hb
-    | exact remaining_29601 t hb
-    | exact remaining_31603 t hb
-    | exact remaining_32032 t hb
-    | exact remaining_32461 t hb
-    | exact remaining_35321 t hb
-    | exact remaining_36608 t hb
-    | exact remaining_37752 t hb
-    | exact remaining_38896 t hb
-    | exact remaining_44187 t hb
+  rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact decide_eq_true (remaining_0 t hb)
+  · exact decide_eq_true (remaining_858 t hb)
+  · exact decide_eq_true (remaining_1287 t hb)
+  · exact decide_eq_true (remaining_1716 t hb)
+  · exact decide_eq_true (remaining_2431 t hb)
+  · exact decide_eq_true (remaining_2574 t hb)
+  · exact decide_eq_true (remaining_4862 t hb)
+  · exact decide_eq_true (remaining_5291 t hb)
+  · exact decide_eq_true (remaining_6149 t hb)
+  · exact decide_eq_true (remaining_8151 t hb)
+  · exact decide_eq_true (remaining_9009 t hb)
+  · exact decide_eq_true (remaining_9867 t hb)
+  · exact decide_eq_true (remaining_10582 t hb)
+  · exact decide_eq_true (remaining_12155 t hb)
+  · exact decide_eq_true (remaining_12584 t hb)
+  · exact decide_eq_true (remaining_13013 t hb)
+  · exact decide_eq_true (remaining_13442 t hb)
+  · exact decide_eq_true (remaining_16302 t hb)
+  · exact decide_eq_true (remaining_17017 t hb)
+  · exact decide_eq_true (remaining_17160 t hb)
+  · exact decide_eq_true (remaining_18733 t hb)
+  · exact decide_eq_true (remaining_19877 t hb)
+  · exact decide_eq_true (remaining_20306 t hb)
+  · exact decide_eq_true (remaining_20735 t hb)
+  · exact decide_eq_true (remaining_21164 t hb)
+  · exact decide_eq_true (remaining_24310 t hb)
+  · exact decide_eq_true (remaining_24453 t hb)
+  · exact decide_eq_true (remaining_25168 t hb)
+  · exact decide_eq_true (remaining_27170 t hb)
+  · exact decide_eq_true (remaining_28028 t hb)
+  · exact decide_eq_true (remaining_28457 t hb)
+  · exact decide_eq_true (remaining_29315 t hb)
+  · exact decide_eq_true (remaining_29601 t hb)
+  · exact decide_eq_true (remaining_31603 t hb)
+  · exact decide_eq_true (remaining_32032 t hb)
+  · exact decide_eq_true (remaining_32461 t hb)
+  · exact decide_eq_true (remaining_35321 t hb)
+  · exact decide_eq_true (remaining_36608 t hb)
+  · exact decide_eq_true (remaining_37752 t hb)
+  · exact decide_eq_true (remaining_38896 t hb)
+  · exact decide_eq_true (remaining_44187 t hb)
+
 theorem remains_period (r t : ℕ) : remains r (t % 529) = remains r t := by
   have h23 : t % 529 % 23 = t % 23 := Nat.mod_mod_of_dvd t (by decide : 23 ∣ 529)
-  unfold remains
-  split <;> simp_all [allowed_0, allowed_858, allowed_1287, allowed_1716, allowed_2431, allowed_2574, allowed_4862, allowed_5291, allowed_6149, allowed_8151, allowed_9009, allowed_9867, allowed_10582, allowed_12155, allowed_12584, allowed_13013, allowed_13442, allowed_16302, allowed_17017, allowed_17160, allowed_18733, allowed_19877, allowed_20306, allowed_20735, allowed_21164, allowed_24310, allowed_24453, allowed_25168, allowed_27170, allowed_28028, allowed_28457, allowed_29315, allowed_29601, allowed_31603, allowed_32032, allowed_32461, allowed_35321, allowed_36608, allowed_37752, allowed_38896, allowed_44187]
+  by_cases hr : r ∈ ([0,858,1287,1716,2431,2574,4862,5291,6149,8151,9009,9867,10582,12155,12584,13013,13442,16302,17017,17160,18733,19877,20306,20735,21164,24310,24453,25168,27170,28028,28457,29315,29601,31603,32032,32461,35321,36608,37752,38896,44187] : List ℕ)
+  · simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · change decide (allowed_0 (t % 529)) = decide (allowed_0 t); simp only [allowed_0, h23, Nat.mod_mod]
+    · change decide (allowed_858 (t % 529)) = decide (allowed_858 t); simp only [allowed_858, h23, Nat.mod_mod]
+    · change decide (allowed_1287 (t % 529)) = decide (allowed_1287 t); simp only [allowed_1287, h23, Nat.mod_mod]
+    · change decide (allowed_1716 (t % 529)) = decide (allowed_1716 t); simp only [allowed_1716, h23, Nat.mod_mod]
+    · change decide (allowed_2431 (t % 529)) = decide (allowed_2431 t); simp only [allowed_2431, h23, Nat.mod_mod]
+    · change decide (allowed_2574 (t % 529)) = decide (allowed_2574 t); simp only [allowed_2574, h23, Nat.mod_mod]
+    · change decide (allowed_4862 (t % 529)) = decide (allowed_4862 t); simp only [allowed_4862, h23, Nat.mod_mod]
+    · change decide (allowed_5291 (t % 529)) = decide (allowed_5291 t); simp only [allowed_5291, h23, Nat.mod_mod]
+    · change decide (allowed_6149 (t % 529)) = decide (allowed_6149 t); simp only [allowed_6149, h23, Nat.mod_mod]
+    · change decide (allowed_8151 (t % 529)) = decide (allowed_8151 t); simp only [allowed_8151, h23, Nat.mod_mod]
+    · change decide (allowed_9009 (t % 529)) = decide (allowed_9009 t); simp only [allowed_9009, h23, Nat.mod_mod]
+    · change decide (allowed_9867 (t % 529)) = decide (allowed_9867 t); simp only [allowed_9867, h23, Nat.mod_mod]
+    · change decide (allowed_10582 (t % 529)) = decide (allowed_10582 t); simp only [allowed_10582, h23, Nat.mod_mod]
+    · change decide (allowed_12155 (t % 529)) = decide (allowed_12155 t); simp only [allowed_12155, h23, Nat.mod_mod]
+    · change decide (allowed_12584 (t % 529)) = decide (allowed_12584 t); simp only [allowed_12584, h23, Nat.mod_mod]
+    · change decide (allowed_13013 (t % 529)) = decide (allowed_13013 t); simp only [allowed_13013, h23, Nat.mod_mod]
+    · change decide (allowed_13442 (t % 529)) = decide (allowed_13442 t); simp only [allowed_13442, h23, Nat.mod_mod]
+    · change decide (allowed_16302 (t % 529)) = decide (allowed_16302 t); simp only [allowed_16302, h23, Nat.mod_mod]
+    · change decide (allowed_17017 (t % 529)) = decide (allowed_17017 t); simp only [allowed_17017, h23, Nat.mod_mod]
+    · change decide (allowed_17160 (t % 529)) = decide (allowed_17160 t); simp only [allowed_17160, h23, Nat.mod_mod]
+    · change decide (allowed_18733 (t % 529)) = decide (allowed_18733 t); simp only [allowed_18733, h23, Nat.mod_mod]
+    · change decide (allowed_19877 (t % 529)) = decide (allowed_19877 t); simp only [allowed_19877, h23, Nat.mod_mod]
+    · change decide (allowed_20306 (t % 529)) = decide (allowed_20306 t); simp only [allowed_20306, h23, Nat.mod_mod]
+    · change decide (allowed_20735 (t % 529)) = decide (allowed_20735 t); simp only [allowed_20735, h23, Nat.mod_mod]
+    · change decide (allowed_21164 (t % 529)) = decide (allowed_21164 t); simp only [allowed_21164, h23, Nat.mod_mod]
+    · change decide (allowed_24310 (t % 529)) = decide (allowed_24310 t); simp only [allowed_24310, h23, Nat.mod_mod]
+    · change decide (allowed_24453 (t % 529)) = decide (allowed_24453 t); simp only [allowed_24453, h23, Nat.mod_mod]
+    · change decide (allowed_25168 (t % 529)) = decide (allowed_25168 t); simp only [allowed_25168, h23, Nat.mod_mod]
+    · change decide (allowed_27170 (t % 529)) = decide (allowed_27170 t); simp only [allowed_27170, h23, Nat.mod_mod]
+    · change decide (allowed_28028 (t % 529)) = decide (allowed_28028 t); simp only [allowed_28028, h23, Nat.mod_mod]
+    · change decide (allowed_28457 (t % 529)) = decide (allowed_28457 t); simp only [allowed_28457, h23, Nat.mod_mod]
+    · change decide (allowed_29315 (t % 529)) = decide (allowed_29315 t); simp only [allowed_29315, h23, Nat.mod_mod]
+    · change decide (allowed_29601 (t % 529)) = decide (allowed_29601 t); simp only [allowed_29601, h23, Nat.mod_mod]
+    · change decide (allowed_31603 (t % 529)) = decide (allowed_31603 t); simp only [allowed_31603, h23, Nat.mod_mod]
+    · change decide (allowed_32032 (t % 529)) = decide (allowed_32032 t); simp only [allowed_32032, h23, Nat.mod_mod]
+    · change decide (allowed_32461 (t % 529)) = decide (allowed_32461 t); simp only [allowed_32461, h23, Nat.mod_mod]
+    · change decide (allowed_35321 (t % 529)) = decide (allowed_35321 t); simp only [allowed_35321, h23, Nat.mod_mod]
+    · change decide (allowed_36608 (t % 529)) = decide (allowed_36608 t); simp only [allowed_36608, h23, Nat.mod_mod]
+    · change decide (allowed_37752 (t % 529)) = decide (allowed_37752 t); simp only [allowed_37752, h23, Nat.mod_mod]
+    · change decide (allowed_38896 (t % 529)) = decide (allowed_38896 t); simp only [allowed_38896, h23, Nat.mod_mod]
+    · change decide (allowed_44187 (t % 529)) = decide (allowed_44187 t); simp only [allowed_44187, h23, Nat.mod_mod]
+  · unfold remains; split <;> simp_all
 #print axioms remaining_of_known_residues
 end Coverage
 end Erdos647Certificate
