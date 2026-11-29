@@ -6784,6 +6784,39 @@ theorem strengthened_286125840 (u : ℕ) :
 
 #print axioms double_divisors_of_not_dvd
 #print axioms strengthened_286125840
+/-- A shift-one witness for the initial term, and a shift-68 witness for the tail. -/
+theorem two_shift_21692590920 (u : ℕ) :
+    let n := 61573632120*u+21692590920
+    ∃ k ∈ ({1,68} : Finset ℕ), 24 < n ∧ 0 < k ∧ k ≤ n ∧
+      (k+3)^6 ≤ 139^6*(n-k) ∧ k+2 < σ 0 (n-k) := by
+  cases u with
+  | zero =>
+    refine ⟨1, by decide, by decide, by decide, by decide, by decide, ?_⟩
+    change 3 < σ 0 (85597*253427)
+    let S : Finset ℕ := {1,85597}
+    have bound := double_divisors_of_not_dvd (by decide : 0 < 85597)
+      (by decide : 0 < 253427) (by decide) S (by decide)
+    exact lt_of_lt_of_le (by decide) bound
+  | succ v =>
+    refine ⟨68, by decide, ?_⟩
+    let q := 90090*(v+1)+31739
+    have hq : 0 < q := by dsimp [q]; omega
+    have hnot : ¬ q ∣ 683468 := by
+      intro h
+      have hle := Nat.le_of_dvd (by decide : 0 < 683468) h
+      dsimp [q] at hle
+      have hv : v = 0 ∨ v = 1 ∨ v = 2 ∨ v = 3 ∨ v = 4 ∨ v = 5 ∨ v = 6 := by omega
+      rcases hv with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> revert h <;> decide
+    let S : Finset ℕ := {1,2,4,17,19,23,34,38,46,68,76,92,323,391,437,529,646,782,874,1058,1292,1564,1748,2116,7429,8993,10051,14858,17986,20102,29716,35972,40204,170867,341734,683468}
+    have bound := double_divisors_of_not_dvd (by decide : 0 < 683468) hq hnot S (by decide)
+    have hf : 61573632120*(v+1)+21692590920-68 = 683468*q := by dsimp [q]; omega
+    refine ⟨by omega, by decide, by omega, ?_, ?_⟩
+    · exact le_trans (by decide : (68+3 : ℕ)^6 ≤ 139^6*(21692590920-68))
+        (Nat.mul_le_mul_left _ (by omega))
+    · rw [hf]
+      exact lt_of_lt_of_le (by decide) bound
+
+#print axioms two_shift_21692590920
 end ShortShiftBatch
 end Coverage
 end Erdos647Certificate
